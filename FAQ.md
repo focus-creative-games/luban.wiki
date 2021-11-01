@@ -73,10 +73,10 @@ dotnet %LUBAN_CLIENT_SERVER_DLL% -j cfg -- ^
 
 只需要将luban的一些基础辅助代码加到项目即可。对于unity项目，c#代码，使用json数据的情况，只需要将 [LubanLib](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Csharp_Unity_json/Assets/LubanLib) 目录复制到项目即可。
 
-## 在其他项目中使用luban生成代码，需要依赖哪些库
+### 在其他项目中使用luban生成代码，需要依赖哪些库
 在[示例项目](https://github.com/focus-creative-games/luban_examples/tree/main/Projects)中找到跟你项目情况匹配的示例项目，将Luban相关的基础代码导入到你们项目即可。
 
-## 如何为unity项目生成c#代码并导出json数据
+### 如何为unity项目生成c#代码并导出json数据
 
 对于命令行的介绍参见 上面。 你的生成命令大略如下
 ```bat
@@ -147,7 +147,54 @@ println(tables.TbItem.Get(12).Name)
 代码即可。
 
 
+### 如何使用分组导出
+#### 分组的定义
+有哪些分组，是在\_\_root__.xml中定义的，可以完全自由配置，如下：
+```xml
+	<group name="c" default="1"/> client
+	<group name="s" default="1"/> server
+	<group name="e" default="1"/> editor
+	
+	<service name="server" manager="Tables" group="s"/>
+	<service name="client" manager="Tables" group="c"/>
+	<service name="all" manager="Tables" group="c,s,e"/>
+```
+group定义了一个分组类型。 default表明，table未指定分组的情况下，是否默认属于此分组。
 
+service配置了某个service需要导出哪些分组。 service的name属性即 Luban.Client命令行参数里的 -s 参数。 例如，指定 -s all后，导出c,s,e分组的配置。
+
+#### 分组使用
+目前支持两种粒度的分组导出：table级别和bean字段级别。
+
+table定义和 bean的field定义都支持group属性，如果你在xml中定义table和bean，则如下面示例所示，如果在xlsx中配置，则同理在
+tables.xlsx的group列指定表级别分组，在beans.xlsx中的group列指定字段级别分组。如果在xlsx表中定义结构和数据，
+则在相应配置表中字段名列上添加&group=<分组>（比如desc&group=c)。
+
+
+- table 级别导出
+table的group属性如果不指定，则默认对所有group.default=1的分组导出，如果指定，则只对指定分组导出。可以有多个分组。如下
+
+```xml
+<table name="TbDemoGroup_C" value="DemoGroup" group="c" input="test/demo_group.xlsx"/> 此表只属于c分组
+<table name="TbDemoGroup_CS" value="DemoGroup" group="c,s" input="test/demo_group.xlsx"/> 此表属于c,s分组
+<table name="TbDemoGroup_E" value="DemoGroup" group="e" input="test/demo_group.xlsx"/> 此表只属于e分组
+```
+Luban.Client生成时使用 -s client 参数时，只导出 TbDemoGroup_C和TbDemoGroup_CS表， 而TbDemoGroup_E表不会导出。
+
+- bean的field级别导出
+导出配置时，bean中某个field根据分组导出，如下示例:
+```xml
+
+<bean name="DemoGroup">
+	<var name="id" type="int"/>
+	<var name="x1" type="int"/> 默认属于所有分组c,s,e
+	<var name="x2" type="int" group="c"/>属于 c 分组
+	<var name="x3" type="int" group="s"/>属于s分组
+	<var name="x4" type="int" group="c,s"/>属于c,s分组
+</bean>
+```
+当 -s client 时， id、x1、x2、x4字段导出。
+当 -s server 时， id、x1、x3、x4字段导出。
 
 
 
