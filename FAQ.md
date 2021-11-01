@@ -164,25 +164,34 @@ group定义了一个分组类型。 default表明，table未指定分组的情�
 service配置了某个service需要导出哪些分组。 service的name属性即 Luban.Client命令行参数里的 -s 参数。 例如，指定 -s all后，导出c,s,e分组的配置。
 
 #### 分组使用
-目前支持两种粒度的分组导出：table级别和bean字段级别。
-
-table定义和 bean的field定义都支持group属性，如果你在xml中定义table和bean，则如下面示例所示，如果在xlsx中配置，则同理在
-tables.xlsx的group列指定表级别分组，在beans.xlsx中的group列指定字段级别分组。如果在xlsx表中定义结构和数据，
-则在相应配置表中字段名列上添加&group=<分组>（比如desc&group=c)。
+目前支持两种粒度的分组导出：table级别和bean字段级别。table定义和 bean的field定义都支持group属性。
 
 
 - table 级别导出
-table的group属性如果不指定，则默认对所有group.default=1的分组导出，如果指定，则只对指定分组导出。可以有多个分组。如下
+table的group属性如果不指定，则默认对所有group.default=1的分组导出，如果指定，则只对指定分组导出。可以有多个分组。
+
+xml格式定义如下
 
 ```xml
 <table name="TbDemoGroup_C" value="DemoGroup" group="c" input="test/demo_group.xlsx"/> 此表只属于c分组
 <table name="TbDemoGroup_CS" value="DemoGroup" group="c,s" input="test/demo_group.xlsx"/> 此表属于c,s分组
 <table name="TbDemoGroup_E" value="DemoGroup" group="e" input="test/demo_group.xlsx"/> 此表只属于e分组
 ```
-Luban.Client生成时使用 -s client 参数时，只导出 TbDemoGroup_C和TbDemoGroup_CS表， 而TbDemoGroup_E表不会导出。
+xlsx格式定义如下
+
+|## | full_name| value_type| input| group | ... |
+| - | - | - | -| - | - |
+| | TbDemoGroup_C| DemoGroup| test/demo_group1.xlsx |c||
+||TbDemoGroup_CS|DemoGroup|test/demo_group2.xlsx|c,s||
+||TbDemoGroup_E|DemoGroup|test/demo_group3.xlsx|e||
+
+Luban.Client使用 -s client 参数时，只导出TbDemoGroup_C和TbDemoGroup_CS表，而TbDemoGroup_E表不会导出。
 
 - bean的field级别导出
-导出配置时，bean中某个field根据分组导出，如下示例:
+
+导出配置时，bean中某个field根据分组导出。
+
+xml定义格式如下：
 ```xml
 
 <bean name="DemoGroup">
@@ -193,6 +202,22 @@ Luban.Client生成时使用 -s client 参数时，只导出 TbDemoGroup_C和TbDe
 	<var name="x4" type="int" group="c,s"/>属于c,s分组
 </bean>
 ```
+如果在 \_\_bean__.xlsx 中定义bean，格式如下
+|##|full_name|sep|comment| field.name |fields.type|field.group|...|
+|-|-|-|-|-|-|-|-|
+||DemoGroup|||id|int|||
+|||||x1|int|||
+|||||x2|int|c||
+|||||x3|int|s||
+|||||x4|int|c,s||
+
+如果直接在数据表里定义的bean结构，格式如下
+|##|id|x1|x2&group=c|x3&group=s|x4&group=c,s|
+|-|-|-|-|-|-|
+|##type|int|int|int|int|int|
+|| 1|2|2|2|2|
+
+
 当 -s client 时， id、x1、x2、x4字段导出。
 当 -s server 时， id、x1、x3、x4字段导出。
 
