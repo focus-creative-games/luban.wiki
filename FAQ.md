@@ -99,12 +99,12 @@ dotnet %LUBAN_CLIENT_SERVER_DLL% -j cfg -- ^
 
 具体项目，可参见 [Typescript_Unity_Puerts_Json](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/TypeScript_Unity_Puerts_Json)
 
-### 如何在unity项目中使用c#代码加载配置
+### 如何在unity项目中使用c#代码加载json配置
 
 只需一行代码
 ```c#
 // 一行代码可以加载所有配置。 cfg.Tables 包含所有表的一个实例字段。
-var tables = new cfg.Tables(file => return new ByteBuf(File.ReadAllBytes(gameConfDir + "/" + file + ".bin")));
+var tables = new cfg.Tables(Loader);
 // 访问一个单例表
 Console.WriteLine(tables.TbGlobal.Name);
 // 访问普通的 key-value 表
@@ -112,17 +112,19 @@ Console.WriteLine(tables.TbItem.Get(12).Name);
 // 支持 operator []用法
 Console.WriteLine(tables.TbMail[1001].Desc);
 ```
-## 如何在unity+puers项目中使用typescript加载配置
+请自行实现合适的Loader函数，根据配置文件名file返回一个加载好的ByteBuf。 可借鉴[Csharp_Unity_Json](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Csharp_Unity_json)中的代码。
+
+## 如何在unity+puers项目中使用typescript加载json配置
 ```typescript
 // 一行代码可以加载所有配置。 cfg.Tables 包含所有表的一个实例字段。
-let tables = new cfg.Tables(f => JsHelpers.LoadFromFile(gameConfDir, f))
+let tables = new cfg.Tables(loader)
 // 访问一个单例表
 console.log(tables.TbGlobal.name)
 // 访问普通的 key-value 表
 console.log(tables.TbItem.get(12).Name)
 ```
 
-请自行实现一个类似 JsHelpers.LoadFromFile 这样的函数，根据表file 返回一个解析好的JSON对象.
+请自行实现一个Loader的函数，根据表file 返回一个解析好的JSON对象。可借鉴 [Typescript_Unity_Puerts_Json](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/TypeScript_Unity_Puerts_Json)中代码
 ### 如何在go项目中加载json配置
 ```go
 // 一行代码可以加载所有配置。 cfg.Tables 包含所有表的一个实例字段。
