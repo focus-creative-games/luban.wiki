@@ -116,5 +116,26 @@ xml定义格式如下：
 当 -s client 时， id、x1、x2、x4字段导出。
 当 -s server 时， id、x1、x3、x4字段导出。
 
+### luban支持怎样的数据文件组织形式
+支持以下几种组织形式，允许开发者根据情况灵活组织配置文件结构。例如可以一个表对应一个xlsx文件；可以多个表都放到同个xlsx文件；可以一个表对应多个xlsx文件；可以一个表对应一个目录。
+
+- 来自某个excel文件的所有单元薄
+- 来自某个excel文件的指定单元薄
+- 来自json、xml、lua、yaml文件
+- 来自目录树下所有文件，每个文件对应一个记录
+- 以上的随意组合
+
+### 策划希望将几个表的数据，每个占一个sheet，都放到一个xlsx中，支持这种方式吗?
+
+支持。 只需要取input的值为<sheet名>@<xlsx文件> 即可。例如表 demo.TbDemo1的input为 sheet1@demo.xlsx, dbdb.TbDemo2的input为sheet2@demo.xlsx。
+这样两个表的数据都放到一个xlsx文件中了。
+
+你甚至可以同时来自多个sheet，只要在input中用逗号分割来即可。
+
+### 策划希望将一个表的数据拆分为多个xlsx，如何操作？
+
+只要input中 填入这几个xlsx文件，以逗号分割即可。例如 demo.TbDemo的input="demo1.xlsx,demo2.xlsx"。
+
+
 
 
