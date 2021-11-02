@@ -123,6 +123,14 @@ xml定义格式如下：
 - lua
 - erlang
 
+### 当数据文件为xlsx文件时，luban会读入第一个sheet还是所有sheet？
+
+读入所有sheet，但是会忽略那些A1单元格内容不是##开头的sheet。
+
+### 策划想在xlsx中有一个非数据的sheet，该怎么做呢
+
+只要该sheet的A1单元格不以##开头即可。
+
 ### luban支持怎样的数据文件组织形式
 支持以下几种组织形式，允许开发者根据情况灵活组织配置文件结构。例如可以一个表对应一个xlsx文件；可以多个表都放到同个xlsx文件；可以一个表对应多个xlsx文件；可以一个表对应一个目录。
 
@@ -147,6 +155,10 @@ xml定义格式如下：
 ### 策划希望将一个表的数据拆分为多个xlsx，如何操作？
 
 只要input中填入这几个xlsx文件，以逗号分割即可。例如 demo.TbDemo的input="demo1.xlsx,demo2.xlsx"。
+
+### luban 支持哪些本地化机制 
+
+参见 [本地化](https://github.com/focus-creative-games/luban/blob/main/docs/l10n.md)
 
 
 
