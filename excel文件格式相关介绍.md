@@ -100,3 +100,17 @@ Luban.Client使用 -s client 参数时，只导出TbDemoGroup_C和TbDemoGroup_CS
 
 ### csv 支持非GKB或非UTF-8 编码吗
 支持。 luban会智能猜测出它的编码，正确处理。
+
+### 单元格可以不填，自动取字段类型的默认值吗？
+可以。 除了枚举、bean以外的数据，都可以留空。自动取默认值。注意非空字段的默认值是初始值，可空变量的默认值为null。例如int默认值是0，但int?的默认值是null。
+
+## 单元格可以取非0默认值吗？
+可以。在字段名上加上 xxx&default=value，则所有留空的单元格都会自动取value。如下图，id=2的记录，count=10,desc=haha。
+
+|##|id| count&default=10 | desc&default=haha|
+|-|-|-| - |
+|##type|int|int|string|
+|| 1|1|abc|
+||2|||
+
+
