@@ -40,8 +40,6 @@ pause
 
 - 至此，完成添加新表工具。 运行 check.bat 检查是否成功生成！
 
-
-
 ### 如何使用分组导出
 #### 分组的定义
 有哪些分组，是在\_\_root__.xml中定义的，可以完全自由配置，如下：
@@ -123,14 +121,6 @@ xml定义格式如下：
 - lua
 - erlang
 
-### 当数据文件为xlsx文件时，luban会读入第一个sheet还是所有sheet？
-
-读入所有sheet，但是会忽略那些A1单元格内容不是##开头的sheet。
-
-### 策划想在xlsx中有一个非数据的sheet，该怎么做呢
-
-只要该sheet的A1单元格不以##开头即可。
-
 ### luban支持怎样的数据文件组织形式
 支持以下几种组织形式，允许开发者根据情况灵活组织配置文件结构。例如可以一个表对应一个xlsx文件；可以多个表都放到同个xlsx文件；可以一个表对应多个xlsx文件；可以一个表对应一个目录。
 
@@ -140,26 +130,6 @@ xml定义格式如下：
 - 来自目录树下所有文件，每个文件对应一个记录
 - 以上的随意组合
 
-### 支持将 配置文件放到 %INPUT_DATA_DIR% 的子目录吗？
-支持。 可以任意组织文件位置，只需要它们都在 %INPUT_DATA_DIR% 目录下即可。 取配置表的input值为 <path/to/your/xlsx>即可，例如input="test/item/item.xlsx"。
-
-### 策划希望将几个表的数据，每个占一个sheet，都放到一个xlsx中，支持这种方式吗?
-
-支持。 只需要取input的值为<sheet名>@<xlsx文件> 即可。例如表 demo.TbDemo1的input为 sheet1@demo.xlsx, dbdb.TbDemo2的input为sheet2@demo.xlsx。
-这样两个表的数据都放到一个xlsx文件中了。
-
-如果你的xlsx文件在子目录下，比如 test/item/item.xlsx。 则sheet地址的写法为 <sheet>@test/item/item.xlsx。
-
-你甚至可以同时来自多个sheet，只要在input中用逗号分割来即可。
-
-### 策划希望将一个表的数据拆分为多个xlsx，如何操作？
-
-只要input中填入这几个xlsx文件，以逗号分割即可。例如 demo.TbDemo的input="demo1.xlsx,demo2.xlsx"。
-
 ### luban 支持哪些本地化机制 
 
 参见 [本地化](https://github.com/focus-creative-games/luban/blob/main/docs/l10n.md)
-
-
-
-
