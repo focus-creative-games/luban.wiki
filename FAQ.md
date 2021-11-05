@@ -66,17 +66,17 @@ table的group属性如果不指定，则默认对所有group.default=1的分组�
 xml格式定义如下
 
 ```xml
-<table name="TbDemoGroup_C" value="DemoGroup" group="c" input="test/demo_group.xlsx"/> 此表只属于c分组
-<table name="TbDemoGroup_CS" value="DemoGroup" group="c,s" input="test/demo_group.xlsx"/> 此表属于c,s分组
-<table name="TbDemoGroup_E" value="DemoGroup" group="e" input="test/demo_group.xlsx"/> 此表只属于e分组
+<table name="TbClothDisplay" value="ClothDisplay" group="c" input="test/cloth.xlsx"/> 此表只属于c分组
+<table name="TbItem" value="Item" group="c,s" input="test/item.xlsx"/> 此表属于c,s分组
+<table name="TbWindow" value="Window" group="e" input="test/window.xlsx"/> 此表只属于e分组
 ```
 xlsx格式定义如下
 
 |## | full_name| value_type| input| group | ... |
 | - | - | - | -| - | - |
-| | TbDemoGroup_C| DemoGroup| test/demo_group1.xlsx |c||
-||TbDemoGroup_CS|DemoGroup|test/demo_group2.xlsx|c,s||
-||TbDemoGroup_E|DemoGroup|test/demo_group3.xlsx|e||
+| | TbClothDisplay|ClothDisplay| test/cloth.xlsx |c||
+||TbItem|Item|test/item.xlsx|c,s||
+||TbWindow|Window|test/window.xlsx|e||
 
 Luban.Client使用 -s client 参数时，只导出TbDemoGroup_C和TbDemoGroup_CS表，而TbDemoGroup_E表不会导出。
 
