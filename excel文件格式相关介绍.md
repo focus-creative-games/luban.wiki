@@ -1,3 +1,7 @@
+### excel格式相关完整文档
+[excel格式介绍](https://github.com/focus-creative-games/luban/blob/main/docs/data_excel.md) 。
+其中一些文档已经过时，请以主页为准
+
 ### 如何创建一个普通的xlsx 配置表
 - 假设你要创建的配置为装备表.
 - 在MyConfigs/Datas 目录下创建 equip.xlsx（实践中推荐按模块创建子目录，在模块目录创建配置，便于维护管理）, 其内容如下
