@@ -62,7 +62,7 @@ luban支持数据tag的概念。 excel第一列为tag。
 支持。 只需要取input的值为<sheet名>@<xlsx文件> 即可。例如表 demo.TbDemo1的input为 sheet1@demo.xlsx, dbdb.TbDemo2的input为sheet2@demo.xlsx。
 这样两个表的数据都放到一个xlsx文件中了。
 
-如果你的xlsx文件在子目录下，比如 test/item/item.xlsx。 则sheet地址的写法为 <sheet>@test/item/item.xlsx。
+如果你的xlsx文件在子目录下，比如 test/item/item.xlsx。 则sheet地址的写法为 sheet@test/item/item.xlsx。
 
 你甚至可以同时来自多个sheet，只要在input中用逗号分割来即可。
 
