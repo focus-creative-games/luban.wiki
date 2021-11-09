@@ -1,5 +1,5 @@
 ### 准备工作
-- 安装 dotnet sdk 5.0
+- 安装 [dotnet sdk 6.0](https://dotnet.microsoft.com/download/dotnet/6.0)
 - 下载 [luban_examples](https://github.com/focus-creative-games/luban_examples) 项目
 
 ### 如何初始化一个策划配置项目
