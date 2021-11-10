@@ -3,14 +3,14 @@
 - 下载 [luban_examples](https://github.com/focus-creative-games/luban_examples) 项目
 
 ### 如何初始化一个策划配置项目
-- 完成上面所说的装备工作
+- 完成上面所说的准备工作
 - 创建你们项目策划配置目录，假设叫 MyConfigs
 - 将 luban_examples/MiniDesignerConfigsTemplate目录下的 Datas目录和Defines目录拷贝到 MyConfigs目录下
 - 创建 MyConfigs/check.bat脚本（如linux或mac请酌情相应调整，但原理不变），其内容如下
 ```bat
 set LUBAN_CLIENT=dotnet %PATH_OF_LUBAN_SERVER_DLL%
 
-%LUBAN_CLIENT% -j cfg --^
+%LUBAN_CLIENT% -j cfg -- ^
  -d Defines\__root__.xml ^
  --input_data_dir Datas ^
  --output_data_dir output_json ^
@@ -24,7 +24,7 @@ pause
 
 ### 如何创建一个普通的配置表
 - 假设你要创建的配置为装备表.
-- 在MyConfigs/Datas 目录下创建 equip.xlsx（实践中推荐按模块创建子目录，在模块目录创建配置，便于维护管理）, 其内容如下
+- 在MyConfigs/Datas 目录下创建 equip.xlsx（实践中推荐按**模块**创建子目录，比如装备模块的配置都在equip目录下，便于维护管理）, 其内容如下
 
 | ## | id | name | attr |
 | - | - | - | - |
@@ -32,11 +32,11 @@ pause
 | | 1 | equip1 | 10|
 | | 2 | equip2 | 15|
 
-- 在 MyConfigs/Datas/__tables__.xlsx 里新增一行。 有些不相关列被忽略了
+- 在 MyConfigs/Datas/\_\_tables__.xlsx 里新增一行。 有些不相关列被忽略了
 
 |##|full_name|value_type|define_from_excel|input|...|
 |-|-|-|-|-|-|
-||demo.TbItem|Item|true|物品表.xlsx|
+||demo.TbItem|demo.Item|true|equip.xlsx|
 
 - 至此，完成添加新表工具。 运行 check.bat 检查是否成功生成！
 
@@ -44,13 +44,13 @@ pause
 #### 分组的定义
 有哪些分组，是在\_\_root__.xml中定义的，可以完全自由配置，如下：
 ```xml
-	<group name="c" default="1"/> client
-	<group name="s" default="1"/> server
-	<group name="e" default="1"/> editor
+<group name="c" default="1"/> client
+<group name="s" default="1"/> server
+<group name="e" default="1"/> editor
 	
-	<service name="server" manager="Tables" group="s"/>
-	<service name="client" manager="Tables" group="c"/>
-	<service name="all" manager="Tables" group="c,s,e"/>
+<service name="server" manager="Tables" group="s"/>
+<service name="client" manager="Tables" group="c"/>
+<service name="all" manager="Tables" group="c,s,e"/>
 ```
 group定义了一个分组类型。 default表明，table未指定分组的情况下，是否默认属于此分组。
 
@@ -68,15 +68,15 @@ xml格式定义如下
 ```xml
 <table name="TbClothDisplay" value="ClothDisplay" group="c" input="test/cloth.xlsx"/> 此表只属于c分组
 <table name="TbItem" value="Item" group="c,s" input="test/item.xlsx"/> 此表属于c,s分组
-<table name="TbWindow" value="Window" group="e" input="test/window.xlsx"/> 此表只属于e分组
+<table name="TbWidget" value="Window" group="e" input="test/widget.xlsx"/> 此表只属于e分组
 ```
 xlsx格式定义如下
 
 |## | full_name| value_type| input| group | ... |
 | - | - | - | -| - | - |
-| | TbClothDisplay|ClothDisplay| test/cloth.xlsx |c||
-||TbItem|Item|test/item.xlsx|c,s||
-||TbWindow|Window|test/window.xlsx|e||
+| | TbClothDisplay|ClothDisplay| cloth/cloth.xlsx |c||
+||TbItem|Item|item/item.xlsx|c,s||
+||TbWidget|Widget|ui/widget.xlsx|e||
 
 Luban.Client使用 -s client 参数时，只导出TbDemoGroup_C和TbDemoGroup_CS表，而TbDemoGroup_E表不会导出。
 
