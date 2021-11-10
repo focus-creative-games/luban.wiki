@@ -28,7 +28,7 @@
 
 只要该sheet的A1单元格不以##开头即可。
 
-### 不想注释掉某一列，该如何做
+### 想注释掉某一列，该如何做
 将列名取空，或者 #xxxx, \_\_xxxx 这样的名称。
 
 ### 想注释掉某一行记录，该如何做
@@ -56,6 +56,9 @@ luban支持数据tag的概念。 excel第一列为tag。
 
 ### 支持将 配置文件放到 %INPUT_DATA_DIR% 的子目录吗？
 支持。 可以任意组织文件位置，只需要它们都在 %INPUT_DATA_DIR% 目录下即可。 取配置表的input值为 <path/to/your/xlsx>即可，例如input="test/item/item.xlsx"。
+
+### 配置表的数据可以只来自某个sheet吗？
+可以。 只需要取input的值为<sheet名>@<xlsx文件> 即可。
 
 ### 策划希望将几个表的数据，每个占一个sheet，都放到一个xlsx中，支持这种方式吗?
 
