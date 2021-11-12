@@ -19,6 +19,84 @@
 ||demo.TbItem|Item|true|物品表.xlsx|
 
 - 至此，完成添加新表工具。 运行 check.bat 检查是否成功生成！
+### excel 标题头行的介绍
+- A1 单元格必须是 ## 或者 ##column(表示纵表)。
+- 第1列单元格为 ##type 表示这行是 类型定义行
+- 第1列单元格以##**开头** 表示这是注释行，如果有多个##行，默认以第一个行作为代码中字段的注释，你可以通过##comment 显式指定某行为代码注释行。
+- 填写多级字段名行时，以##field 表示这是次级字段行
+
+
+<table border="1">
+
+<tr align="center">
+  <td>##</td>
+  <td>id</td>
+  <td>name</td>
+  <td colspan="6">stages</td>
+</tr>
+<tr align="center">
+  <td>##field</td>
+  <td/>
+  <td/>
+  <td>id</td>
+  <td>name</td>
+  <td>desc</td>
+  <td>location</td>
+  <td>item_id</td>
+  <td>num</td>
+</tr>
+<tr align="center">
+  <td>##type</td>
+  <td>int</td>
+  <td>string</td>
+  <td colspan="6">list,Stage</td>
+</tr>
+<tr align="center">
+  <td>##</td>
+  <td>id</td>
+  <td>desc1</td>
+  <td>desc1</td>
+  <td>desc2</td>
+  <td>desc3</td>
+  <td>desc4</td>
+  <td>desc5</td>
+  <td>desc6</td>
+</tr>
+<tr align="center">
+  <td>##comment</td>
+  <td>id</td>
+  <td>名字</td>
+  <td>注释1</td>
+  <td>desc2</td>
+  <td>desc3</td>
+  <td>desc4</td>
+  <td>desc5</td>
+  <td>desc6</td>
+</tr>
+
+<tr align="center">
+<td/>
+<td>1</td>
+<td>task1</td>
+<td>1</td><td>stage1</td><td>stage desc1</td><td>1,2,3</td><td>1001</td><td>1</td>
+</tr>
+<tr align="center">
+<td/><td/><td/><td>2</td><td>stage2</td><td>stage desc2</td><td>1,2,3</td><td>1001</td><td>1</td>
+</tr>
+<tr align="center">
+<td/><td/><td/><td>3</td><td>stage3</td><td>stage desc3</td><td>1,2,3</td><td>1002</td><td>1</td>
+</tr>
+<tr align="center">
+<td/><td>2</td>
+<td>task2</td>
+<td>1</td><td>stage1</td><td>stage desc1</td><td>1,2,3</td><td>1001</td><td>1</td>
+</tr>
+<tr align="center">
+<td/><td/><td/><td>2</td><td>stage2</td><td>stage desc2</td><td>1,2,3</td><td>1002</td><td>1</td>
+</tr>
+
+</table>
+
 
 ### 当数据文件为xlsx文件时，luban会读入第一个sheet还是所有sheet？
 
