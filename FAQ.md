@@ -40,6 +40,21 @@ pause
 
 - 至此，完成添加新表工具。 运行 check.bat 检查是否成功生成！
 
+### 如何指定主键
+普通表支持主键概念，单例表无主键 。 默认情况下，记录bean的第一个字段作为主键，如果不是，则可以手动指定。
+
+假设 TbTest表的记录为Test类型，你想用Test的my_index字段作为key，则：
+
+- 如果在xml里定义表，则在table的index属性中指定主键字段名，如下：
+```xml
+<table name="TbTest" value="Test" index="my_index"/>
+```
+- 如果在 table.xlsx里定义表，则在index列指定主键名，如下
+
+|##|full_name|value_type|define_from_excel|input|index|...|
+|-|-|-|-|-|-|-|
+||TbTest|Test|true|equip.xlsx|my_index|
+
 ### 如何使用分组导出
 #### 分组的定义
 有哪些分组，是在\_\_root__.xml中定义的，可以完全自由配置，如下：
