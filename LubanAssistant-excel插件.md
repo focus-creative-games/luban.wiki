@@ -33,6 +33,9 @@
    - 保存选中的一部分记录。 选择要保存的记录所在的行，点击 "保存选中" 即可
    - 保存全部。 点击 "保存全部" 即可
 
+### 有没有使用示例
+[luban_examples](https://github.com/focus-creative-games/luban_examples) 项目下 DesignerConfigs/Datas/test目录的 luban_assistant_test_json.xlsx和luban_assistant_test_multi_rows.xlsx 是两个例子。
+
 ### 对于以json格式的保存的表，有什么要求？
 符合luban数据源要求的都可以被加载到LubanAssistant中，但LubanAssistant保存时，会将每个记录以对应的key作文件名，保存到input指定的路径中。
 因此要求table的input必须为目录。
