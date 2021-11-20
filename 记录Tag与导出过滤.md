@@ -8,7 +8,7 @@ luban支持记录级别的tag标记，每个数据可以有0到多个tag。 tag�
 
 |##|id|name|
 |-|-|-|
-|##|int|string|
+|##type|int|string|
 ||1|xxx|
 |dev|2|xxx|
 |debug|3|yyy|
