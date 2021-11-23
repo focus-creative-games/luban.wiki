@@ -183,14 +183,15 @@ luban支持数据tag的概念。 excel第一列为tag。
 
 Luban.Client使用 -s client 参数时，只导出TbDemoGroup_C和TbDemoGroup_CS表，而TbDemoGroup_E表不会导出。
 
-### csv 支持非GKB或非UTF-8 编码吗
-支持。 luban会智能猜测出它的编码，正确处理。
+### 支持非GKB和UTF-8编码的csv文件
 
-### 单元格可以不填，自动取字段类型的默认值吗？
-可以。 除了枚举、bean以外的数据，都可以留空。自动取默认值。注意非空字段的默认值是初始值，可空变量的默认值为null。例如int默认值是0，但int?的默认值是null。
+luban会智能猜测出它的编码，正确处理。
 
-## 单元格可以取非0默认值吗？
-可以。在字段名上加上 xxx&default=value，则所有留空的单元格都会自动取value。如下图，id=2的记录，count=10,desc=haha。
+### 单元格留空取默认值
+除了枚举、bean以外的数据，都可以留空。自动取默认值。注意非空字段的默认值是初始值，可空变量的默认值为null。例如int默认值是0，但int?的默认值是null。
+
+### 单元格取非0默认值
+只对excel格式有效。在字段名上加上 xxx&default=value，则所有留空的单元格都会自动取value。如下图，id=2的记录，count=10,desc=haha。
 
 |##|id| count&default=10 | desc&default=haha|
 |-|-|-| - |
@@ -198,4 +199,158 @@ Luban.Client使用 -s client 参数时，只导出TbDemoGroup_C和TbDemoGroup_CS
 || 1|1|abc|
 ||2|||
 
+### 多行记录填写
+目前只对容器类型字段支持多行。字段名前加*,如 *stages,或者添加multi_rows=1参数也行，如stages#multi_rows=1。
+一旦标记字段为多行，每行会作为字段的一个元素读入，例如 list,bean类型，则每行读入一个bean结构。
 
+多行可以嵌套，即多行字段中，某个字段本身也可以是多行记录。 示例可参见[multi_rows_record](https://github.com/focus-creative-games/luban_examples/blob/main/DesignerConfigs/Datas/test/multi_rows_record.xlsx) 
+
+```xml
+<bean name="Stage">
+	<var name="id" type="int"/>
+	<var name="name" type="string"/>
+	<var name="desc" type="string"/>
+	<var name="location" type="vector3"/>
+	<var name="reward_item_id" type="int"/>
+	<var name="reward_item_count" type="int"/>
+</bean>
+```
+
+<table border="1">
+<tr align="center">
+<td>##</td>
+<td>id</td>
+<td>name</td>
+<td colspan="6">*stages</td>
+</tr>
+<tr align="center">
+<td>##type</td>
+<td>int</td>
+<td>string</td>
+<td colspan="6">list,Stage</td>
+</tr>
+<tr align="center">
+<td>##</td>
+<td>id</td>
+<td>desc</td>
+<td colspan="6">stage info</td>
+</tr>
+<tr align="center">
+<td/>
+<td>1</td>
+<td>task1</td>
+<td>1</td><td>stage1</td><td>stage desc1</td><td>1,2,3</td><td>1001</td><td>1</td>
+</tr>
+<tr align="center">
+<td/>
+<td/><td/><td>2</td><td>stage2</td><td>stage desc2</td><td>1,2,3</td><td>1001</td><td>1</td>
+</tr>
+<tr align="center">
+<td/><td/><td/><td>3</td><td>stage3</td><td>stage desc3</td><td>1,2,3</td><td>1002</td><td>1</td>
+</tr>
+<tr align="center">
+<td/>
+<td>2</td>
+<td>task2</td>
+<td>1</td><td>stage1</td><td>stage desc1</td><td>1,2,3</td><td>1001</td><td>1</td>
+</tr>
+<tr align="center">
+<td/><td/><td/><td>2</td><td>stage2</td><td>stage desc2</td><td>1,2,3</td><td>1002</td><td>1</td>
+</tr>
+</table>
+
+### 层级标题头 (hierarchy title)
+在多行数据或者深层次嵌套的数据中，如果数据字段较多，填写时不易区分子元素。luban提供层级标题实现深层次的子字段对应。以上面的多行数据列表为例,第一列为##+表示这是个子字段行。
+
+<table border="1">
+
+<tr align="center">
+  <td>##</td>
+  <td>id</td>
+  <td>name</td>
+  <td colspan="6">stages</td>
+</tr>
+<tr align="center">
+  <td>##+</td>
+  <td/>
+  <td/>
+  <td>id</td>
+  <td>name</td>
+  <td>desc</td>
+  <td>location</td>
+  <td>item_id</td>
+  <td>num</td>
+</tr>
+<tr align="center">
+  <td>##type</td>
+  <td>int</td>
+  <td>string</td>
+  <td colspan="6">list,Stage</td>
+</tr>
+<tr align="center">
+  <td>##</td>
+  <td>id</td>
+  <td>desc1</td>
+  <td>desc1</td>
+  <td>desc2</td>
+  <td>desc3</td>
+  <td>desc4</td>
+  <td>desc5</td>
+  <td>desc6</td>
+</tr>
+
+<tr align="center">
+<td/>
+<td>1</td>
+<td>task1</td>
+<td>1</td><td>stage1</td><td>stage desc1</td><td>1,2,3</td><td>1001</td><td>1</td>
+</tr>
+<tr align="center">
+<td/><td/><td/><td>2</td><td>stage2</td><td>stage desc2</td><td>1,2,3</td><td>1001</td><td>1</td>
+</tr>
+<tr align="center">
+<td/><td/><td/><td>3</td><td>stage3</td><td>stage desc3</td><td>1,2,3</td><td>1002</td><td>1</td>
+</tr>
+<tr align="center">
+<td/><td>2</td>
+<td>task2</td>
+<td>1</td><td>stage1</td><td>stage desc1</td><td>1,2,3</td><td>1001</td><td>1</td>
+</tr>
+<tr align="center">
+<td/><td/><td/><td>2</td><td>stage2</td><td>stage desc2</td><td>1,2,3</td><td>1002</td><td>1</td>
+</tr>
+
+</table>
+### 单例表
+有一些配置全局只有一份，比如 公会模块的开启等级，背包初始大小，背包上限。此时使用单例表来配置这些数据比较合适。
+
+| ##| guld_open_level | bag_init_capacity | bag_max_capacity | newbie_tasks |
+| - |- | - | - | - |
+| ##type | int | int | int | list,int|
+| ## |desc1 | desc 2 | desc 3 | desc 4 |
+| | 10 | 100| 500| 10001,10002 |
+
+### 纵表
+
+有些表，比如单例表，如果纵着填，一行一个字段，会比较舒服。A1为##column表示使用纵表模式。纵表格式仅仅是将横表转了90度，其他方式完全相同。 示例如下。
+
+<table border="1">
+<tr align="center">
+<td>##column</td>
+<td>##type</td>
+<td>##</td>
+<td></td>
+</tr>
+<tr align="center">
+<td>guild_open_level</td><td>int</td><td>desc1</td><td>10</td>
+</tr>
+<tr align="center">
+<td>bag_init_capacity</td><td>int</td><td>desc2</td><td>100</td>
+</tr>
+<tr align="center">
+<td>bag_max_capacity</td><td>int</td><td>desc3</td><td>500</td>
+</tr>
+<tr align="center">
+<td>newbie_tasks</td><td>list,int</td><td>desc4</td><td>10001,10002</td>
+</tr>
+</table>
