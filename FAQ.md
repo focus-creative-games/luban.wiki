@@ -15,7 +15,19 @@
 ||TbTest|Test|true|equip.xlsx|my_index|
 
 ### 支持多主键吗？
-不支持。 但你可以通过记录bean中定义一个map字段或者array的方式达到相似的效果。
+考虑到很多语言并不原生支持多主键的语法，所以不支持多主键实现。 但你可以通过定义一个map或者array类型的子字段，并且配合多行记录的方式达到相似的效果。
+
+<table border="1">
+<tr align="center">  <td>##</td> <td>key1</td> <td colspan="3">*secondary_datas</td> </tr>
+<tr align="center">  <td>##+</td> <td></td> <td>key2</td> <td>num</td> <td>desc</td> </tr>
+<tr align="center">  <td>##type</td> <td>int</td> <td colspan="3">list,SecondaryData</td> </tr>
+<tr align="center">  <td></td> <td>1</td> <td >1</td><td>10</td><td>aaa</td> </tr>
+<tr align="center">  <td></td> <td></td> <td >3</td><td>20</td><td>bbb</td> </tr>
+<tr align="center">  <td></td> <td></td> <td >5</td><td>30</td><td>abc</td> </tr>
+<tr align="center">  <td></td> <td>2</td> <td >2</td><td>10</td><td>aaa</td> </tr>
+<tr align="center">  <td></td> <td></td> <td >4</td><td>20</td><td>bbb</td> </tr>
+</table>
+
 
 ### 如何使用分组导出
 #### 分组的定义
