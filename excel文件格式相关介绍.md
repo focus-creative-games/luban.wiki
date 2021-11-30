@@ -321,6 +321,43 @@ luban会智能猜测出它的编码，正确处理。
 </tr>
 
 </table>
+
+<table border="1">
+
+<tr align="center">
+  <td>##</td>
+  <td>id</td>
+  <td>name</td>
+  <td colspan="9">items</td>
+</tr>
+<tr align="center">
+  <td>##type</td>
+  <td>int</td>
+  <td>string</td>
+  <td colspan="9">list,Item</td>
+</tr>
+
+<tr align="center">
+  <td>##+</td>
+  <td></td>
+  <td></td>
+  <td colspan="3">0</td>
+  <td colspan="3">1</td>
+  <td colspan="3">2</td>
+</tr>
+<tr align="center">
+  <td>##+</td>
+  <td/>
+  <td/>
+  <td>item_id</td><td>num</td><td>desc</td>
+  <td>item_id</td><td>num</td><td>desc</td>
+  <td>item_id</td><td>num</td><td>desc</td>
+</tr>
+
+<tr align="center"><td/><td>1</td><td>task1</td><td>1</td><td>10</td><td>desc1</td><td>2</td><td>12</td><td>desc2</td><td>3</td><td>13</td><td>desc3</td></tr>
+<tr align="center"><td/><td>2</td><td>task1</td><td>3</td><td>30</td><td>desc3</td><td>4</td><td>40</td><td>desc4</td></tr>
+<tr align="center"><td/><td>3</td><td>task1</td><td>5</td><td>50</td><td>desc5</td></tr>
+</table>
 ### 单例表
 有一些配置全局只有一份，比如 公会模块的开启等级，背包初始大小，背包上限。此时使用单例表来配置这些数据比较合适。
 
