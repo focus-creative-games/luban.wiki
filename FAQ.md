@@ -1,6 +1,17 @@
+### 有几种表模式
+支持三种表模式，通过table.mode指定。 未指定mode属性情况下，如果index为空或者主键个数为1，则为map表，否则为list表。
+
+- map表。 即最常见的 单主键 key-value表。
+- list表。 列表表。支持0-n个主键。可以有任意多个主键。 list又细分为3种
+  - 无主键模式
+  - 联合多主键模式
+  - 独立多主键模式
+- singleton单例表
 
 ### 如何指定主键
-普通表支持主键概念，单例表无主键 。 默认情况下，记录bean的第一个字段作为主键，如果不是，则可以手动指定。
+table的index字段指定主键列表。
+
+普通表支持主键概念，list表支持0到多个主键，单例表无主键 。 未指定mode和index的情况下，自动为mode=map模式，并记录bean的第一个字段作为主键。
 
 假设 TbTest表的记录为Test类型，你想用Test的my_index字段作为key，则：
 
@@ -15,18 +26,67 @@
 ||TbTest|Test|true|equip.xlsx|my_index|
 
 ### 支持多主键吗？
-考虑到很多语言并不原生支持多主键的语法，所以不支持多主键实现。 但你可以通过定义一个map或者array类型的子字段，并且配合多行记录的方式达到相似的效果。
+支持。 table mode=list时，支持联合多主键模式和独立多主键模式。
+### 列表表 （无主键模式）
 
-<table border="1">
-<tr align="center">  <td>##</td> <td>key1</td> <td colspan="3">*secondary_datas</td> </tr>
-<tr align="center">  <td>##+</td> <td></td> <td>key2</td> <td>num</td> <td>desc</td> </tr>
-<tr align="center">  <td>##type</td> <td>int</td> <td colspan="3">list,SecondaryData</td> </tr>
-<tr align="center">  <td></td> <td>1</td> <td >1</td><td>10</td><td>aaa</td> </tr>
-<tr align="center">  <td></td> <td></td> <td >3</td><td>20</td><td>bbb</td> </tr>
-<tr align="center">  <td></td> <td></td> <td >5</td><td>30</td><td>abc</td> </tr>
-<tr align="center">  <td></td> <td>2</td> <td >2</td><td>10</td><td>aaa</td> </tr>
-<tr align="center">  <td></td> <td></td> <td >4</td><td>20</td><td>bbb</td> </tr>
-</table>
+有时候只想得到一个记录列表，无主键。mode="list"并且index为空，表示无主键表。
+
+定义表
+```xml
+<table name="TbNotKeyList" value="NotKeyList" mode="list" input="not_key_list.xlsx"/>
+```
+
+示例数据表
+
+|##|x|y|z| num|
+|-|-|-|-|-|
+|##type|int|long|string|int|
+||1|1|aaa|123|
+||1|1|bbb|124|
+||1|2|aaa|134|
+||2|1|aaa|124|
+||5|6|xxx|898|
+
+
+### 多主键表（联合索引）
+
+多个key构成联合唯一主键。使用"+"分割key，表示联合关系。
+
+定义表
+```xml
+<table name="TbUnionMultiKey" value="UnionMultiKey" index="key1+key2+key3" input="union_multi_key.xlsx"/>
+```
+
+示例数据表
+
+|##|key1|key2|key3| num|
+|-|-|-|-|-|
+|##type|int|long|string|int|
+||1|1|aaa|123|
+||1|1|bbb|124|
+||1|2|aaa|134|
+||2|1|aaa|124|
+||5|6|xxx|898|
+
+### 多主键表（独立索引）
+
+多个key，各自独立唯一索引。与联合索引写法区别在于使用 ","来划分key，表示独立关系。
+
+定义表
+```xml
+<table name="TbMultiKey" value="MultiKey" index="key1,key2,key3" input="multi_key.xlsx"/>
+```
+
+示例数据表
+ 
+|##|key1|key2|key3| num|
+|-|-|-|-|-|
+|##type|int|long|string|int|
+||1|2|aaa|123|
+||2|4|bbb|124|
+||3|6|ccc|134|
+||4|8|ddd|124|
+||5|1|eee|898|
 
 
 ### 如何使用分组导出
