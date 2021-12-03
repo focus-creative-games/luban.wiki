@@ -644,19 +644,18 @@ xml中定义如下
   <td>##</td>
   <td>id</td>
   <td>name</td>
-  <td colspan="6">stage</td>
+  <td colspan="5">stage</td>
 </tr>
 <tr align="center">
   <td>##type</td>
   <td>int</td>
   <td>string</td>
-  <td colspan="6">Stage</td>
+  <td colspan="5">Stage</td>
 </tr>
 <tr align="center">
   <td>##+</td>
   <td/>
   <td/>
-  <td>id</td>
   <td>name</td>
   <td>desc</td>
   <td>location</td>
@@ -666,8 +665,7 @@ xml中定义如下
 <tr align="center">
   <td>##</td>
   <td>id</td>
-  <td>desc1</td>
-  <td>desc1</td>
+  <td>name</td>
   <td>desc2</td>
   <td>desc3</td>
   <td>desc4</td>
@@ -677,11 +675,13 @@ xml中定义如下
 
 <tr align="center">
 <td/>
-<td>1</td>
-<td>task1</td>
-<td>1</td><td>stage1</td><td>stage desc1</td><td>1,2,3</td><td>1001</td><td>1</td>
+<td>1</td><td>task1</td><td>stage1</td><td>stage desc1</td><td>1,2,3</td><td>1001</td><td>1</td>
 </tr>
 
+<tr align="center">
+<td/>
+<td>2</td><td>task2</td><td>stage2</td><td>stage desc2</td><td>3,4,5</td><td>2001</td><td>3</td>
+</tr>
 
 </table>
 
@@ -771,8 +771,8 @@ xml中定义如下
 </tr>
 
 <tr align="center"><td/><td>1</td><td>task1</td><td>1</td><td>10</td><td>desc1</td><td>2</td><td>12</td><td>desc2</td><td>3</td><td>13</td><td>desc3</td></tr>
-<tr align="center"><td/><td>2</td><td>task1</td><td>3</td><td>30</td><td>desc3</td><td>4</td><td>40</td><td>desc4</td></tr>
-<tr align="center"><td/><td>3</td><td>task1</td><td>5</td><td>50</td><td>desc5</td></tr>
+<tr align="center"><td/><td>2</td><td>task1</td><td>3</td><td>30</td><td>desc3</td><td>4</td><td>40</td><td>desc4</td><td/><td/><td/></tr>
+<tr align="center"><td/><td>3</td><td>task1</td><td>5</td><td>50</td><td>desc5</td><td/><td/><td/><td/><td/><td/></tr>
 </table>
 
 - map 类型的多级子标题
