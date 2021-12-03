@@ -634,7 +634,7 @@ excel子定义文件与xml子定义文件几乎完全等价（除了不能定义
 
 
 <table border="1">
-<tr align="center"><td>##</td><td>full_name</td>><td>sep</td><td>comment</td><td>tags</td><td colspan="5">*fields</td></tr>
+<tr align="center"><td>##</td><td>full_name</td><td>sep</td><td>comment</td><td>tags</td><td colspan="5">*fields</td></tr>
 <tr align="center"><td>##+</td><td/><td/><td/><td/><td>name</td><td>type</td><td>group</td><td>comment</td><td>tags</td></tr>
 
 <td align="center"><td>test.DemoBean1</td><td></td><td/><td/><td>x1</td><td>int</td><td></td><td></td><td/></tr>
