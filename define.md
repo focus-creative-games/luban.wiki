@@ -1,16 +1,16 @@
-### 介绍
+# 介绍
 定义由两类文件构成
-- root.xml
-   根定义文件。包括topmodule,branch,group,import,service等等设置项。
+- 根定义文件
+  文件名一般为root.xml或者 \_\_root\_\_.xml。包括topmodule,branch,group,import,service等等设置项。
 - 子定义文件
   包含配置表相关的定义。包括table, bean, enum定义。配置表定义既可以在xml中配置，也可以在excel文件中定义，每个项目可根据偏好自由选择，甚至可以同时存在。
 
-### root.xml 
+# 根定义文件
 root.xml是定义的根文件，luban从root.xml直接和间接获得所有的定义相关数据。root.xml中定义了一些生成的设置参数，以及通过import和importexcel
 指明了具体的配置表定义相关的定义文件。
 
 root.xml包含以下设置项：
-#### topmodule
+## topmodule
 指定了顶层命名空间。为会所有生成的代码类添加此顶层命名空间，避免生成的代码与其他其他代码产生定义冲突。
 
 topmodule参数可选，默认为空。不过一般推荐值为cfg。
@@ -18,7 +18,7 @@ topmodule参数可选，默认为空。不过一般推荐值为cfg。
 <topmodule name="cfg"/>
 ```
 
-#### patch
+## patch
 
 用于本地化，制作有细微区别的多地区配置数据。可以有0个或者多个。
 
@@ -27,7 +27,7 @@ topmodule参数可选，默认为空。不过一般推荐值为cfg。
 <patch name="en"/>
 ```
 
-#### group
+## group
 实际项目中往往需要为某此table或bean中的字段指定只对服务器或客户端导出，分组机制用于解决这个问题。目前支持两种粒度的分组:表级别分组和字段级别分组。
 
 group用于定义一个分组，配置表定义中指定的分组必须为这些在root.xml提前定义好的分组。可以有0到多个分组，实际的游戏项目中，一般至少会定义c,s这两个分组。
@@ -40,14 +40,15 @@ default参与用于表示 如果table未指定group，是否默认属于此分�
 <group name="e" default="1"/>
 ```
 
-#### import
+## import
 导入xml格式的子定义文件。即可以是具体的某个xml文件，也可以是目录（自动遍历该目录树，加载所有xml定义）。可以有0到多个。
 
 ```xml
 <import name="item.xml"/>
 <import name="."/>
 ```
-#### importexcel
+## importexcel
+
 导出excel格式的子定义文件。与xml定义文件不同，xml定义文件中可以同时包含enum,table,table定义，excel格式的定义文件，相应分enum,bean,table
 三种类型，每种类型的文件只能定义一种结构。 每个类型的定义文件都可以有0到多个。
 
@@ -62,7 +63,7 @@ default参与用于表示 如果table未指定group，是否默认属于此分�
 <importexcel name="table.xlsx" type="table"/>
 ```
 
-### externalselector
+# externalselector
 外部类的选择器，可以有多个。选择器用于指示对于某个定义了externaltype的类，选择哪个mapper。
 
 例如你定义了Color类，你可以定义在selector为unity的情况下，将Color类映射为UnityEngine.Color类，方便使用。而服务器没有
@@ -73,7 +74,7 @@ default参与用于表示 如果table未指定group，是否默认属于此分�
 <externalselector name="cocos"/>
 ```
 
-### service 
+# service 
 service为导出目标。命令行参数中的 -s(--service)参数即指它。项目一般至少会包含client和server及all这三个导出目标。
 
 - name 表示service名。可以任意定义。
@@ -91,7 +92,8 @@ service为导出目标。命令行参数中的 -s(--service)参数即指它。�
 <service name="all" manager="Tables" group="c,s,e"/>
 ```
 
-### xml 子定义文件
+# xml 子定义文件
+
 可以包含module,bean,enum,table这些定义。
 
 典型的表定义如下：
@@ -110,7 +112,7 @@ service为导出目标。命令行参数中的 -s(--service)参数即指它。�
 </module>
 ```
 
-#### module 定义
+## module 定义
 name属性为模块名。可以为空，也可以为多级模块名，如xx.yy。模块中可以嵌套定义子模块，子模块会继承父模块的命名空间。在模块中定义的类型，命名空间为模块全名。
 如下面的Abc类，全名为 xx.yy.Abc，而Def类的命名为xx.zz.Def。
 
@@ -125,7 +127,7 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 </module>
 ```
 
-#### enum 定义
+## enum 定义
 定义一个枚举。格式如下
 
 ```xml
@@ -144,10 +146,10 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 
 ==**策划填写枚举值时，即可以填枚举名，也可以填枚举别名，也可以填对应的整数。**==
 
-#### bean 定义
+## bean 定义
 定义一个结构类型。结构类型又分两种，普通结构和多态结构。
 
-##### 普通格式
+### 普通格式
 
 必须包含至少一个字段（不允许字段数为0，避免list,bean之类的数据 无限读入的情况）。格式如下：
 
@@ -171,7 +173,7 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 - var.path 资源引用。可选。指向一个资源名。 会检查此字段是否指向有效的资源，避免策划填错而产生运行时错误。
 - var.tag 字段tag。可选。格式为 tag="tag1=xxx#tag2=bb#tag3=ccc"。用于为字段添加一些tag。主要用于自定义代码生成时对一些字段特殊处理。
 
-##### 多态结构
+### 多态结构
 
 除了像普通结构那样定义自身的子字段外，也可以在定义的最后，包含1到多个子结构。类似OOP的概念，子结构会继承父结构的所有字段。子结构既可以是普通
 结构，也可以是多态结构。允许任意继承层次的多态结构定义。
@@ -200,7 +202,7 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 </bean>
 ```
 
-#### table 定义
+## table 定义
 定义一个表。 格式如下：
 
 ```xml
@@ -216,7 +218,7 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 - input。表数据源。可以有多个，以','分割。每个数据源可以是文件，目录，xlsx中的某个单元薄，json中的某个字段，等等。
 - group。 表分组。 可选。值可以多个，以','分割，每个值必须为root.xml中定义的group中的一个。 如不填，则此表属于 root.xml中定义的group中default=1的分组。
 
-#### table的mode详细介绍
+## table的mode详细介绍
 接上面table定义中关于mode的描述。 因为较关键，独立介绍。
 - mode=map 。普通key-value表，如果未定义mode和index，则默认为普通表，并且取value_type的第一个字段为key。
 
@@ -306,7 +308,7 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 ||4|8|ddd|124|
 ||5|1|eee|898|
 
-#### table.input 数据源详细介绍
+## table.input 数据源详细介绍
 table的input属性指定了数据源，允许多个，以","分割。支持非常灵活的数据源定义：
 - 来自某个excel文件的所有单元薄
 - 来自某个excel文件的指定单元薄
@@ -315,7 +317,7 @@ table的input属性指定了数据源，允许多个，以","分割。支持非�
 - 来自目录。目录树下所有文件（包含递归子目录）都会被当作数据源读入，每个文件（excel族例外)对应一个记录
 - 以上的随意组合
 
-#### 分组导出 group
+## 分组导出 group
 目前支持两种粒度的分组导出：table级别和bean字段级别。table定义和 bean的field定义都支持group属性。
 
 - table 级别导出
@@ -372,16 +374,16 @@ xml定义格式如下：
 当 -s client 时， id、x1、x2、x4字段导出。
 当 -s server 时， id、x1、x3、x4字段导出。
 
-### excel 子定义文件
+# excel 子定义文件
 excel子定义文件与xml定义文件几乎完全等价，对于luban来说，只是从哪种格式的文件中解析读取定义的区别。
 请参见 [luban_examples]()/DesignerConfigs目录下的 enum.xlsx, bean.xlsx, table.xlsx。 
 
 唯一区别在于，exce子定义文件中不支持定义多态bean。
 
-### 类型
+# 类型
 luban有非常完备的类型系统，可以轻松表达任意复杂的数据结构。
 
-#### 原生类型
+## 原生类型
 - bool
 - byte(int8)
 - short(int16)
@@ -394,25 +396,25 @@ luban有非常完备的类型系统，可以轻松表达任意复杂的数据结
 - double(float64)
 - string
 
-#### bytes 类型
+## bytes 类型
 即字节数组类型。在c#中对应byte[]
 
-#### vector2,vector2,vector3
+## vector2,vector2,vector3
 内置的向量类型。 在c#语言中对应System.Numerics.Vector{2,3,4}，或 UnityEngine.Vector{2,3,4}。
 - vector2 。 float x, y;
 - vector3 。 float x, y, z;
 - vector4 。 float x, y, z, w;
 
-#### datetime (time) 类型
+## datetime (time) 类型
 时间类型。导出数据后，会转换为int类型1970-1-1 0:0:0 以来的UTC时间秒数。
 
 由于策划填的都是 墙上时间（时期跟时区相关），所以导出时需要指定 datetime所对应的时区，不指定则默认使用东8区时区。
 参见 [Luban 命令行](https://github.com/focus-creative-games/luban/wiki/Luan.Client%E3%80%81Luban.Server%E5%8F%8ALuban.ClientServer%E5%91%BD%E4%BB%A4%E8%A1%8C%E4%BB%8B%E7%BB%8D) 中关于时区相关的参数介绍。
 
-#### text
+## text
 本地化文本类型。它由key和text两个值构成。
 
-#### 容器类型
+## 容器类型
 - array  。数组类型，定义方式为 "array,element_type"。 对应c#类型为 element_type[]之类。
 - list。 列表类型。定义方式为 "list,element_type"。对应c#类型为List<element_type>。
 - set。 集合类型。 定义方式为 "set,element_type"。 对应c#类型为 HashSet<element_type>。
@@ -425,10 +427,10 @@ set的element_type必须是原生类型，datetime, 枚举类型，不能是bean
 
 map的key类型的约束与set的element_type相关， value类型约束与 array的element_type相同。
 
-#### 可空类型
+## 可空类型
 对应c#里的可空变量的语义，如int?, bool? ColorType? 。 除了容器以外的类型都可以定义相应的可空类型。
 
-#### enum 类型
+## enum 类型
 枚举类型。
 定义方式如下
 ```xml
@@ -461,7 +463,7 @@ map的key类型的约束与set的element_type相关， value类型约束与 arra
 
 策划在配置表中，可以填枚举对应的 枚举项名，别名或者相应的整数值 来表达这个枚举，**强烈建议不要使用整数值**。
 
-#### bean 类型
+## bean 类型
 结构定义。bean包含两种，普通bean结构和多态bean结构。
 
 - 普通bean结构
@@ -529,7 +531,7 @@ map的key类型的约束与set的element_type相关， value类型约束与 arra
 
 多态结构在数据源中的填写格式，请参见各个数据文件类型对应的文档。
 
-#### 外部类型
+## 外部类型
 enum和bean类型都支持支持外部类型，可以将某个自定义类型，映射到现成的一个类。目前只支持c#语言的外部类型，其他语言需要时再扩展。
 
 如你可以定义一个AudioType，映射到UnityEngine.AutioType。
@@ -578,3 +580,82 @@ enum和bean类型都支持支持外部类型，可以将某个自定义类型，
 
 使用示例，可参见示例项目 [Csharp_Unity_bin_ExternalTypes](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Csharp_Unity_bin_ExternalTypes)
 
+
+# excel 子定义文件
+
+excel子定义文件与xml子定义文件几乎完全等价（除了不能定义多态结构和外部类这两个特性），对luban而言它们的区别仅仅是定义的格式不同，但提供的元数据是等价的。
+
+===这儿仅介绍excel定义文件的格式，**具体语义请参照xml子定义文件中相关文档**。==
+
+有一个区别，xml子定义文件可以定义任意结构，但excel不适合在一个文件里定义各种不同结构，因此excel子定义分类型，每个类型只定义一种结构。每个类型可以有0到多个定义文件（多个importexcel语句，而不是name里包含多个文件）。
+
+由于大多数使用excel文件来定义配置的使用者，为了方便起见，希望定义excel文件在配置数据目录下，而不是跟其他定义一样，在配置定义目录下，特地作了特殊处理，以%input_data_dir%为相对目录读入excel定义文件。
+
+有三种类型的定义文件:
+
+- enum
+- bean
+- table
+
+```xml
+
+<importexcel name="__enums__.xlsx" type="enum"/>
+<importexcel name="__beans__.xlsx" type="bean"/>
+<importexcel name="__tables__.xlsx" type="table"/>
+
+```
+
+## enum 定义文件
+定义多个enum结构。
+
+格式如下
+
+<table border="1">
+<tr align="center"><td>##</td><td>full_name</td><td>flags</td><td>unique</td><td>comment</td><td>tags</td><td colspan="5">*items</td></tr>
+<tr align="center"><td>##+</td><td/><td/><td/><td/><td/><td>name</td><td>alias</td><td>value</td><td>comment</td><td>tags</td></tr>
+<td align="center"><td>test.ETestQuality</td><td>false</td><td>true</td><td/><td/><td>A</td><td>白</td><td>1</td><td>最差品质</td><td/></tr>
+<td align="center"><td></td><td></td><td></td><td/><td/><td>B</td><td>黑</td><td>1</td><td>最差品质</td><td/></tr>
+<td align="center"><td></td><td></td><td></td><td/><td/><td>C</td><td>蓝</td><td>1</td><td>中等品质</td><td/></tr>
+<td align="center"><td></td><td></td><td></td><td/><td/><td>D</td><td>红</td><td>1</td><td>最好品质</td><td/></tr>
+
+
+<td align="center"><td>test.AccessFlag</td><td>true</td><td>true</td><td/><td/><td>WRITE</td><td></td><td>1</td><td></td><td/></tr>
+<td align="center"><td></td><td></td><td></td><td/><td/><td>READ</td><td></td><td>2</td><td></td><td/></tr>
+<td align="center"><td></td><td></td><td></td><td/><td/><td>TRUNCATE</td><td></td><td>4</td><td></td><td/></tr>
+<td align="center"><td></td><td></td><td></td><td/><td/><td>NEW</td><td></td><td>8</td><td></td><td/></tr>
+<td align="center"><td></td><td></td><td></td><td/><td/><td>READ_WRITE</td><td></td><td>READ|WRITE</td><td></td><td/></tr>
+
+</table>
+
+## bean 定义文件
+定义多个bean结构。
+
+格式如下
+
+
+<table border="1">
+<tr align="center"><td>##</td><td>full_name</td>><td>sep</td><td>comment</td><td>tags</td><td colspan="5">*fields</td></tr>
+<tr align="center"><td>##+</td><td/><td/><td/><td/><td>name</td><td>type</td><td>group</td><td>comment</td><td>tags</td></tr>
+
+<td align="center"><td>test.DemoBean1</td><td></td><td/><td/><td>x1</td><td>int</td><td></td><td></td><td/></tr>
+<td align="center"><td></td><td></td><td/><td/><td>x2</td><td>string</td><td></td><td></td><td/></tr>
+<td align="center"><td></td><td></td><td/><td/><td>x3</td><td>float</td><td></td><td></td><td/></tr>
+<td align="center"><td></td><td></td><td/><td/><td>x4</td><td>bool</td><td></td><td></td><td/></tr>
+
+<td align="center"><td>test.DemoBean2</td><td></td><td/><td/><td>x1</td><td>int</td><td></td><td></td><td/></tr>
+<td align="center"><td></td><td></td><td/><td/><td>x3</td><td>list,float</td><td></td><td></td><td/></tr>
+<td align="center"><td></td><td></td><td/><td/><td>x4</td><td>test.DemoBean1</td><td></td><td></td><td/></tr>
+
+</table>
+
+## table 定义文件
+定义配置表列表，只有出现在此表中的表才会导出。
+
+value_type为表记录类型类,必须是bean结构。value_type的类型名中如果不包含模块名，则取与full_name相同的命名空间，如果包含模块名，则取此模块名。例如，Item的模块名为 item，demo.Bag的模块名为demo。
+
+格式如下
+
+|##|full_name|value_type|define_from_excel|input|index|mode|group|comment|tags|patch_input|output|
+|-|-|-|-|-|-|-|-|-|-|-|-|
+||item.TbItem|Item|true|item.xlsx|||||||
+||test.TbBag|demo.Bag|true|bag.xlsx|||||||
