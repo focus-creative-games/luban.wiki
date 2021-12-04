@@ -75,3 +75,10 @@ luban支持数据tag的概念。 excel第一列为tag。
 可以。 与excel数据源类似，只要每个表用 field@xx.json或者 *field@xx.json的形式指定即可。
 详细参见[json](https://github.com/focus-creative-games/luban/blob/main/docs/data_json.md)
 
+### 支持异步加载配置表吗？
+不直接支持。但你可以通过自定义模板方式实现异步加载。
+
+参见 [代码与数据模板](template)，以及相应异步加载示例项目 [csharp_async_load](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Csharp_CustomTemplate_AsyncLoad)
+
+### 支持自定义代码或者数据生成吗
+支持。 参见 [数据与代码模板](template)

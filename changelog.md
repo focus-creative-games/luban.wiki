@@ -1,3 +1,8 @@
+### 2021.12.04
+- 新增gen_types类型 code_template，可以新增自定义模板类型了
+- 新增与code_template配套的参数 --template:data:dir
+- 不再生成空的模板生成结果文件
+
 ### 2021.12.02
 - 新增外部 enum与bean支持。重大特性！
 ### 2021.12.01
