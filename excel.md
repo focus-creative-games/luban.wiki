@@ -1,6 +1,316 @@
 # excel格式介绍
 
+## 基础
+### 创建一个普通的xlsx 配置表
+- 假设你要创建的配置为装备表.
+- 在MyConfigs/Datas 目录下创建 equip.xlsx（实践中推荐按模块创建子目录，在模块目录创建配置，便于维护管理）, 其内容如下
+
+| ## | id | name | attr |
+| - | - | - | - |
+| ##type |int|string|int|
+| | 1 | equip1 | 10|
+| | 2 | equip2 | 15|
+
+- 在 MyConfigs/Datas/__tables__.xlsx 里新增一行。 有些不相关列被忽略了
+
+|##|full_name|value_type|define_from_excel|input|...|
+|-|-|-|-|-|-|
+||demo.TbItem|Item|true|物品表.xlsx|
+
+- 至此，完成添加新表工具。 运行 check.bat 检查是否成功生成！
+### excel 标题头行的介绍
+- A1 单元格必须是 ## 或者 ##column(表示纵表)。
+- 第1列单元格为 ##type 表示这行是 类型定义行
+- 第1列单元格以##**开头** 表示这是注释行，如果有多个##行，默认以第一个行作为代码中字段的注释，你可以通过##comment 显式指定某行为代码注释行。
+- 填写多级字段名行时，以##+或##var或##field 表示这是次级字段行
+
+
+<table border="1">
+
+<tr align="center">
+  <td>##</td>
+  <td>id</td>
+  <td>name</td>
+  <td colspan="6">stages</td>
+</tr>
+<tr align="center">
+  <td>##+</td>
+  <td/>
+  <td/>
+  <td>id</td>
+  <td>name</td>
+  <td>desc</td>
+  <td>location</td>
+  <td>item_id</td>
+  <td>num</td>
+</tr>
+<tr align="center">
+  <td>##type</td>
+  <td>int</td>
+  <td>string</td>
+  <td colspan="6">list,Stage</td>
+</tr>
+<tr align="center">
+  <td>##</td>
+  <td>id</td>
+  <td>desc1</td>
+  <td>desc1</td>
+  <td>desc2</td>
+  <td>desc3</td>
+  <td>desc4</td>
+  <td>desc5</td>
+  <td>desc6</td>
+</tr>
+<tr align="center">
+  <td>##comment</td>
+  <td>id</td>
+  <td>名字</td>
+  <td>注释1</td>
+  <td>desc2</td>
+  <td>desc3</td>
+  <td>desc4</td>
+  <td>desc5</td>
+  <td>desc6</td>
+</tr>
+
+<tr align="center">
+<td/>
+<td>1</td>
+<td>task1</td>
+<td>1</td><td>stage1</td><td>stage desc1</td><td>1,2,3</td><td>1001</td><td>1</td>
+</tr>
+<tr align="center">
+<td/><td/><td/><td>2</td><td>stage2</td><td>stage desc2</td><td>1,2,3</td><td>1001</td><td>1</td>
+</tr>
+<tr align="center">
+<td/><td/><td/><td>3</td><td>stage3</td><td>stage desc3</td><td>1,2,3</td><td>1002</td><td>1</td>
+</tr>
+<tr align="center">
+<td/><td>2</td>
+<td>task2</td>
+<td>1</td><td>stage1</td><td>stage desc1</td><td>1,2,3</td><td>1001</td><td>1</td>
+</tr>
+<tr align="center">
+<td/><td/><td/><td>2</td><td>stage2</td><td>stage desc2</td><td>1,2,3</td><td>1002</td><td>1</td>
+</tr>
+
+</table>
+
+
+### excel文件 读取规则
+- 如果未指定sheet,则默认会读取所有sheet
+- 可以用 sheet@xxx.xlsx 指定只读入这个sheet数据
+- 如果A1单元格数据不以##开头，则会被当作非数据sheet，被忽略
+
+### 支持的excel文件族
+
+支持 xls、 xlsx、 xlm、 xlmx、csv 。基本上excel能打开的都可以读取。
+
+### 支持非GKB和UTF-8编码的csv文件
+
+luban会智能猜测出它的编码，正确处理。
+
+### 灵活的配置文件组织形式
+
+- 可以几个表都放到一个xlsx中，每个表占一个sheet。 只需要为每个表的input指定为该单元薄即可，如 input="xxx@item/test/abs.xlsx"。
+- 可以一个表拆分为几个xlsx。 如 input="item/a.xlsx,bag/b.xlsx,c.xlsx"。
+- 可以一个读入一个目录下的所有xlsx。 如 input="bag" 。
+
+### 单元格留空取默认值
+除了枚举、bean以外的数据，都可以留空。自动取默认值。注意非空字段的默认值是初始值，可空变量的默认值为null。例如int默认值是0，但int?的默认值是null。字符串string的默认值是长度为0的空白字符串，而string?的默认为null。
+
 ## 数据格式
+
+### 限定列格式与流式格式
+
+如果某个字段通过标题头或者多级标题头限定了列范围，它的解析格式为限定列格式。
+
+如果某个字段只是某个限定列格式的字段的某一个子数据，它的解析格式为流式格式。
+
+示例如下。 标注@的列为 限定列格式， 标注~的列为流式格式。
+
+```xml
+<bean name="Item">
+   <var name="item_id" type="int"/>
+   <var name="num" type="int"/>
+   <var name="desc" type="string">
+</bean>
+```
+
+<table border="1">
+<tr align="center"> <td>##</td><td>id</td><td>name</td><td colspan="3">item</td> <td colspan="9">items</td> </tr>
+
+<tr align="center"><td>##type</td><td>int</td><td>string</td><td colspan="3">Item</td><td colspan="9">list,Item</td></tr>
+<tr align="center"><td>##+</td><td/><td/><td>item_id</td><td>num</td><td>desc</td><td/><td/><td/><td/><td/><td/><td/><td/><td/></td></tr>
+<tr align="center"><td></td><td>@</td><td>@</td><td>@</td><td>@</td><td>@</td><td>~</td><td>~</td><td>~</td><td>~</td><td>~</td><td>~</td><td>~</td><td>~</td><td>~</td></tr>
+<tr><td/><td>1</td><td>xxxx</td><td>1001</td><td>1</td><td>item 1</td><td>2001</td><td>1</td><td>item2</td><td/><td/><td/><td/><td/><td/> </tr>
+  <tr><td/><td>2</td><td>xxxx</td><td>1002</td><td>3</td><td>item 1</td><td>2001</td><td>1</td><td>item2</td><td>2002</td><td>2</td><td>item 2</td><td/><td/><td/> </tr>  
+
+<table>
+
+### 限定列格式介绍
+
+通过标题行及多级标题行，可以精确限定某个数据在某些列范围内。
+
+对于只有一个原子值的简单类型数据，限定列格式下，由于能够非常清晰知道它的值必然来自某一单元格，所以它支持**默认值**语义，即如果单元格为空，值取默认值，例如 int类型默认值为0，int?默认值为null。
+
+限定列格式下，多态bean类型需要用 __type__列来指定具体类型名，可空bean类型也需要用__type__列来指示是有效bean还是空bean。
+
+如果最低层的限定列的类型为容器或者bean，由于限定列只限定了该数据整体范围，但**未限定**子数据的范围，因此读取子数据的格式为**流式格式**，即按顺序读入每个子数据。
+
+综合示例如下：
+
+<table border="1">
+
+<tr align="center"><td>##</td><td>id</td><td colspan="4">shape</td><td colspan="4">item</td></tr>
+<tr align="center"><td>##type</td><td>int</td><td colspan="4">Shape</td><td colspan="4">Item</td></tr>
+<tr align="center"><td>##+</td><td></td><td>__type__</td><td>radius</td><td>width</td><td>height</td><td>__type__</td><td>item_id</td><td>num</td><td>desc</td></tr>
+<tr align="center"><td/><td>1</td><td>Circle</td><td>10</td><td/><td/><td>Item</td><td>1001</td><td>1</td><td>item 1</td></tr>
+<tr align="center"><td/><td>2</td><td>Rectangle</td><td></td><td>10</td><td>20</td><td>{}</td><td>1001</td><td>2</td><td>item 1</td></tr>
+<tr align="center"><td/><td>3</td><td>圆</td><td>10</td><td/><td/><td>null</td><td></td><td></td><td></td></tr>
+<tr align="center"><td/><td>4</td><td>Circle</td><td>10</td><td/><td/><td></td><td></td><td></td><td></td></tr>
+
+</table>
+
+### 流式格式介绍
+对于没有具体限定列范围的子数据，使用流式格式（也只有这种办法），按顺序读入子数据。
+
+由于流式格式无法区分 默认单元格和空白忽略单元格，因此流格式下，不支持**默认值**语义，会忽略所有空白单元格。
+进而对于默认值必须填上有效值默认值来表示数据，而不能留空来表达。
+
+
+流式格式下的默认值填写规则如下
+- bool 默认值为 false
+- int,float 之类的默认值为 0
+- string 的默认值为""
+- 可空变量，如int? 的空值为 null
+- 容器变量，需要有右大括号 '}' 来表示空值(用'}'表示容器终止)
+
+如下图，item字段为Item类型，包括多个子数据，但没为它的子字段添加子列限定，因此使用流式格式解析它。
+
+- id=1的列，所有字段能够正常识别
+- id=2的列，第2个单元格为空，被忽略，因此试图将"item 1"当作num字段解析，抛出格式错误的异常。
+- id=3的列，第3个单元格为空，被忽略，尽管desc字段是string值，能接受空白值，也会抛出 数据缺失的异常。
+
+
+记录2和3的正确填法如4和5。
+
+<table border="1">
+<tr align="center"> <td>##</td><td>id</td><td>name</td><td colspan="3">item</td> </tr>
+
+<tr align="center"><td>##type</td><td>int</td><td>string</td><td colspan="3">Item</td></tr>
+<tr align="center"><td></td><td>@</td><td>@</td><td>~</td><td>~</td><td>~</td></tr>
+<tr><td/><td>1</td><td>xxxx</td><td>1001</td><td>1</td><td>item 1</td> </tr>
+<tr><td/><td>2</td><td>xxxx</td><td>1001</td><td></td><td>item 1</td> </tr>
+<tr><td/><td>3</td><td>xxxx</td><td>1001</td><td>1</td><td></td> </tr>
+<tr><td/><td>2</td><td>xxxx</td><td>1001</td><td>0</td><td>item 1</td> </tr>
+<tr><td/><td>3</td><td>xxxx</td><td>1001</td><td>1</td><td>""</td></tr>
+
+<table>
+
+
+流式格式下，各个类型必须填写非空白值，规则如下
+- bool  false,true
+- int,float 之类  有效整数值
+- string  用""表示长度为0的字符串，用其他非值表示值本身
+- enum  非空有效值
+- bean 用流式格式按顺序读入每个字段
+- 多态bean类型 先读入一个字符串，可以是具体的子类名或者子类别名，然后再根据子类名，流式读入该类型的每个字段。
+- 可空bean类型 先读入一个字符串，如果是bean的类型名或者'{}'，则流格式读入该类型的所有字段；如果为null，则表示空，结束读取；其他情况则抛出解析失败的异常。
+- array,list,set 如果流结束或者下一个读入的为'}'，则读取结束，否则用流格式读入element_type，如此循环。
+- map 如果流结束或者下一个读入的为'}',则读取结束，否则递归读入key_type和value_type，如此循环。
+
+
+以下是一个非常复杂的bean的流式读取示例
+
+```xml
+
+<bean name="Foo">
+  <var name="x" type="int"/>
+  <var name="y" type="int"/>
+</bean>
+
+<bean name="SubList">
+  <var name="a" type="int"/>
+  <var name="b" type="list,string"/>
+  <var name="c" type="bool"/>
+</bean>
+
+<bean name="StreamDemo">
+  <var name="x1" type="int"/>
+  <var name="x2" type="Foo"/>
+  <var name="x2_1" type="string"/>
+  <var name="x2_2" type="list,int"/>
+  <var name="x3_1" type="string"/>
+  <var name="x4" type="list,Foo"/>
+  <var name="x4_1" type="string"/>
+  <var name="x5" type="SubList"/>
+  <var name="x5_1" type="string"/>
+  <var name="x7" type="list,SubList"/>
+  <var name="x7_1" type="string"/>
+  <var name="x8_0" type="map,int,int"/>
+  <var name="x8" type="int">
+</bean>
+
+```
+
+
+<table border="1">
+<tr align="center"><td>##</td><td>id</td><td colspan="50">stream_demo</td> </tr>
+<tr align="center"><td></td><td>int</td><td colspan="50">StreamDemo</td></tr>
+<tr align="center"><td>##</td><td/>
+<td>x1</td>
+<td colspan="2">x2</td>
+<td>x2_1</td>
+<td colspan="3">x2_2</td>
+<td>x2_2 end flag</td>
+<td>x3_1</td>
+<td colspan="2">x4[0]</td>
+<td colspan="2">x4[1]</td>
+<td colspan="2">x4[2]</td>
+<td>x4 end flag</td>
+<td>x4_1</td>
+<td>x5.a</td>
+<td colspan="3">x5.b</td>
+<td>x5.c</td>
+<td>x5_1</td>
+<td colspan="5">x7[0]</td>
+<td colspan="5">x7[1]</td>
+<td>x7 end flag</td>
+<td>x7_1</td>
+<td colspan="4">x8_0</td>
+<td>x8_0 end flag</td>
+<td>x8</td>
+ </tr>
+<tr align="center"><td/>
+<td>1</td>
+<td>10</td>
+<td>20</td><td>21</td>
+<td>x2_1</td>
+<td>1,2</td><td>3</td><td>4</td><td>}</td>
+<td>x3_1</td>
+<td>11</td><td>12</td><td>21</td><td>22</td><td>32</td><td>32</td><td>}</td>
+<td>x4_1</td>
+<td>100</td><td>aaa</td><td>bbbb</td><td>}</td><td>true</td>
+<td>x5_1</td>
+
+<td>100</td><td>aaa1</td><td>bbbb1</td><td>}</td><td>true</td>
+<td>200</td><td>aaa2</td><td>bbbb2</td><td>}</td><td>false</td>
+<td>}</td>
+
+<td>x7_1</td>
+<td>1</td><td>100</td><td>2</td><td>200</td><td>}</td>
+<td>1234</td>
+  </tr>
+
+</table>
+
+### sep 介绍
+
+流式格式中，对于包含多个数据的复合类型数据，有时候希望紧凑地在一个单元格内填写它的多个子数据，使用sep可以实现此目的。
+
+由于sep非常常见，而且用法复杂多样，因此在单独的文档 [excel sep格式介绍](excel_sep)中介绍
+
 
 ### 原生数据类型
 
@@ -73,7 +383,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
 
 ### 原生数据列表
 
-array与list类型都能表示列表，它们区别在于array生成的代码为数组，而list生成代码为列表。例如"array,int"生成的c#代码类型为 int[]，而"list,int"生成的c#代码类型为 List&lt;int&gt;。
+为了方便使用，对于不有效值不可能包含','的原生数据列表，会自动使用','和';'去分割数据。如arr1字段可以直接在一个单元格内填写1,2,3而仍然能被有效解析。但arr3字段就必须指定sep。
 
 <table border="1">
 <tr align="center">
@@ -787,10 +1097,9 @@ xml中定义如下
 
 </table>
 
-### 类型继承(inheritance)
-支持OOP的类型继承体系，方便表达多类型的数据，常用于技能、AI等模块。类型继承是luban类型系统的灵魂，如果没有类型继承，不可能简洁地表达任意复杂数据结构，因而也不可能定义并且从配置中读取复杂的配置数据。
+### 多态结构 
 
-实践中像技能和AI之类的数据，一般用编辑器制作，使用json之类的格式保存，而不是在excel中编辑。
+示例定义如下
 
 ```xml
 <bean name="Shape">
@@ -814,6 +1123,9 @@ xml中定义如下
 </bean>
 
 ```
+
+
+
 <table border="1">
 <tr align="center">
   <td>##</td>
@@ -882,120 +1194,6 @@ xml中定义如下
 ||2| 进阶丹|
 ||3| 1001|
 
-### 灵活的配置文件组织形式
-
-- 可以几个表都放到一个xlsx中，每个表占一个sheet。 input="xxx@abs.xlsx"
-- 可以一个表拆分为几个xlsx。 input="a.xlsx,b.xlsx"
-
-
-
-### 创建一个普通的xlsx 配置表
-- 假设你要创建的配置为装备表.
-- 在MyConfigs/Datas 目录下创建 equip.xlsx（实践中推荐按模块创建子目录，在模块目录创建配置，便于维护管理）, 其内容如下
-
-| ## | id | name | attr |
-| - | - | - | - |
-| ##type |int|string|int|
-| | 1 | equip1 | 10|
-| | 2 | equip2 | 15|
-
-- 在 MyConfigs/Datas/__tables__.xlsx 里新增一行。 有些不相关列被忽略了
-
-|##|full_name|value_type|define_from_excel|input|...|
-|-|-|-|-|-|-|
-||demo.TbItem|Item|true|物品表.xlsx|
-
-- 至此，完成添加新表工具。 运行 check.bat 检查是否成功生成！
-### excel 标题头行的介绍
-- A1 单元格必须是 ## 或者 ##column(表示纵表)。
-- 第1列单元格为 ##type 表示这行是 类型定义行
-- 第1列单元格以##**开头** 表示这是注释行，如果有多个##行，默认以第一个行作为代码中字段的注释，你可以通过##comment 显式指定某行为代码注释行。
-- 填写多级字段名行时，以##+或##var或##field 表示这是次级字段行
-
-
-<table border="1">
-
-<tr align="center">
-  <td>##</td>
-  <td>id</td>
-  <td>name</td>
-  <td colspan="6">stages</td>
-</tr>
-<tr align="center">
-  <td>##+</td>
-  <td/>
-  <td/>
-  <td>id</td>
-  <td>name</td>
-  <td>desc</td>
-  <td>location</td>
-  <td>item_id</td>
-  <td>num</td>
-</tr>
-<tr align="center">
-  <td>##type</td>
-  <td>int</td>
-  <td>string</td>
-  <td colspan="6">list,Stage</td>
-</tr>
-<tr align="center">
-  <td>##</td>
-  <td>id</td>
-  <td>desc1</td>
-  <td>desc1</td>
-  <td>desc2</td>
-  <td>desc3</td>
-  <td>desc4</td>
-  <td>desc5</td>
-  <td>desc6</td>
-</tr>
-<tr align="center">
-  <td>##comment</td>
-  <td>id</td>
-  <td>名字</td>
-  <td>注释1</td>
-  <td>desc2</td>
-  <td>desc3</td>
-  <td>desc4</td>
-  <td>desc5</td>
-  <td>desc6</td>
-</tr>
-
-<tr align="center">
-<td/>
-<td>1</td>
-<td>task1</td>
-<td>1</td><td>stage1</td><td>stage desc1</td><td>1,2,3</td><td>1001</td><td>1</td>
-</tr>
-<tr align="center">
-<td/><td/><td/><td>2</td><td>stage2</td><td>stage desc2</td><td>1,2,3</td><td>1001</td><td>1</td>
-</tr>
-<tr align="center">
-<td/><td/><td/><td>3</td><td>stage3</td><td>stage desc3</td><td>1,2,3</td><td>1002</td><td>1</td>
-</tr>
-<tr align="center">
-<td/><td>2</td>
-<td>task2</td>
-<td>1</td><td>stage1</td><td>stage desc1</td><td>1,2,3</td><td>1001</td><td>1</td>
-</tr>
-<tr align="center">
-<td/><td/><td/><td>2</td><td>stage2</td><td>stage desc2</td><td>1,2,3</td><td>1002</td><td>1</td>
-</tr>
-
-</table>
-
-
-### excel文件 读取规则
-- 如果未指定sheet,则默认会读取所有sheet
-- 可以用 sheet@xxx.xlsx 指定只读入这个sheet数据
-- 如果A1单元格数据不以##开头，则会被当作非数据sheet，被忽略
-
-### 支持非GKB和UTF-8编码的csv文件
-
-luban会智能猜测出它的编码，正确处理。
-
-### 单元格留空取默认值
-除了枚举、bean以外的数据，都可以留空。自动取默认值。注意非空字段的默认值是初始值，可空变量的默认值为null。例如int默认值是0，但int?的默认值是null。
 
 ### 单元格取非0默认值
 只对excel格式有效。在字段名上加上 xxx&default=value，则所有留空的单元格都会自动取value。如下图，id=2的记录，count=10,desc=haha。

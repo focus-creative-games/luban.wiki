@@ -131,20 +131,35 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 定义一个枚举。格式如下
 
 ```xml
-<enum name="Color" flag="0">
-  <var name="RED" alias="红" value="1"/>
-  <var name="GREEN" alias="绿"/>
-  <var name="BLUE" value="5"/>
+<enum name="Color">
+    <var name="RED" alias="红" value="1"/>
+    <var name="GREEN" alias="绿" value="2"/>
+   <var name="BLUE" alias="蓝" value="3"/>
+</enum>
+
+<enum name="Color2" flags="1" tags="key1=value1#key2=value2" comment="颜色" unique="1" externaltype="unity_color" >
+    <var name="RED" alias="红" value="1" tags="key1=value1#k2=v2" comment="这是红色"/>
+    <var name="GREEN" alias="绿" value="2"/>
+   <var name="BLUE" alias="蓝" value="3"/>
 </enum>
 ```
 
-- enum.name 枚举名
-- enum.flag 可选参数，默认为0。表示此枚举是否Flag类型的枚举，如果是，则填写枚举数据时，可以用 A|B 这样的填法表示同时有A,B两个标志。
-- var.name 枚举项名。名字随意，推荐大写。
-- var.alias 别名。可选参数。 用于方便英文不好的策划填写数据。
-- var.value 枚举值。可选。默认为上一个枚举项的值+1。
 
-==**策划填写枚举值时，即可以填枚举名，也可以填枚举别名，也可以填对应的整数。**==
+语法介绍:
+- enum.name 。必选。枚举名。 命名空间为当前module的完整命名空间（包含父module)。
+- enum.flags。可选。是否为标志类型。默认为false。 如果为1或true,则填写配置数据时，允许填写 A|B|C 这种写法
+- enum.tags。 可选。标签。格式为"key1=value2#key2=value2#..."。 一般配合自定义模板生成时才可能会用到。
+- enum.unique。可选。枚举值是否唯一。默认为true。
+- enum.comment。 可选。注释。 如果非空，生成代码时会包含注释。
+- enum.externaltype。 可选。对应的外部类型。 详细参见外部类型的定义。
+- enum.var.name 必选。枚举名。 
+- enum.var.alias 必选。别名。 策划填写数据时，可以填别名，方便一些英语不好的策划。
+- enum.var.value 必选。枚举值。如果不填，则值为上一个枚举项的值+1。 如果是第一个枚举项，则值为0.
+- enum.var.tags 可选。标签。 一般配合自定义格式时才可能用上。
+- enum.var.comment 可选。注释。 如果非空，生成枚举项时会包含注释。如果为空，又定义了alias，则会取alias为注释。
+
+
+策划在配置表中，可以填枚举对应的 枚举项名，别名或者相应的整数值 来表达这个枚举，**强烈建议不要使用整数值**。
 
 ## bean 定义
 定义一个结构类型。结构类型又分两种，普通结构和多态结构。
@@ -172,6 +187,63 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 - var.ref 表引用。可选。指向一个表全名。会检查此字段是否为某个表的有效id。可以避免策划填错。
 - var.path 资源引用。可选。指向一个资源名。 会检查此字段是否指向有效的资源，避免策划填错而产生运行时错误。
 - var.tag 字段tag。可选。格式为 tag="tag1=xxx#tag2=bb#tag3=ccc"。用于为字段添加一些tag。主要用于自定义代码生成时对一些字段特殊处理。
+
+### bean.var.type 介绍
+由于type定义比较复杂，也特别重要，单独介绍。 下面出现的processor请参照后一节 **processor介绍**。
+
+对于普通类型，单参数类型array,list,set以及双参数容器类型map格式分别如下。
+
+- 普通非容器类型。 
+
+  格式为 type#processor1=value1#processor2=value2 ... 。可以没有processor。如果processor定义中包含逗号","，则必须用括号将processor括起来。 例如
+   - int
+   - int#ref=item.TbItem
+   - string#path=unity#mytag=5
+   - int#(range=[1,5])
+- array,list,set类型。 
+
+  格式为 (base_type#processor1=value1#...),(element_type#processor3=v3...)。 如果processor的定义中不包含逗号“，”,则括号可以省略。例如 
+    - list,int#ref=item.TbItem
+    - list#size=5,string#path=unity
+    - (list#tag1=v1#tag2=v2),int#ref=item.TbItem#tag3=v3
+    - (list#tag1=v1#tag2=v2),(int#ref=item.TbItem#tag3=v3)
+    - (list#tag1=v1#tag2=v2),int#(range=[1,4])
+
+- map 类型
+
+  格式为 (map#p1=v1#...),(key_type#p2=v2#..),(value_type#p3=v3#...)。如果processor中未包含逗号","，则括号可以省略。例如
+
+  - map,int,int
+  - map,int,int#ref=item.TbItem
+  - map,int#ref=item.TbItem,int
+  - (map#size=4),int,int#ref=item.TbItem
+  - map#tag1=v1#tag2=v2,int#(range=[1,10]),string#path=unity#tag4=v4#tag5=v5
+
+### processor 介绍
+
+对于类型，可以附加processor元数据。processor有两个用途：
+- 校验器。如 ref,path,range,set,size。
+- 特殊的注解。如sep 等等。
+- tag定义。 除了以上两种以外的名字，都会被当作tag处理。
+
+#### 校验器
+
+格式为 processor1=value1{#|&}processor2=value2 ...
+
+目前支持的检验器有ref,path,range,set,size，详细请参见文档 [数据校验器](validator)。
+
+#### 特殊注解
+用于指示luban的对数据作特殊处理。目前支持有注解器有
+
+- sep 分割器,格式为 sep=字符列表 。只能用于加载excel数据。指示将读入的下一个单元格（或者下一个字符串），用sep中的任意一个字符分割成多个子数据，再将这些子数据作为一个当前类型的数据读入。 一般来说，只有容器类型和bean类型及text这种带有多个原子数据的类型才可能用得到sep。
+
+#### tag
+
+定义的所有processor=value数据对，都会被维护成 k-v tags字典。 tag目前主要用于自定义代码或者数据的模板生成，当想对某些字段作特殊处理时，tag可以发挥作用。
+
+scriban模板文件中提供了两个函数可以操作tag。
+- {{has_tag ctype 'tag_name'}}  。 检查类型是否有某个tag
+- {{get_tag ctype 'tag_name'}} 。 返回类型的tag对应的值，如不存在则返回空。
 
 ### 多态结构
 
@@ -206,11 +278,12 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 定义一个表。 格式如下：
 
 ```xml
-<table name="tablename" value="xxx" mode="map" input="file1,file2,..." group="group1,group2,..."/>
+<table name="tablename" value="value_type" define_from_file="0" mode="map" input="file1,file2,..." group="group1,group2,..."/>
 ```
 
 - name。表名。无限制。但推荐用TbXxxx的格式。
 - value。 表记录的结构类型名。
+- define_from_file 是否从文件中读取表记录value的定义。 可选。默认为false
 - mode。 表模式。可选，默认为map。目前支持三种模式的表。
    - map。 普通key-value表; 
    - list。 列表形式的表。但它支持0到多个索引，并且支持多主键联合索引及多主键独立索引。
@@ -415,10 +488,10 @@ luban有非常完备的类型系统，可以轻松表达任意复杂的数据结
 本地化文本类型。它由key和text两个值构成。
 
 ## 容器类型
-- array  。数组类型，定义方式为 "array,element_type"。 对应c#类型为 element_type[]之类。
-- list。 列表类型。定义方式为 "list,element_type"。对应c#类型为List<element_type>。
-- set。 集合类型。 定义方式为 "set,element_type"。 对应c#类型为 HashSet<element_type>。
-- map。 字典类型。 定义方式为 "map,key_type,value_type"。对应c#类型为 Dictionary<key_type, value_type>。
+- array  。数组类型，定义方式为 "array,element_type"。 对应c#类型为 element_type[]之类。 例如 array,int;array,Task。
+- list。 列表类型。定义方式为 "list,element_type"。对应c#类型为List<element_type>。例如 list,int;list,Item。
+- set。 集合类型。 定义方式为 "set,element_type"。 对应c#类型为 HashSet<element_type>。例如 set,int;set,string。
+- map。 字典类型。 定义方式为 "map,key_type,value_type"。对应c#类型为 Dictionary<key_type, value_type>。例如 map,int,int;map,string,Item;
 
 array和list的element_type可以为除了容器类型以外的任意类型，不支持容器类型的嵌套，但你可以通过定义一个bean，包含容器字段。然后再定义list,bean的方式
 间接实现容器嵌套。
@@ -432,7 +505,6 @@ map的key类型的约束与set的element_type相关， value类型约束与 arra
 
 ## enum 类型
 枚举类型。
-定义方式如下
 ```xml
 <enum name="Color">
     <var name="RED" alias="红" value="1"/>
@@ -440,35 +512,15 @@ map的key类型的约束与set的element_type相关， value类型约束与 arra
    <var name="BLUE" alias="蓝" value="3"/>
 </enum>
 
-<enum name="Color" flags="1" tags="key1=value1#key2=value2" comment="颜色" unique="1" externaltype="unity_color" >
-    <var name="RED" alias="红" value="1" tags="key1=value1#k2=v2" comment="这是红色"/>
-    <var name="GREEN" alias="绿" value="2"/>
-   <var name="BLUE" alias="蓝" value="3"/>
-</enum>
 ```
 
-语法介绍:
-- enum.name 。必选。枚举名。 命名空间为当前module的完整命名空间（包含父module)。
-- enum.flags。可选。是否为标志类型。默认为false。 如果为1或true,则填写配置数据时，允许填写 A|B|C 这种写法
-- enum.tags。 可选。标签。格式为"key1=value2#key2=value2#..."。 一般配合自定义模板生成时才可能会用到。
-- enum.unique。可选。枚举值是否唯一。默认为true。
-- enum.comment。 可选。注释。 如果非空，生成代码时会包含注释。
-- enum.externaltype。 可选。对应的外部类型。 详细参见外部类型的定义。
-- enum.var.name 必选。枚举名。 
-- enum.var.alias 必选。别名。 策划填写数据时，可以填别名，方便一些英语不好的策划。
-- enum.var.value 必选。枚举值。如果不填，则值为上一个枚举项的值+1。 如果是第一个枚举项，则值为0.
-- enum.var.tags 可选。标签。 一般配合自定义格式时才可能用上。
-- enum.var.comment 可选。注释。 如果非空，生成枚举项时会包含注释。如果为空，又定义了alias，则会取alias为注释。
 
-
-策划在配置表中，可以填枚举对应的 枚举项名，别名或者相应的整数值 来表达这个枚举，**强烈建议不要使用整数值**。
 
 ## bean 类型
 结构定义。bean包含两种，普通bean结构和多态bean结构。
 
 - 普通bean结构
 
-定义如下 
 ```xml
 <bean name="Item" value_type="1" alias="道具">
     <var name="id" id="1" type="int" ref="item.TbItem" tags="k1=v1#k2=v2"/>
@@ -476,34 +528,9 @@ map的key类型的约束与set的element_type相关， value类型约束与 arra
     <var name="num" type="int" group="c,s"/>
 </bean>
 
-<bean name="Color" sep="," comment="颜色" tags="k1=v1#k2=v2" externaltype="unity_color">
-    <var name="r" type="float#(range=[0,1])"/>
-    <var name="g" type="float#(range=[0,1])"/>
-    <var name="b" type="float#(range=[0,1])"/>
-    <var name="a" type="float#(range=[0,1])"/>
-</bean>
 ```
 
-语法介绍：
-- bean.name 必选。结构名。
-- bean.value_type 可选。是否为值类型。如果为true,生成c#代码时，会生成值类型的代码。
-- bean.alias 可选。别名。当bean为多态类型时，填写类型名既可以用bean的名称，也可以用别名。
-- bean.sep 可选。分割符。当从excel中读取该结构数据时，会将下一个读入的字符串用sep分割后，再依次解析为bean的各个字段。
-- bean.tags 可选。标签。在自定义模板生成时可能用得到
-- bean.comment 可选。注释。 如果非空，会生成类注释
-- bean.externaltype 可选。对应的外部类型。 详细参见外部类型的定义。
-- bean.var.name 必选。变量名。
-- bean.var.id 可选。变量id。必须在本类型及子类型中唯一。 生成protobuf定义和数据时有用。如果不定义，则智能为它设置一个值。
-- bean.var.type 必选。类型定义。格式为 "type#[(]processor1=value1[)]#processor2#value2 ..." 其中Processor目前只有校验器。 请参见校验器相关文档
-- bean.var.comment 可选。 字段注释。
-- bean.var.tags 可选。标签。 在自定义模板生成时可能会用到。
-- bean.var.group 可选。所属分组。如果不填，默认属于所有分组。 详细参见分组导出相关文档
-- bean.var.ref 可选。引用检查。 是 type="type#ref=xxx" 的语法糖写法。 详细参见数据校验器相关文档。
-- bean.var.path 可选。路径检查。 是type="type#path=xxx"的语法糖写法。详细参见数据校验器相关文档。
-
 - 多态 bean 结构
-支持类似oop的类型继承体系。 多态类型在表达GamePlay中复杂多变的数据结构时极其有用。可以定义无限层次的类型继承结构。 
-多态格式与普通格式相同，只不过它包含了子类的定义。注意，子类必须放到所有字段后面定义。格式如下：
 
 ```xml
 
@@ -528,8 +555,6 @@ map的key类型的约束与set的element_type相关， value类型约束与 arra
 </bean>
 
 ```
-
-多态结构在数据源中的填写格式，请参见各个数据文件类型对应的文档。
 
 ## 外部类型
 enum和bean类型都支持支持外部类型，可以将某个自定义类型，映射到现成的一个类。目前只支持c#语言的外部类型，其他语言需要时再扩展。
@@ -655,7 +680,7 @@ value_type为表记录类型类,必须是bean结构。value_type的类型名中�
 
 格式如下
 
-|##|full_name|value_type|define_from_excel|input|index|mode|group|comment|tags|patch_input|output|
+|##|full_name|value_type|define_from_file|input|index|mode|group|comment|tags|patch_input|output|
 |-|-|-|-|-|-|-|-|-|-|-|-|
 ||item.TbItem|Item|true|item.xlsx|||||||
 ||test.TbBag|demo.Bag|true|bag.xlsx|||||||
