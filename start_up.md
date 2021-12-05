@@ -35,7 +35,7 @@
 
 3. 在 Datas 目录下的__tables__.xlsx添加表声明。如下图：
 
-|##|full_name|value_type|define_from_excel|input|index|mode|group|comment|patch_input|tags|output|
+|##|full_name|value_type|define_from_file|input|index|mode|group|comment|patch_input|tags|output|
 |-|-|-|-|-|-|-|-|-|-|-|-|
 ||demo.TbItem|Item|true|物品表.xlsx||||||||
 
@@ -67,10 +67,10 @@
 其中 
 
 - <Luban.ClientServer.dll> 指向  Tools/Luban.ClientServer/Luban.ClientServer.dll
-- --define_file  参数为 <MyConfigs>/Defines/\_\_root\_\_.xml 的路径
-- --input_data_dir 参数为 <MyConfigs>/Datas 的路径
+- --define_file  参数为 MyConfigs/Defines/\_\_root\_\_.xml 的路径
+- --input_data_dir 参数为 MyConfigs/Datas 的路径
 - --output_code_dir 参数为生成的代码文件存放的路径。 建议建议指向 unity的 Assets 目录下的某级子目录
-- --output_data_dir 参数为生成的数据文件的存放路径。
+- --output_data_dir 参数为生成的数据文件的存放路径。 建议指向Assets同级目录。
 
 详细的命令文档请看 [luban_command_tools](./luban_command_tools.md)。
 
@@ -81,7 +81,7 @@
  ![生成结果](images/install/install_07.png)
 
 
-如果一切顺利。生成的代码文件会在 –output_code_dir 参数指定的 目录中，生成的配置数据会在 –output_data_dir 参数指定的目录中。把 –output_code_dir  加入到 项目中，编译。此时应该能编译成功。
+如果一切顺利。生成的代码文件会在 –output_code_dir 参数指定的 目录中，生成的配置数据会在 –output_data_dir 参数指定的目录中。确保 –output_code_dir 指向的目录在Assets目录下，**PlayerSetting里开启unsafe**，此时应该能编译成功。
 
 3.  加载配置  
       

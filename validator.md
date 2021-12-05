@@ -54,6 +54,20 @@ ref可以用于任何可以当作key的数据类型上，也可以是容器的�
 </bean>
 ```
 
+#### 引用组
+如果很多字段都引用了相同的一组表。使用引用组会比较方便。
+
+```xml
+<refgroup name="test_ref_group" ref="item.TbItem,item.TbEquip"/>
+
+<bean name="TestMultiRef">
+   <var name="x" type="int#ref=test_ref_group"/> 
+   <var name="x2" type="int#ref=test_ref_group?"/> 
+   <var name="x3" type="int#ref=test_ref_group,hero.TbHero"/> 
+</bean>
+
+```
+
 #### 代码生成中对ref的特殊处理
 一些语言如 c#, typescript的生成代码中，如果某字段 xx 字段了ref，则为会它生成 ref_xx 字段，类型为引用的表的记录类型，
 在加载后会自动设置这个引用值，方便程序使用。注意，如果**ref了多个表**，则不会生成代码。

@@ -1,3 +1,7 @@
+### 2021.12.05
+- 新增refgroup支持，方便很多字段都引用同一组表的情形
+- 调整sep设计，从列名移到type，更加灵活并且统一
+
 ### 2021.12.04
 - 新增gen_types类型 code_template，可以新增自定义模板类型了
 - 新增与code_template配套的参数 --template:data:dir
