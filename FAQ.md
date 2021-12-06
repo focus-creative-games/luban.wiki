@@ -89,3 +89,7 @@ luban支持数据tag的概念。 excel第一列为tag。
 
 ### 如何导出msgpack的数据
 参见 [代码与数据生成](generate_code_data)
+
+### 如何导出flatbuffers的定义及数据
+
+参见 [代码与数据生成](generate_code_data)

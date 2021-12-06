@@ -5,6 +5,13 @@
 - table.name 推荐 TbXxxYyy 类风格，便于区别表与普通bean类型
 - bean.var.name 推荐 xx_yy_zz风格，生成时自动会根据目标语言，生成合适的变量名，如c#下为XxYyZz；java下为xxYyZz。
 
+
+## 调整生成的代码的命名约定
+默认是按照每个语言的推荐风格生成名称，例如 xxxx_yyyy在c#下是XxxxYyyy。有时候你想调整这个命名风格，
+比如说，使用原始形式，你可以通过参数 --naming_convention:bean_member none 来达到这一点。
+
+更多可以参考 [command_tools](command_tools) 中的文档
+
 ## 灵活选择xml与excel定义
 
 - 审美要求高的，习惯像protobuf那样手写表定义的，可以完全在xml里完成表定义
@@ -47,6 +54,7 @@ Luban.Client和Luban.ClientServer提供了watch生成机制。使用参数 -w di
  --gen_types code_typescript_json,data_json ^
  -s client 
 ```
+
 
 ## 策划检查配置脚本推荐加上 --generateonly 参数
 加上此参数后Luban.Server仍然会生成数据，但Luban.Client不下载生成结果。可以进一步缩短时间。

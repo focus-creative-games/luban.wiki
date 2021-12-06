@@ -159,7 +159,20 @@ var tbItem = ItemTbItem.Parser.ParseFrom(File.OpenRead("pb_datas/item_tbitem.byt
 
 ### 生成flatbuffers的定义文件及flatbuffers数据格式
 
-取 --gen_types code_flatbuffers,data_flatbuffers 即可，参见 [Flatbuffers_bin](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Flatbuffers_bin)。
+取 --gen_types code_flatbuffers,data_flatbuffers_json 即可，参见 [Flatbuffers_json](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Flatbuffers_json)。
+
+由于binary格式过于复杂，现在只支持导出json格式，但是使用者可以使用flatc工具将数据转成binary！特地生成了 convert_json_2_binary.bat
+和convert_json_2_binary.sh这两个批处理文件，方便自动一键转换。
+
+目前由于flat_buffers不支持容器的元素类型为union，因此略微有一些兼容性问题，但在项目中可以通过使用一个bean来包含这个union字段来迂回解决。
+
+
+data_flatbuffers_json 和 data_json的输出格式有一些区别
+
+- data_flatbuffers_json 顶层为 包含data_list字段的 table,而 data_json顶层直接对应 data_list的内容
+- flatbuffers不支持本地化。 所以它的text类型导出格式为string，而data_json为 {"key":"xxx", "text":"text}
+- data_flatbuffers_json序列化bean类型字段时，如果遇到多态类型，会多序列化一个string类型的xxx_type字段，用于指示union的类型。也正是如此 data_flatbuffers_json不支持容器中出现union
+- data_flatbuffers_json 输出的数据中，如果包含容器类型数据，并且元素类型为union，则无法被正确解析。
 
 ### 可以只生成代码或者数据吗 ？
 可以。 以 [Csharp_Unity_Json](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Csharp_Unity_json) 为例。
