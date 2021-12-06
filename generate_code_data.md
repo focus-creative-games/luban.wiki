@@ -149,9 +149,17 @@ dotnet %LUBAN_CLIENT_SERVER_DLL% -j cfg -- ^
 
 取 --gen_types code_protobuf,data_protobuf 即可，参见 [Protobuf_bin](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Protobuf_bin)。 每个导出的数据文件对应Table类序列化后的内容，加载即可，以item.TbItem表为例。
 ```c#
-var tbItem = ItemTbItem.Parser.ParseFrom(File.OpenRead("pb_datas/item_tbitem.pb"));
+var tbItem = ItemTbItem.Parser.ParseFrom(File.OpenRead("pb_datas/item_tbitem.bytes"));
 
 ```
+
+### 生成msgpack的数据
+
+取 --gen_types data_msgpack 即可。 参见 [MsgPack_bin](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/MsgPack_bin)
+
+### 生成flatbuffers的定义文件及flatbuffers数据格式
+
+取 --gen_types code_flatbuffers,data_flatbuffers 即可，参见 [Flatbuffers_bin](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Flatbuffers_bin)。
 
 ### 可以只生成代码或者数据吗 ？
 可以。 以 [Csharp_Unity_Json](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Csharp_Unity_json) 为例。

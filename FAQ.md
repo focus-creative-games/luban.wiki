@@ -82,3 +82,10 @@ luban支持数据tag的概念。 excel第一列为tag。
 
 ### 支持自定义代码或者数据生成吗
 支持。 参见 [数据与代码模板](template)
+
+### 如何导出protobuf的定义及数据
+
+参见 [代码与数据生成](generate_code_data)
+
+### 如何导出msgpack的数据
+参见 [代码与数据生成](generate_code_data)

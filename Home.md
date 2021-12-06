@@ -2,6 +2,7 @@
 - [快速上手](start_up)
 - **示例项目** ([github](https://github.com/focus-creative-games/luban_examples)) ([gitee](https://gitee.com/focus-creative-games/luban_examples))
 - [FAQ](FAQ)
+- [=== 最佳实践推荐 ===](best_practices)
 - [版本变更记录](changelog)
 
 - 支持与联系
