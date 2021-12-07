@@ -1,12 +1,17 @@
-## 介绍 
-### Luban.Client 、Luban.Server和 Luban.ClientServer有什么功能，它们有什么区别？
+# 介绍
+
+
+## Luban.Client 、Luban.Server和 Luban.ClientServer的功能和区别
+
 Luban 默认的工作模型为 云生成模型，也就是 Luban.Client 将生成请求提交到远程的 Luban.Server，Luban.Server将生成结果返回给Luban.Client。
 对于使用Luban云生成工作模型的项目，需要在一个服务器上部属 Luban.Server (当然也可以直接在本地化运行），然后将 Luban.Client的 -h 参数改为 该服务器的IP。
 
 Luban.ClientServer为Luban.Client+Luban.Server一体的程序，内嵌了Luban.Client和Luban.Server，其工作原理与云生成的模式一致。
 
 有些项目规模较小，或者为个人开发者，不想部属Luban.Server，则可以采用Luban.ClientServer工具。
-### 使用云生成有什么好处吗？
+
+## 使用云生成有什么好处吗？
+
 云生成模式下，Luban.Server会缓存生成结果，对于定义和数据没有变化的配置表，直接返回生成结果。日常开发中，经常只改动了个别表，使用了云生成后，只会生成改变的表的数据，
 极大缩短了生成时间，日常生成时间基本在300ms量级。 对于MMORPG这样的大项目，日常生成基本了1s以内，节省非常可观的时间。
 
@@ -14,32 +19,31 @@ Luban.ClientServer为Luban.Client+Luban.Server一体的程序，内嵌了Luban.C
 
 Luban工具有两种部属方式。
 
-### 方法1： Luban.Client与Luban.Server独立部属，云生成模式
+## 方法1： Luban.Client与Luban.Server独立部属，云生成模式
 
-#### 部属 luban-server
+### 部属 luban-server
 
 - 基于 docker (强烈推荐以这种方式在服务器上部属luban-server，因为可以充分利用缓存机制大幅缩短生成时间)
 
-	docker run -d --rm --name luban-server -p 8899:8899 focuscreativegames/luban-server:latest
+    docker run -d --rm --name luban-server -p 8899:8899 focuscreativegames/luban-server:latest
 
 - 基于 .net 6 runtime （可跨平台，不需要重新编译）
-	- 自行安装 .net 6 runtime.
-	- 从[示例项目](https://github.com/focus-creative-games/luban_examples/tree/main/Tools/Luban.ClientServer)拷贝整个Luban.ClientServer目录（**可跨平台，即使在linux、mac平台也不需要重新编译**）
-	- 在Luban.ClientServer目录下运行 dotnet Luban.Server.dll (提示：Win平台可以直接运行 Luban.Server.exe)
+  - 自行安装 .net 6 runtime.
+  - 从[示例项目](https://github.com/focus-creative-games/luban_examples/tree/main/Tools/Luban.ClientServer)拷贝整个Luban.ClientServer目录（**可跨平台，即使在linux、mac平台也不需要重新编译**）
+  - 在Luban.ClientServer目录下运行 dotnet Luban.Server.dll (提示：Win平台可以直接运行 Luban.Server.exe)
 
-#### 安装 luban-client
+### 安装 luban-client
+
 - 基于 docker (只推荐与jenkins之类devops工具配合使用，因为docker容器启动会增加一定的延迟)
 
-	docker run --rm -v $PWD/.cache.meta:/bin/.cache.meta  focuscreativegames/luban-client <参数>
-	
-	提醒！ .cache.meta这个文件用于保存本地生成或者提交到远程的文件md5缓存，**强烈推荐** 添加-v $PWD/.cache.meta:/bin/.cache.meta 映射，不然每次重新计算所有涉及文件的md5,这可能在项目后期会造成多达几秒的延迟。
+    docker run --rm -v $PWD/.cache.meta:/bin/.cache.meta  focuscreativegames/luban-client <参数>
+
+    提醒！ .cache.meta这个文件用于保存本地生成或者提交到远程的文件md5缓存，**强烈推荐** 添加-v $PWD/.cache.meta:/bin/.cache.meta 映射，不然每次重新计算所有涉及文件的md5,这可能在项目后期会造成多达几秒的延迟。
 - 基于 .net 6 runtime （推荐win平台使用，可跨平台，不需要重新编译）
-	- 自行安装 .net 6 runtime.
-	- 从[示例项目](https://github.com/focus-creative-games/luban_examples/tree/main/Tools/Luban.Client)拷贝 Luban.Client（**可跨平台，即使在linux、mac平台也不需要重新编译**）
+  - 自行安装 .net 6 runtime.
+  - 从[示例项目](https://github.com/focus-creative-games/luban_examples/tree/main/Tools/Luban.Client)拷贝 Luban.Client（**可跨平台，即使在linux、mac平台也不需要重新编译**）
 
-
-
-### 方法2： Client与Server一体模式
+## 方法2： Client与Server一体模式
 
   Client与Server在同个进程内运行，不需要单独部属Luban.Server。
 
@@ -47,14 +51,14 @@ Luban工具有两种部属方式。
 
   Luban.ClientServer是Luban.Client的功能超集，可以完全替代Luban.Client。
 
-
 -----
+
 ## 使用
 
-### luban-server 使用介绍
+## luban-server 使用介绍
 
 命令行使用
-    
+
     dotnet Luban.Server.dll [-p <port>] [-l <log level>]
 
     参数介绍：
@@ -83,8 +87,8 @@ Luban工具有两种部属方式。
     -h,--help                   可选参数。显示帮助信息
     --  <job options>           必选参数。 从此参数起，便是 不同job的特有选项
 
-----
-    
+-----
+
     cfg的<job options>介绍：
 
     -d,--define_file <root file>            必选参数。 根定义文件名。
@@ -125,9 +129,23 @@ Luban工具有两种部属方式。
     --cs:use_unity_vector                   可选参数。生成c#代码中，使用UnityEngine.Vector{2,3,4}作为Vector数据类型。
 
     --external:selectors  <selector1,selector2 ...>       可选参数。 外部类选择器，可以多个。selector必须是root.xml中externalselector中定义的选择器之一。
+
+## .cache.meta 文件的用途
+
+第一次完成生成时，本地目录会产生一个 .cache.meta。
+
+.cache.meta 里包含了与Luban.Server交互过程中涉及到的所有文件的 (路径， md5码， 长度，修改时间戳)信息。用于优化生成性能。
+
+由于Luban.Client与Luban.Server的工作模型为云生成模型，Luban.Client向服务器发起生成请求后，服务器并不直接读取生成需要的配置文件，而是先获得
+这些文件的元信息（路径,md5）,如果内存缓存中有相同md5的文件，则直接读取，不再向客户端读取文件数据，这样极大提升了增量生成的性能。
+
+服务器生成完成后，也会向客户端发送生成文件元数据列表，包含（路径、md5）这些元数据信息。如果本地不存在这些文件，则下载下载，如果已经存在，则检查
+是否有变化，此时Luban.Client并不会直接读取本地文件并且计算md5,而是先查询.cache.meta里是否有对应的文件md5信息，如果本地文件的长度和修改时间戳
+与.cache.meta里的相同，则认为.cache.meta里包含了正确的md5值，然后拿这个值到服务器生成的结果的md5对比，只有不相同，才会重新下载。
+
 ## 示例
 
-假设 
+假设
 
     luban.server 运行在本机，端口为8899
     luban.client的位置在 d:\tools\Luban.Client
@@ -144,7 +162,7 @@ Luban工具有两种部属方式。
     你期望server生成的数据在 d:\server\GameData
 
 案例1：
-    
+
     你要为客户端生成代码和数据。
     你期望使用bin格式的导出数据类型
     你为客户端选择的service分组为 client
@@ -188,7 +206,7 @@ Luban工具有两种部属方式。
         --export_exclude_tags dev,test
 
 案例3：
-    
+
     你要为服务器生成代码和数据。
 
     你期望使用json导出数据格式。
@@ -227,7 +245,7 @@ Luban工具有两种部属方式。
         --service server
 
 案例5：
-    
+
     你要为服务器生成代码和数据。同时让luban.client执行生成后不退出，进入监控状态，只要配置定义或者数据有变化，就自动生成代码和数据。
 
     你期望使用json导出数据格式。
@@ -248,10 +266,3 @@ Luban工具有两种部属方式。
         --output_data_dir d:\server\GameData ^
         --gen_types code_cs_json,data_json ^
         --service server   
-
-
-
-
-
-
-
