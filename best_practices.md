@@ -1,12 +1,11 @@
 
-
 ## 命名约定
 
 - table.name 推荐 TbXxxYyy 类风格，便于区别表与普通bean类型
 - bean.var.name 推荐 xx_yy_zz风格，生成时自动会根据目标语言，生成合适的变量名，如c#下为XxYyZz；java下为xxYyZz。
 
-
 ## 调整生成的代码的命名约定
+
 默认是按照每个语言的推荐风格生成名称，例如 xxxx_yyyy在c#下是XxxxYyyy。有时候你想调整这个命名风格，
 比如说，使用原始形式，你可以通过参数 --naming_convention:bean_member none 来达到这一点。
 
@@ -55,15 +54,25 @@ Luban.Client和Luban.ClientServer提供了watch生成机制。使用参数 -w di
  -s client 
 ```
 
-
 ## 策划检查配置脚本推荐加上 --generateonly 参数
-加上此参数后Luban.Server仍然会生成数据，但Luban.Client不下载生成结果。可以进一步缩短时间。
 
+注意，这个参数是Luban.Client的参数，必须加到 -- 之前。 加上此参数后Luban.Server仍然会生成数据，但Luban.Client不下载生成结果。可以进一步缩短时间。
+
+示例脚本如下
+
+```bat
+%LUBAN_CLIENT% -j cfg --generateonly -- ^
+ --input_data_dir %DATA_DIR^ ^
+ -- ...
+ -- ...
+```
 
 ## refgroup
+
 如果很多字段都ref了相同一批表，可以使用refgroup方便引用。
 
 ## 编辑器生成的数据使用json数据格式
+
 编辑器生成的复杂配置数据建议以json数据保存，每个记录点一个文件，放到目录下。将table.input设置为该目录。 luban支持生成记录从json加载和保存的代码，不要自己手写这个序列化！
 
 ## 使用tag来标识测试和开发期数据
@@ -80,10 +89,7 @@ Luban.Client和Luban.ClientServer提供了watch生成机制。使用参数 -w di
 使用datetime来标识时间，注意配合时区参数使用。
 
 ## 本地化
+
 - 使用text来标识你要本地化的文本类型，不要像之前那样定义一个本地化key字段！
 - 如果导出时便完成本土化，则请使用静态本土化机制
 - 如果运行时需要切换语言，请使用动态本土化机制。
-
-
-
-
