@@ -1,5 +1,22 @@
 # FAQ
 
+## 我运行 luban_examples 项目Projects目录下的示例项目中的生成脚本，为什么提示我 connect fail，失败了？
+
+示例项目的生成脚本使用了luban.client，默认使用云生成，它需要连接到远程的luban.server才能完成生成。有两个办法可以解决
+
+- 运行 luban_examples 项目目录下的 run_luban_server.bat 或者 run_luban_server.sh 。然后再运行生成脚本
+- 将脚本里的 Luban.Client/Luban.Client 换成 Luban.LubanServer/Luban.LubanServer。 因为Luban.ClientServer同时包含了Client和Server
+，可以独立完成生成。
+
+```bat
+@@将脚本里
+set GEN_CLIENT=%WORKSPACE%\Tools\Luban.Client\Luban.Client.exe
+@@换成
+set GEN_CLIENT=%WORKSPACE%\Tools\Luban.ClientServer\Luban.ClientServer.exe
+```
+
+详细参见 [luban命令行工具](command_tools)
+
 ## 如何指定主键
 
 table的index字段指定主键列表。 详细请参见 [wiki-配置相关定义](https://github.com/focus-creative-games/luban/wiki/%E9%85%8D%E7%BD%AE%E5%AE%9A%E4%B9%89%E7%9B%B8%E5%85%B3) 中关于table的mode和index的相关文档。

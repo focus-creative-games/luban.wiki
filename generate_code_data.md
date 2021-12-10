@@ -62,37 +62,6 @@
 |erlang|erlang|
 |protobuf|所有|
 
-## 不同导出格式 性能测试结果
-
-硬件：
-
- Intel(R) Core i7-10700 @ 2.9G 16核
-
- 32G 内存
-
-数据集
-  
-  500个excel表
-  每个表有1000行比较大的记录
-  每个表文件大小 132k
-
-测试结果：
-
-| 格式 | 首次耗时 | 累积耗时 | 单个输出文件大小 | 输出文件总大小 |
-| ---- | --------| ------  | ----            | ------ |
-| bin  | 15.652 s| 797 ms  | 164 K            | 59.5 M |
-| json | 17.746 s| 796 ms  | 1.11 M           | 555 M   |
-| lua  | 17.323 s| 739 ms  | 433 K           | 212 M   |
-
-## binary与json格式加载性能对比？
-
-以luban_examples的DesignerConfigs配置为测试数据，以Projects下的csharp_Unity_bin和csharp_Unity_json项目为测试对比，
-加载100遍cfg.Table。
-
-binary格式耗时28ms，json格式耗时112ms。
-
-加载性能大约为 4:1。
-
 ## luban命令行工具的详细文档？
 
 参见 [luban命令行](https://github.com/focus-creative-games/luban/wiki/Luan.Client%E3%80%81Luban.Server%E5%8F%8ALuban.ClientServer%E5%91%BD%E4%BB%A4%E8%A1%8C%E4%BB%8B%E7%BB%8D)
@@ -153,6 +122,27 @@ dotnet %LUBAN_CLIENT_SERVER_DLL% -j cfg -- ^
 --gen_types 参数取 "code_typescript_json,data_json"，-s 参数取 client
 
 具体项目，可参见 [Typescript_Unity_Puerts_Json](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/TypeScript_Unity_Puerts_Json)
+
+## 我是UE4项目，想生成c++代码（非蓝图）和binary数据该怎么做
+
+基准的参考项目为 [Cpp_Unreal_bin](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Cpp_Unreal_bin)。
+
+
+由于生成的代码依赖于一些头文件，你需要先从该项目 拷备Source\Cpp_Unreal\Private\bright 到你们项目合适的位置。必须保证bright目录在include目录路径内，如生成的代码中 #include "bright/serialization/ByteBuf.h" 可以找到这个文件。
+
+接着命令行参数取 --gen_types "code_cpp_bin,data_bin"
+
+## 我是UE4项目，想生成c++代码（蓝图）和binary数据该怎么做
+
+基准的参考项目为 [Cpp_Unreal_bp_bin](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Cpp_Unreal_bp_binary)。
+
+接着命令行参数取 --gen_types "code_cpp_ue_bp_bin,data_bin"
+
+## 我是UE4项目，想生成c++代码（蓝图）和json数据该怎么做
+
+基准的参考项目为 [Cpp_Unreal_bp_json](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Cpp_Unreal_bp_json)。
+
+接着命令行参数取 --gen_types "code_cpp_ue_bp_json,data_json"
 
 ## 我的项目是其他类型，如何生成代码和数据
   
@@ -268,3 +258,34 @@ code_cs_unity_json使用了第三方的SimpleJson库，兼容unity的.net版本�
    <ref name="test.DemoBean"/>
 </service>
 ```
+
+## 不同导出格式 性能测试结果
+
+硬件：
+
+ Intel(R) Core i7-10700 @ 2.9G 16核
+
+ 32G 内存
+
+数据集
+  
+  500个excel表
+  每个表有1000行比较大的记录
+  每个表文件大小 132k
+
+测试结果：
+
+| 格式 | 首次耗时 | 累积耗时 | 单个输出文件大小 | 输出文件总大小 |
+| ---- | --------| ------  | ----            | ------ |
+| bin  | 15.652 s| 797 ms  | 164 K            | 59.5 M |
+| json | 17.746 s| 796 ms  | 1.11 M           | 555 M   |
+| lua  | 17.323 s| 739 ms  | 433 K           | 212 M   |
+
+## binary与json格式加载性能对比？
+
+以luban_examples的DesignerConfigs配置为测试数据，以Projects下的csharp_Unity_bin和csharp_Unity_json项目为测试对比，
+加载100遍cfg.Table。
+
+binary格式耗时28ms，json格式耗时112ms。
+
+加载性能大约为 4:1。
