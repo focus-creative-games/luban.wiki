@@ -578,7 +578,7 @@ map的key类型的约束与set的element_type相关， value类型约束与 arra
 
 ```
 
-## bean 类型
+#### bean 类型
 
 结构定义。bean包含两种，普通bean结构和多态bean结构。
 
@@ -622,6 +622,87 @@ map的key类型的约束与set的element_type相关， value类型约束与 arra
 ## excel 子定义文件
 
 excel子定义文件与xml定义文件几乎完全等价，对于luban来说，只是从哪种格式的文件中解析读取定义的区别。
+
+
 请参见 [luban_examples](https://github.com/focus-creative-games/luban_examples)/DesignerConfigs目录下的 \_\_enums\_\_.xlsx, \_\_beans\_\_.xlsx, \_\_tables\_\_.xlsx。
 
 唯一区别在于，excel子定义文件中不支持定义多态bean。
+
+excel子定义文件与xml子定义文件几乎完全等价（除了不能定义多态结构和外部类这两个特性），对luban而言它们的区别仅仅是定义的格式不同，但提供的元数据是等价的。
+
+===这儿仅介绍excel定义文件的格式，**具体语义请参照xml子定义文件中相关文档**。==
+
+有一个区别，xml子定义文件可以定义任意结构，但excel不适合在一个文件里定义各种不同结构，因此excel子定义分类型，每个类型只定义一种结构。每个类型可以有0到多个定义文件（多个importexcel语句，而不是name里包含多个文件）。
+
+由于大多数使用excel文件来定义配置的使用者，为了方便起见，希望定义excel文件在配置数据目录下，而不是跟其他定义一样，在配置定义目录下，特地作了特殊处理，以%input_data_dir%为相对目录读入excel定义文件。
+
+有三种类型的定义文件:
+
+- enum
+- bean
+- table
+
+```xml
+
+<importexcel name="__enums__.xlsx" type="enum"/>
+<importexcel name="__beans__.xlsx" type="bean"/>
+<importexcel name="__tables__.xlsx" type="table"/>
+
+```
+
+### enum 定义文件
+
+定义多个enum结构。
+
+格式如下
+
+<table border="1">
+<tr align="center"><td>##</td><td>full_name</td><td>flags</td><td>unique</td><td>comment</td><td>tags</td><td colspan="5">*items</td></tr>
+<tr align="center"><td>##+</td><td/><td/><td/><td/><td/><td>name</td><td>alias</td><td>value</td><td>comment</td><td>tags</td></tr>
+<tr align="center"><td/><td>test.ETestQuality</td><td>false</td><td>true</td><td/><td/><td>A</td><td>白</td><td>1</td><td>最差品质</td><td/></tr>
+<tr align="center"><td/><td></td><td></td><td></td><td/><td/><td>B</td><td>黑</td><td>1</td><td>最差品质</td><td/></tr>
+<tr align="center"><td/><td></td><td></td><td></td><td/><td/><td>C</td><td>蓝</td><td>1</td><td>中等品质</td><td/></tr>
+<tr align="center"><td/><td></td><td></td><td></td><td/><td/><td>D</td><td>红</td><td>1</td><td>最好品质</td><td/></tr>
+
+<tr align="center"><td/><td>test.AccessFlag</td><td>true</td><td>true</td><td/><td/><td>WRITE</td><td></td><td>1</td><td></td><td/></tr>
+<tr align="center"><td/><td></td><td></td><td></td><td/><td/><td>READ</td><td></td><td>2</td><td></td><td/></tr>
+<tr align="center"><td/><td></td><td></td><td></td><td/><td/><td>TRUNCATE</td><td></td><td>4</td><td></td><td/></tr>
+<tr align="center"><td/><td></td><td></td><td></td><td/><td/><td>NEW</td><td></td><td>8</td><td></td><td/></tr>
+<tr align="center"><td/><td></td><td></td><td></td><td/><td/><td>READ_WRITE</td><td></td><td>READ|WRITE</td><td></td><td/></tr>
+
+</table>
+
+### bean 定义文件
+
+定义多个bean结构。 不支持**多态bean**定义。
+
+格式如下
+
+
+<table border="1">
+<tr align="center"><td>##</td><td>full_name</td><td>sep</td><td>comment</td><td>tags</td><td colspan="5">*fields</td></tr>
+<tr align="center"><td>##+</td><td/><td/><td/><td/><td>name</td><td>type</td><td>group</td><td>comment</td><td>tags</td></tr>
+
+<tr align="center"><td/><td>test.DemoBean1</td><td></td><td/><td/><td>x1</td><td>int</td><td></td><td></td><td/></tr>
+<tr align="center"><td/><td></td><td></td><td/><td/><td>x2</td><td>string</td><td></td><td></td><td/></tr>
+<tr align="center"><td/><td></td><td></td><td/><td/><td>x3</td><td>float</td><td></td><td></td><td/></tr>
+<tr align="center"><td/><td></td><td></td><td/><td/><td>x4</td><td>bool</td><td></td><td></td><td/></tr>
+
+<tr align="center"><td/><td>test.DemoBean2</td><td></td><td/><td/><td>x1</td><td>int</td><td></td><td></td><td/></tr>
+<tr align="center"><td/><td></td><td></td><td/><td/><td>x3</td><td>list,float</td><td></td><td></td><td/></tr>
+<tr align="center"><td/><td></td><td></td><td/><td/><td>x4</td><td>test.DemoBean1</td><td></td><td></td><td/></tr>
+
+</table>
+
+### table 定义文件
+
+定义配置表列表，只有出现在此表中的表才会导出。
+
+value_type为表记录类型类,必须是bean结构。value_type的类型名中如果不包含模块名，则取与full_name相同的命名空间，如果包含模块名，则取此模块名。例如，Item的模块名为 item，demo.Bag的模块名为demo。
+
+格式如下
+
+|##|full_name|value_type|define_from_file|input|index|mode|group|comment|tags|patch_input|output|
+|-|-|-|-|-|-|-|-|-|-|-|-|
+||item.TbItem|Item|true|item.xlsx|||||||
+||test.TbBag|demo.Bag|true|bag.xlsx|||||||
