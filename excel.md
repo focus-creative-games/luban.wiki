@@ -22,7 +22,7 @@
 - A1 单元格必须是 ## 或者 ##column(表示纵表)。
 - 第1列单元格为 ##type 表示这行是 类型定义行
 - 第1列单元格以##**开头** 表示这是注释行，如果有多个##行，默认以第一个行作为代码中字段的注释，你可以通过##comment 显式指定某行为代码注释行。
-- 填写多级字段名行时，以##+或##var或##field 表示这是次级字段行
+- 填写多级字段名行时，以##var表示这是次级字段行
 
 
 <table border="1">
@@ -34,7 +34,7 @@
   <td colspan="6">stages</td>
 </tr>
 <tr align="center">
-  <td>##+</td>
+  <td>##var</td>
   <td/>
   <td/>
   <td>id</td>
@@ -141,7 +141,7 @@ luban会智能猜测出它的编码，正确处理。
 <tr align="center"> <td>##</td><td>id</td><td>name</td><td colspan="3">item</td> <td colspan="9">items</td> </tr>
 
 <tr align="center"><td>##type</td><td>int</td><td>string</td><td colspan="3">Item</td><td colspan="9">list,Item</td></tr>
-<tr align="center"><td>##+</td><td/><td/><td>item_id</td><td>num</td><td>desc</td><td/><td/><td/><td/><td/><td/><td/><td/><td/></td></tr>
+<tr align="center"><td>##var</td><td/><td/><td>item_id</td><td>num</td><td>desc</td><td/><td/><td/><td/><td/><td/><td/><td/><td/></td></tr>
 <tr align="center"><td></td><td>@</td><td>@</td><td>@</td><td>@</td><td>@</td><td>~</td><td>~</td><td>~</td><td>~</td><td>~</td><td>~</td><td>~</td><td>~</td><td>~</td></tr>
 <tr><td/><td>1</td><td>xxxx</td><td>1001</td><td>1</td><td>item 1</td><td>2001</td><td>1</td><td>item2</td><td/><td/><td/><td/><td/><td/> </tr>
   <tr><td/><td>2</td><td>xxxx</td><td>1002</td><td>3</td><td>item 1</td><td>2001</td><td>1</td><td>item2</td><td>2002</td><td>2</td><td>item 2</td><td/><td/><td/> </tr>  
@@ -164,7 +164,7 @@ luban会智能猜测出它的编码，正确处理。
 
 <tr align="center"><td>##</td><td>id</td><td colspan="4">shape</td><td colspan="4">item</td></tr>
 <tr align="center"><td>##type</td><td>int</td><td colspan="4">Shape</td><td colspan="4">Item</td></tr>
-<tr align="center"><td>##+</td><td></td><td>__type__</td><td>radius</td><td>width</td><td>height</td><td>__type__</td><td>item_id</td><td>num</td><td>desc</td></tr>
+<tr align="center"><td>##var</td><td></td><td>__type__</td><td>radius</td><td>width</td><td>height</td><td>__type__</td><td>item_id</td><td>num</td><td>desc</td></tr>
 <tr align="center"><td/><td>1</td><td>Circle</td><td>10</td><td/><td/><td>Item</td><td>1001</td><td>1</td><td>item 1</td></tr>
 <tr align="center"><td/><td>2</td><td>Rectangle</td><td></td><td>10</td><td>20</td><td>{}</td><td>1001</td><td>2</td><td>item 1</td></tr>
 <tr align="center"><td/><td>3</td><td>圆</td><td>10</td><td/><td/><td>null</td><td></td><td></td><td></td></tr>
@@ -457,7 +457,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
 
 <table border="1">
 <tr align="center"><td>##</td><td>full_name</td><td>flags</td><td>unique</td><td>comment</td><td>tags</td><td colspan="5">*items</td></tr>
-<tr align="center"><td>##+</td><td></td><td></td><td></td><td></td><td></td><td>name</td><td>alias</td><td>value</td><td>comment</td><td>tags</td></tr>
+<tr align="center"><td>##var</td><td></td><td></td><td></td><td></td><td></td><td>name</td><td>alias</td><td>value</td><td>comment</td><td>tags</td></tr>
 <tr align="center"><td/><td>ItemQuality</td><td>false</td><td>true</td><td/><td/><td>WHITE</td><td>白</td><td>0</td><td/><td/></tr>
 <tr align="center"><td/><td></td><td></td><td></td><td/><td/><td>GREEN</td><td>绿</td><td>1</td><td/><td/></tr>
 <tr align="center"><td/><td></td><td></td><td></td><td/><td/><td>RED</td><td>红</td><td>2</td><td/><td/></tr>
@@ -496,7 +496,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
 
 <table border="1">
 <tr align="center"><td>##</td><td>full_name</td><td >sep</td><td>comment</td><td colspan="5">fields</td>  </tr>
-<tr align="center"><td>##+</td><td></td><td/><td/><td>name</td><td>type</td><td>group</td><td>comment</td><td>tags</td></tr>
+<tr align="center"><td>##var</td><td></td><td/><td/><td>name</td><td>type</td><td>group</td><td>comment</td><td>tags</td></tr>
 <tr><td></td><td>Reward</td><td/><td/><td>item_id</td><td>int</td><td></td><td>道具id</td><td/></tr>
 <tr><td></td><td></td><td/><td/><td>count</td><td>int</td><td></td><td>个数</td><td/></tr>
 <tr><td></td><td></td><td/><td/><td>desc</td><td>string</td><td></td><td>描述</td><td/></tr>
@@ -614,7 +614,7 @@ xml中定义如下
 </tr>
 
 <tr align="center">
-  <td>##+</td>
+  <td>##var</td>
   <td></td>
   <td></td>
   <td colspan="3">0</td>
@@ -622,7 +622,7 @@ xml中定义如下
   <td colspan="3">2</td>
 </tr>
 <tr align="center">
-  <td>##+</td>
+  <td>##var</td>
   <td/>
   <td/>
   <td>item_id</td><td>num</td><td>desc</td>
@@ -944,7 +944,7 @@ xml中定义如下
 </table>
 
 ### 层级标题头 (hierarchy title)
-在多行数据或者深层次嵌套的数据中，如果数据字段较多，填写时不易区分子元素。luban提供层级标题实现深层次的子字段对应。以上面的多行数据列表为例,第一列为##+表示这是个子字段行。
+在多行数据或者深层次嵌套的数据中，如果数据字段较多，填写时不易区分子元素。luban提供层级标题实现深层次的子字段对应。以上面的多行数据列表为例,第一列为##var表示这是个子字段行。
 
 - 普通bean结构的子标题
 
@@ -963,7 +963,7 @@ xml中定义如下
   <td colspan="5">Stage</td>
 </tr>
 <tr align="center">
-  <td>##+</td>
+  <td>##var</td>
   <td/>
   <td/>
   <td>name</td>
@@ -1006,7 +1006,7 @@ xml中定义如下
   <td colspan="6">stages</td>
 </tr>
 <tr align="center">
-  <td>##+</td>
+  <td>##var</td>
   <td/>
   <td/>
   <td>id</td>
@@ -1064,7 +1064,7 @@ xml中定义如下
 <tr align="center"><td>##type</td><td>int</td><td>string</td><td colspan="9">list,Item</td></tr>
 
 <tr align="center">
-  <td>##+</td>
+  <td>##var</td>
   <td></td>
   <td></td>
   <td colspan="3">0</td>
@@ -1072,7 +1072,7 @@ xml中定义如下
   <td colspan="3">2</td>
 </tr>
 <tr align="center">
-  <td>##+</td>
+  <td>##var</td>
   <td/>
   <td/>
   <td>item_id</td><td>num</td><td>desc</td>
@@ -1091,7 +1091,7 @@ xml中定义如下
 
 <tr align="center"><td>##</td><td>id</td><td colspan="4">lans</td></tr>
 <tr align="center"><td>##type</td><td>int</td><td colspan="4">map,string,string</td></tr>
-<tr align="center"><td>##+</td><td/><td>ch-zn</td><td>en</td><td>jp</td><td>fr</td></tr>
+<tr align="center"><td>##var</td><td/><td>ch-zn</td><td>en</td><td>jp</td><td>fr</td></tr>
 <tr align="center"><td/><td>1</td><td>苹果</td><td>apple</td><td>aaa</td><td>aaa</td></tr>
 <tr align="center"><td/><td>2</td><td>香蕉</td><td>banana</td><td>bbb</td><td>bbb</td></tr>
 
