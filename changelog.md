@@ -1,5 +1,12 @@
 # change log
 
+## 2021.12.18
+
+- 新增Unity asset格式支持，可以从asset中解析出目标数据
+- 允许为目录数据源指定参数，这些参数会作用于所有子数据文件
+- 新增 --output:tables, --output:include_tables, --output:exclude_tables 用于指定包含或者排除某些表
+- 新增convert模板支持
+
 ## 2021.12.09
 
 - 新增 \[xxx, xxx\] 这种匹配的格式来标识一个多列字段，方便csv这种不支持单元格合并的格式标识多列字段
