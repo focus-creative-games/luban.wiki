@@ -172,7 +172,7 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 语法介绍:
 
 - enum.name 。必选。枚举名。 命名空间为当前module的完整命名空间（包含父module)。
-- enum.flags。可选。是否为标志类型。默认为false。 如果为1或true,则填写配置数据时，允许填写 A|B|C 这种写法
+- enum.flags。可选。是否为bit标志位类型。默认为false。 如果为1或true,则填写配置数据时，允许使用 READ|WRITE|READ_ONLY 这种写法
 - enum.tags。 可选。标签。格式为"key1=value2#key2=value2#..."。 一般配合自定义模板生成时才可能会用到。详细参见 **定义标签** 这一节。
 - enum.unique。可选。枚举值是否唯一。默认为true。
 - enum.comment。 可选。注释。 如果非空，生成代码时会包含注释。
@@ -359,12 +359,12 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 
 table的input属性指定了数据源，允许多个，以","分割。支持非常灵活的数据源定义：
 
-- 来自某个excel文件的所有单元薄
-- 来自某个excel文件的指定单元薄
-- 来自json、xml、lua、yaml文件
-- 来自json、xml、lua、yaml子字段 (如root.a.b)
-- 来自目录。目录树下所有文件（包含递归子目录）都会被当作数据源读入，每个文件(excel族例外)对应一个记录
-- 以上的随意组合
+- 来自某个excel文件的所有单元薄。例如 xxx.xlsx
+- 来自某个excel文件的指定单元薄。例如 sheet@xxx.xlsx
+- 来自json、xml、lua、yaml、unity scriptable asset文件。例如 xx.json或xx.xml或xx.lua或xx.yml
+- 来自json、xml、lua、yaml、unity scriptable asset子字段。 例如 *items@item_module.json或item.consts@item_module.json之类，其他格式同理
+- 来自目录。目录树下所有文件（包含递归子目录）都会被当作数据源读入，每个文件(excel族例外)对应一个记录。例如 skill_json_dir
+- 以上的随意组合。如  xx.xlsx,sheet2@yy.xls,abc@zz.json,ccc_dir
 
 ### processor
 
@@ -394,6 +394,21 @@ scriban模板文件中提供了两个函数可以操作tag。
 
 - {{has_tag ctype 'tag_name'}}  。 检查类型是否有某个tag
 - {{get_tag ctype 'tag_name'}} 。 返回类型的tag对应的值，如不存在则返回空。
+
+### 数据标签
+
+注意与定义标签不同。定义作用于结构，字段，表等等定义上，数据标签作用于记录。详细文档见 [**tag**](tag)
+
+目前数据标签有几个用途：
+
+- 记录过滤
+
+为记录添加tag,可用于过滤导出之类的场合。比如，对于标识了dev或者debug的数据，正式发布时，可以用 --output:exclude_tags dev,test 过滤掉这些数据。
+
+- unchecked 标记
+
+标识不对该记录执行校验器。研发中有时候策划批量做了一批临时数据，很多引用都不合法，程序暂时也用不到，导致生成时有大量警告，通过给数据添加unchecked的方式，
+可以让检验器不检查这些记录的数据合法性。
 
 ### 分组导出 group
 
