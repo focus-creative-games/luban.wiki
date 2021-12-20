@@ -193,7 +193,7 @@ sep注解器 对于非容器类型，它作用于类型本身，对于容器类�
 
 <table border="1">
 <tr align="center"><td>##</td><td>id</td><td colspan="3">x</td> </tr>
-<tr align="center"><td>##type</td><td>int</td><td colspan="3">list,ComplexBean3#sep;</td></tr>
+<tr align="center"><td>##type</td><td>int</td><td colspan="3">list,ComplexBean3#sep=;</td></tr>
 <tr align="center"><td/><td>1</td><td>333;1001,1,item1%1002,1,item2;444</td><td>333;1001,1,item1%1002,1,item2;444</td><td></td></tr>
 </table>
 
