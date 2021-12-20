@@ -1,12 +1,16 @@
-### 关于Tag
+# tag 介绍
+
+## 关于Tag
+
 luban支持记录级别的tag标记，每个数据可以有0到多个tag。 tag可用标识记录为注释，或者过滤导出，或者指示检验器不检查此记录。
 
-### tag格式介绍
+## tag格式介绍
+
 不同文件格式下，记录tag的填写方式如下，也可以参考 [luban_examples](https://github.com/focus-creative-games/luban_examples)/DesignerConfigs/Data/tag_datas目录下的示例。
 
 - excel格式。 在记录第一列填写tag。
 
-|##|id|name|
+|##var|id|name|
 |-|-|-|
 |##type|int|string|
 ||1|xxx|
@@ -35,6 +39,7 @@ return {
   name = "xxx",
 }
 ```
+
 - xml格式。 在 __tag__ 中填写tag。
 
 ```xml
@@ -53,21 +58,24 @@ id : 1
 name : xxx
 ```
 
-### 特殊的tag名
+## 特殊的tag名
 
 有一些特殊的tag名被用于特殊意义。
+
 - ##。 表示此记录被注释，永远不会导出
 - unchecked。 表示校验器不检查此记录
 
-### 记录过滤导出
+## 记录过滤导出
+
 有几种场合会用到过滤导出
+
 - 有些记录仅用于内部测试，不希望对外正式发布时导出
 - 有些记录希望测试和发布有不同版本
 - 一些简单多版本管理，比如某个记录只在某个版本或者分支才导出
 
-通过luban.client的命令行选项 --export_exclude_tags tag1,tag2,... ，包含参数中指定的任意一个tag的记录都不会导出，以下为使用示例。 
+通过luban.client的命令行选项 --export_exclude_tags tag1,tag2,... ，包含参数中指定的任意一个tag的记录都不会导出，以下为使用示例。
 
-| ##  | id | name |  |
+|##var| id | name |  |
 | - | - | - | - |
 | ##type | int | string |  |
 | ## | id | desc1| 注释 |

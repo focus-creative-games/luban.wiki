@@ -26,7 +26,7 @@
 
    文件内容如下
 
-   |##|id|name|desc|count|
+   |##var|id|name|desc|count|
    |-|-|-|-|-|
    |##type|int|string|string|int|
    |##|id|名字|描述|个数|
@@ -35,14 +35,16 @@
    ||1003|item3| desc3| 10|
    ||1004|item4| desc4| 10|
 
-  - 第 1 行是 主字段行，包含表字段定义。单元格 A1 必须是 ##。表示这是一个有效数据表。
+  - 第 1 行是 主字段行，包含表字段定义。单元格 A1 必须以##开头。表示这是一个有效数据表。
   - 第 2 行是类型行，第1个单元格必须为 ##type。
   - 第 3 行是注释行。 以##开头。 可以有0-N个注释行，而且可以出现在任何位置
   - 第 4 行起是数据行。
 
+  **像##var或者##type 这种带名字的行，可以随便调整行的位置。**
+
 - 在 Datas 目录下的__tables__.xlsx添加表声明，如下图：
 
-    |##|full_name|value_type|define_from_file|input|index|mode|group|comment|patch_input|tags|output|
+    |##var|full_name|value_type|define_from_file|input|index|mode|group|comment|patch_input|tags|output|
     |-|-|-|-|-|-|-|-|-|-|-|-|
     ||demo.TbReward|Reward|true|reward.xlsx||||||||
 

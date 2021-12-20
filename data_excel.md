@@ -1,13 +1,13 @@
 [//]: # "Author: bug"
 [//]: # "Date: 2020-11-01 15:40:11"
 
+# excel格式
+
 ## bool 类型
 
 用 true 或 false 表示 bool 值，只需要小写后是这两个值即可，比如 true,True,True 都是合法的值。excel 会自动将输入的值大写化。
 
-
-
-|##| id | x|
+|##var| id | x|
 |-|-|-|
 |##type|int| bool|
 || 1| true|
@@ -15,7 +15,7 @@
 
 ## float 类型
 
-|##| id | x|
+|##var| id | x|
 |-|-|-|
 |##type|int| float|
 || 1| 1.2|
@@ -26,21 +26,19 @@
   与 float 相似，不再赘述
 
 ## string 类型
+
 填法与 float相似，但又特殊性。当string类型数据出现在**连续单元格**（比如多列bean占了多个单元格）或者用**sep分割**的数据中时，由于工具无法区别空白到底算空白字符串还是应该跳过，所以在连续多字段模式下，强制用""来表示空白字符串。
 
 下面示例中，s1是string，单独占一个列，可以用空白单元格表示空白字符串。 cs1和cs2要么是连续单元格模式，要么是sep分割产生的连续数据模式，表达空白字符串必须用""。
 
 可能会有疑问，如何恰好想表达 ""是怎么办呢？ 如果真遇到这种需求，再寻找解决方案吧。
 
-|##| id | x|
+|##var| id | x|
 |-|-|-|
 |##type|int| string|
 || 1| aaabbb|
 ||2|  |
 ||3| ""|
-
-
-
 
 ## text 类型
 
@@ -50,8 +48,7 @@
 
 text的key和text字段都是string类型，因此在连续单元格或者sep产生的连续数据流模式中，同样要遵循用""来表达空白字符串的规则。
 
-
-|##| id | x&sep=|
+|##var| id | x&sep=|
 |-|-|-|
 |##type|int| text|
 || 1| /demo/key1#aaaa|
@@ -69,9 +66,8 @@ text的key和text字段都是string类型，因此在连续单元格或者sep产
     - yyyy-mm-dd hh 如 2001-09-05 07
     - yyyy-mm-dd 如 2003-04-05
   - 以 excel内置的时间格式填写
-    
 
-|##| id | x|
+|##var| id | x|
 |-|-|-|
 |##type|int| datetime|
 || 1|1999-09-09 01:02:03|
@@ -83,7 +79,7 @@ text的key和text字段都是string类型，因此在连续单元格或者sep产
 
 - 有时候会有一种变量，我们希望它 功能生效时填一个有效值，功能不生效里，用一个值来表示。 例如 int 类型，常常拿 0 或者-1 作无效值常量。 但有时候，0 或-1 也是有效值时，这种做法就不生效了。或者说 项目组内 有时候拿 0，有时候拿-1 作无效值标记，很不统一。我们借鉴 sql 及 c#,引入 可空值概念，用 null 表达空值。
 
-|##| id | x| color |
+|##var| id | x| color |
 |-|-|-| - |
 |##type|int| int?|QualityColor?|
 || 1| 1| A |
@@ -92,20 +88,20 @@ text的key和text字段都是string类型，因此在连续单元格或者sep产
 
 ## 列表类型 list,int
 
-|##| id | x| 
-|-|-|-| 
+|##var| id | x|
+|-|-|-|
 |##type|int| list,int|
-|| 1| 12,33,44| 
+|| 1| 12,33,44|
 ||2|  10,20,30,40|
 
 ## 向量类型 vector2,vector3,vector4
 
 vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之类的数据。
 
-|##| id | x2|x3|x4| 
+|##var| id | x2|x3|x4|
 |-|-|-| -| -|
 |##type|int| vector2|vector3|vector4|
-|| 1| 1,2|11,22,33|12,33,44,55| 
+|| 1| 1,2|11,22,33|12,33,44,55|
 ||2|  2,3|22,44,55|6.5,4.7,8.9|
 
 ## 枚举类型
@@ -132,6 +128,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
   - alias 是可选项，枚举项别名。
   - value 是枚举值，主要给程序使用。
 - [完整用法](images/adv/def_10.png)
+
   ``` xml
   <module name = "item">
     <enum name = "EQuality">
@@ -146,17 +143,17 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
     </bean>
   </module>
   ```
+
 - excel 表中，想表达一个枚举值，既可以用检举项 name,也可以用枚举项的 alias，但不能是相应的整数值。
 - 注意！如果想引用其他模块定义的 enum 或者 bean, type 里必须指定全名。  
   比如 type=”mall.TradeInfo” 。
 
-|##| id |  color |
+|##var| id |  color |
 |-|-| - |
 |##type|int| QualityColor?|
 || 1|  GREEN |
 ||2| RED|
 ||3| 白|
-
 
 ## bean 类型
 
@@ -164,6 +161,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
 - 比如，我们想用一个字段 level_range 来表示道具可以使用的等级范围，它包含两个字段，最小等级和最大等级。
 - 此时，可以通过定义 bean 来解决。  
   [定义](images/adv/def_12.png)
+
   ``` xml
   <bean name="IntRange">
     <var name="min" type="int">
@@ -173,6 +171,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
     <var name="level_range" type="IntRange">
   </bean>
   ```
+
 - 之前的字段都在一个单元格内填写，现在这个字段是 bean 类型，有两个值，该怎么填写呢？  
   如果也像 list,int 那样把两个数写在一个单元格里(如下图)，会发现工具报错了: “10,20” 不是合法的整数值。
   ![如图](images/adv/def_13.png)
@@ -183,6 +182,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
   2. 使用 sep 分割单元格  
      字段定义中指定 sep 属性，用某些字符分割单元格，这样就能识别为两个整数了。  
      [定义](images/adv/def_15.png)
+
      ``` xml
      <bean name="IntRange">
        <var name="min" type="int">
@@ -192,6 +192,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
        <var name="level_range" type="IntRange" sep="|">
      </bean>
      ```
+
      如果想用 分号; 或者 竖号 | 分割，只要 sep=”;” 或者 sep=”|“ 即可。  
      ![如图](images/adv/def_16.png)
 
@@ -225,6 +226,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
 - 有两种办法。
   1. bean ItemLevelAttr 增加属性 sep=”,”  
      [定义](images/adv/def_21.png)
+
      ``` xml
      <bean name="ItemLevelAttr" sep=",">
         <var name="level" type="int"/>
@@ -232,9 +234,11 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
         <var name="attr" type="float"/>
      </bean>
      ```
+
      如果不想用逗号”,” ，想用;来分割单元格内的数据，只要将 sep=”;” 即可。
   2. 字段 level_attrs 增加属性 sep=”,”，即  
      [定义](images/adv/def_22.png)
+
      ``` xml
      <bean name="ItemLevelAttr" sep=",">
         <var name="level" type="int"/>
@@ -245,10 +249,12 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
       <var name="level_attrs" type="list,ItemLevelAttr" sep=",">
      </bean>
      ```
+
      如果想所有数据都在一个单元格内填写，又该怎么办呢？  
      ![如图](images/adv/def_23.png)  
      想用 | 来分割不同 ItemLevelAttr ,用 , 来分割每个记录的数据。只需要 字段 level_attrs 的 sep=”,|” 即可。  
      [定义](images/adv/def_24.png)
+
      ``` xml
      <bean name="ItemLevelAttr" sep=",">
         <var name="level" type="int"/>
@@ -269,6 +275,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
   Cicle 有 2 个字段 int id; float radius;  
   Rectangle 有 3 个字段 int id; float width; float height;  
   [定义](images/adv/def_25.png)
+
   ``` xml
   <bean name="Shape">
     <var name="id" type="int">
@@ -284,11 +291,13 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
     <var name="shape" type="Shape"/>
   </bean>
   ```
+
   配置:  
   ![如图](images/adv/def_26.png)
 - 注意到，多态 bean 与普通 bean 填写区别在于，多态 bean 需要一个类型名。这也好理解，如果没有类型名，如何知道使用哪个 bean 呢。
 - 有时间策划不太习惯填写英文，或者说类型名有时候会调整，不希望调整类型名后配置也跟着改变，因为，多态 bean 支持别名的概念。  
   [定义](images/adv/def_27.png)
+
   ``` xml
   <bean name="Shape">
     <var name="id" type="int"/>
@@ -301,6 +310,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
     </bean>
   </bean>
   ```
+
 - 配置  
   ![如图](images/adv/def_28.png)
 - 使用类型名和别名来标识多态都是支持的，可以混合使用。
@@ -309,6 +319,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
 
 - 使用数据表经常会遇到某个字段是列表类型的情形。有时候列表的 bean 的字段特别多，比如多达 10 个字段，列表包含了好几个 bean。如果此时配置成一行，会导致 excel 列过多，策划编辑维护不方便直观。 Luban 支持这个列表 多行配置。
 - [定义](images/adv/def_29.png)
+
   ``` xml
     <bean name="MultiLineType">
       <var name="x1" type="int"/>
@@ -324,6 +335,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
       <var name="lines" type="list,MultiLineType" multi_rows="1"/>
     </bean>
   ```
+
 - 和 普通 非多行记录的区别在于 lines 字段多了一个 multi_rows=”1” 字段，表示这个字段要多行配置。
 - ![如图](images/adv/def_30.png)
 
@@ -332,6 +344,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
 - 经常会有字段占了多列，比如 Shape, 如果按顺序填写，有个问题在于，字段很多时，容易对应错误，不方便定位。
 - 假设 有个 show_info 字段，包含 如下字段 string name; string desc; string tip;
 - [定义](images/adv/def_31.png)
+
   ``` xml
   <bean name="ShowInfo">
     <var name="name" type="string" />
@@ -343,6 +356,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
     <var name="show_info" type="ShowInfo"/>
   </bean>
   ```
+
 - 配置  
   ![如图](images/adv/def_32.png)
 - 有几处改动
@@ -355,6 +369,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
 - 不是所有数据都是 类似 map 这样的多记录结构。有些配置只有一份，比如 开启装备系统的最小角色等级。 这些数据 所在的表，也只有一个记录。称之为 单例表。
 - 我们创建一个单例表，来存放这些数据。  
 - [定义](images/adv/def_33.png)  
+
   ``` xml
   <bean name="GlobalConfig">
     <var name="unlock_equip_sys_level" type="int"/>
@@ -362,6 +377,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
   </bean>
   <table name="TbGlobalConfig" value="GlobalConfig" mode="one" input="item/全局参数表.xlsx"/>
   ```
+
 - 配置  
   ![如图](images/adv/def_34.png)
 
@@ -371,7 +387,6 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
 - 比如 上面的单例表。 如果改成一行一个字段，看起来会更清楚。 我们引入纵表支持。
 - 定义不变，但 excel 的填法有区别，数据如下：
 - ![如图](images/adv/def_35.png)
-
 
 ## 默认值
 
@@ -394,6 +409,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
 游戏里经常会出现一些常用的类似枚举的值，比如说 升级丹的 id,在很多地方都要填，如果直接它的道具 id,既不直观，也容易出错。 Luban 支持常量替换。对于需要常量替换的字段，添加 convert=”枚举类”。 如果填写的值是 枚举名或者别名，则替换为 相应的整数。否则 按照整数解析。
 
 定义
+
   ``` xml
   <enum name="EFunctionItemId">
     <var name="SHENG_JI_DAN" alias="升级丹" value="11220304"/>
@@ -404,6 +420,6 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
   </bean>
   ```
 
-配置: 
+配置:
 
   ![如图](images/adv/def_41.png)

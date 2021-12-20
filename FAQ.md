@@ -33,7 +33,7 @@ map及list表支持主键概念，未指定mode和index的情况下，自动为m
 
 - 如果在 table.xlsx里定义表，则在index列指定主键名，如下
 
-|##|full_name|value_type|define_from_excel|input|index|...|
+|##var|full_name|value_type|define_from_excel|input|index|...|
 |-|-|-|-|-|-|-|
 ||TbTest|Test|true|equip.xlsx|my_index|
 

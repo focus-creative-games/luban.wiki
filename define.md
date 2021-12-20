@@ -274,7 +274,7 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 
 示例数据表
 
-|##|key1|x|y| num|
+|##var|key1|x|y| num|
 |-|-|-|-|-|
 |##type|int|long|string|int|
 ||1|1|aaa|123|
@@ -291,7 +291,7 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 <table name="TbSingleton" value="Singleton" mode="singleton" input="singleton.xlsx"/>
 ```
 
-| ##| guild_open_level | bag_init_capacity | bag_max_capacity | newbie_tasks |
+|##var| guild_open_level | bag_init_capacity | bag_max_capacity | newbie_tasks |
 | - |- | - | - | - |
 | ##type | int | int | int | list,int|
 | ## |desc1 | desc 2 | desc 3 | desc 4 |
@@ -307,7 +307,7 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 
 示例数据表
 
-|##|x|y|z| num|
+|##var|x|y|z| num|
 |-|-|-|-|-|
 |##type|int|long|string|int|
 ||1|1|aaa|123|
@@ -327,7 +327,7 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 
 示例数据表
 
-|##|key1|key2|key3| num|
+|##var|key1|key2|key3| num|
 |-|-|-|-|-|
 |##type|int|long|string|int|
 ||1|1|aaa|123|
@@ -346,7 +346,7 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 
 示例数据表
 
-|##|key1|key2|key3| num|
+|##var|key1|key2|key3| num|
 |-|-|-|-|-|
 |##type|int|long|string|int|
 ||1|2|aaa|123|
@@ -427,7 +427,7 @@ xml格式定义如下
 
 xlsx格式定义如下
 
-|## | full_name| value_type| input| group | ... |
+|##var| full_name| value_type| input| group | ... |
 | - | - | - | -| - | - |
 | | TbClothDisplay|ClothDisplay| cloth/cloth.xlsx |c||
 ||TbItem|Item|item/item.xlsx|c,s||
@@ -453,7 +453,7 @@ xml定义格式如下：
 ```
 
 如果在 \_\_bean__.xlsx 中定义bean，格式如下
-|##|full_name|sep|comment| field.name |fields.type|field.group|...|
+|##var|full_name|sep|comment| field.name |fields.type|field.group|...|
 |-|-|-|-|-|-|-|-|
 ||DemoGroup|||id|int|||
 |||||x1|int|||
@@ -462,7 +462,7 @@ xml定义格式如下：
 |||||x4|int|c,s||
 
 如果直接在数据表里定义的bean结构，格式如下
-|##|id|x1|x2&group=c|x3&group=s|x4&group=c,s|
+|##var|id|x1|x2&group=c|x3&group=s|x4&group=c,s|
 |-|-|-|-|-|-|
 |##type|int|int|int|int|int|
 || 1|2|2|2|2|
@@ -672,7 +672,7 @@ excel子定义文件与xml子定义文件几乎完全等价（除了不能定义
 格式如下
 
 <table border="1">
-<tr align="center"><td>##</td><td>full_name</td><td>flags</td><td>unique</td><td>comment</td><td>tags</td><td colspan="5">*items</td></tr>
+<tr align="center"><td>##var</td><td>full_name</td><td>flags</td><td>unique</td><td>comment</td><td>tags</td><td colspan="5">*items</td></tr>
 <tr align="center"><td>##+</td><td/><td/><td/><td/><td/><td>name</td><td>alias</td><td>value</td><td>comment</td><td>tags</td></tr>
 <tr align="center"><td/><td>test.ETestQuality</td><td>false</td><td>true</td><td/><td/><td>A</td><td>白</td><td>1</td><td>最差品质</td><td/></tr>
 <tr align="center"><td/><td></td><td></td><td></td><td/><td/><td>B</td><td>黑</td><td>1</td><td>最差品质</td><td/></tr>
@@ -695,7 +695,7 @@ excel子定义文件与xml子定义文件几乎完全等价（除了不能定义
 
 
 <table border="1">
-<tr align="center"><td>##</td><td>full_name</td><td>sep</td><td>comment</td><td>tags</td><td colspan="5">*fields</td></tr>
+<tr align="center"><td>##var</td><td>full_name</td><td>sep</td><td>comment</td><td>tags</td><td colspan="5">*fields</td></tr>
 <tr align="center"><td>##+</td><td/><td/><td/><td/><td>name</td><td>type</td><td>group</td><td>comment</td><td>tags</td></tr>
 
 <tr align="center"><td/><td>test.DemoBean1</td><td></td><td/><td/><td>x1</td><td>int</td><td></td><td></td><td/></tr>
@@ -717,7 +717,7 @@ value_type为表记录类型类,必须是bean结构。value_type的类型名中�
 
 格式如下
 
-|##|full_name|value_type|define_from_file|input|index|mode|group|comment|tags|patch_input|output|
+|##var|full_name|value_type|define_from_file|input|index|mode|group|comment|tags|patch_input|output|
 |-|-|-|-|-|-|-|-|-|-|-|-|
 ||item.TbItem|Item|true|item.xlsx|||||||
 ||test.TbBag|demo.Bag|true|bag.xlsx|||||||

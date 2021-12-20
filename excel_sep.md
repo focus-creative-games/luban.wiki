@@ -7,7 +7,7 @@ sep会拆分单元格和字符串，再流式入，sep可以包含多个字符�
 
 ## 分割 text
 
-|##|id|desc|
+|##var|id|desc|
 |-|-|-|
 |##type|int|text#sep=@|
 ||1|key1@xxxxx|
@@ -19,7 +19,7 @@ sep注解器 对于非容器类型，它作用于类型本身，对于容器类�
 
 对于明显不含有分割符的常见的容器类型，如array,int; list,long 特殊处理默认会使用 ",;" 去分割它们，因此可以免去写分割符的麻烦。
 
-|##|id|item_id_list|name_list|float_list|
+|##var|id|item_id_list|name_list|float_list|
 |-|-|-|-|-|
 |##type|int|list,int|list#(sep=,),string|list,float|
 ||1|1,2,3|abc,efg,def|1.5,2.5,3|
@@ -65,31 +65,28 @@ sep注解器 对于非容器类型，它作用于类型本身，对于容器类�
 
 ```
 
-|##|id|item|
+|##var|id|item|
 |-|-|-|
 |##type|int|Item#sep=,|
 ||1|1001,10,item1|
 
-|##|id|shape|
+|##var|id|shape|
 |-|-|-|
 |##type|int|Shape#sep=,|
 ||1|Circle,10|
 ||2|长方形,5,8|
 
-
-|##|id|item|
+|##var|id|item|
 |-|-|-|
 |##type|int|ComplexBean1#sep=;|
 ||1|123;1002,1,item2;65|
 
-
-|##|id|item|
+|##var|id|item|
 |-|-|-|
 |##type|int|ComplexBean2#sep=;|
 ||1|111;1001,2,item1;1002,1,item2;};234|
 
-
-|##|id|item|
+|##var|id|item|
 |-|-|-|
 |##type|int|ComplexBean3#sep=;|
 ||1|111;1001,1,item1%1002,2,item2;345|
@@ -97,102 +94,86 @@ sep注解器 对于非容器类型，它作用于类型本身，对于容器类�
 ### 分割bean (多单元格)
 
 <table border="1">
-<tr align="center"><td>##</td><td>id</td><td colspan="3">item</td> </tr>
+<tr align="center"><td>##var</td><td>id</td><td colspan="3">item</td> </tr>
 <tr align="center"><td>##type</td><td>int</td><td colspan="3">Item</td></tr>
 <tr align="center"><td/><td>1</td><td>1001</td><td>1</td><td>item1</td></tr>
 </table>
 
 <table border="1">
-<tr align="center"><td>##</td><td>id</td><td colspan="3">shape</td> </tr>
+<tr align="center"><td>##var</td><td>id</td><td colspan="3">shape</td> </tr>
 <tr align="center"><td>##type</td><td>int</td><td colspan="3">Shape</td></tr>
 <tr align="center"><td/><td>1</td><td>Circle</td><td>10</td><td></td></tr>
 <tr align="center"><td/><td>1</td><td>Rectangle</td><td>10</td><td>20</td></tr>
 </table>
 
-
 <table border="1">
-<tr align="center"><td>##</td><td>id</td><td colspan="3">x</td> </tr>
+<tr align="center"><td>##var</td><td>id</td><td colspan="3">x</td> </tr>
 <tr align="center"><td>##type</td><td>int</td><td colspan="3">ComplexBean1</td></tr>
 <tr align="center"><td/><td>1</td><td>234</td><td>1001,1,item1</td><td>789</td></tr>
 </table>
 
-
 <table border="1">
-<tr align="center"><td>##</td><td>id</td><td colspan="5">x</td> </tr>
+<tr align="center"><td>##var</td><td>id</td><td colspan="5">x</td> </tr>
 <tr align="center"><td>##type</td><td>int</td><td colspan="5">ComplexBean2</td></tr>
 <tr align="center"><td/><td>1</td><td>234</td><td>1001,1,item1</td><td>1002,1,item2</td><td>}</td><td>789</td></tr>
 </table>
 
-
-
 <table border="1">
-<tr align="center"><td>##</td><td>id</td><td colspan="3">x</td> </tr>
+<tr align="center"><td>##var</td><td>id</td><td colspan="3">x</td> </tr>
 <tr align="center"><td>##type</td><td>int</td><td colspan="3">ComplexBean2</td></tr>
 <tr align="center"><td/><td>1</td><td>234</td><td>1001,1,item1%1002,1,item2</td><td>789</td></tr>
 </table>
 
 ### bean列表 (单单元格)
 
-
-|##|id|item|
+|##var|id|item|
 |-|-|-|
 |##type|int|(list#sep=%),Item#sep=,|
 ||1|1001,10,item1%1002,1,item2|
 
-
-
-|##|id|item|
+|##var|id|item|
 |-|-|-|
 |##type|int|(list#sep=%),ComplexBean1#sep=;|
 ||1|123;1002,1,item2;65%124;1002,1,item2;65|
 
-
-|##|id|item|
+|##var|id|item|
 |-|-|-|
 |##type|int|(list#sep=%),ComplexBean2#sep=;|
 ||1|123;1002,1,item2;1003,2,item3;};65%124;1002,1,item2;1004,4,item4;};65|
 
-
-
-|##|id|item|
+|##var|id|item|
 |-|-|-|
 |##type|int|(list#sep=$),ComplexBean3#sep=;|
 ||1|123;1002,1,item2$1003,2,item3;65$124;1002,1,item2$1004,4,item4;65|
 
-
 ### bean列表 (多单元格)
 
-
 <table border="1">
-<tr align="center"><td>##</td><td>id</td><td colspan="3">item</td> </tr>
+<tr align="center"><td>##var</td><td>id</td><td colspan="3">item</td> </tr>
 <tr align="center"><td>##type</td><td>int</td><td colspan="3">list,Item#sep=,</td></tr>
 <tr align="center"><td/><td>1</td><td>1001,1,item1</td><td>1002,1,item2</td><td></td></tr>
 </table>
 
 <table border="1">
-<tr align="center"><td>##</td><td>id</td><td colspan="3">shape</td> </tr>
+<tr align="center"><td>##var</td><td>id</td><td colspan="3">shape</td> </tr>
 <tr align="center"><td>##type</td><td>int</td><td colspan="3">list,Shape#sep=,</td></tr>
 <tr align="center"><td/><td>1</td><td>Circle,10</td><td>Rectangle,15,18</td><td>Circle,20</td></tr>
 </table>
 
-
 <table border="1">
-<tr align="center"><td>##</td><td>id</td><td colspan="3">x</td> </tr>
+<tr align="center"><td>##var</td><td>id</td><td colspan="3">x</td> </tr>
 <tr align="center"><td>##type</td><td>int</td><td colspan="3">list,ComplexBean1#sep=;</td></tr>
 <tr align="center"><td/><td>1</td><td>222;1001,1,item1;789</td><td>333;1001,1,item1;789</td><td>444;1001,1,item1;789</td></tr>
 </table>
 
-
 <table border="1">
-<tr align="center"><td>##</td><td>id</td><td colspan="3">x</td> </tr>
+<tr align="center"><td>##var</td><td>id</td><td colspan="3">x</td> </tr>
 <tr align="center"><td>##type</td><td>int</td><td colspan="3">list,ComplexBean2#sep=;</td></tr>
 <tr align="center"><td/><td>1</td><td>111;1001,1,item1;1002,2,item2;};111</td><td>222;1001,1,item1;1002,2,item2;};111</td><td></td></tr>
 </table>
 
-
-
 <table border="1">
-<tr align="center"><td>##</td><td>id</td><td colspan="3">x</td> </tr>
+<tr align="center"><td>##var</td><td>id</td><td colspan="3">x</td> </tr>
 <tr align="center"><td>##type</td><td>int</td><td colspan="3">list,ComplexBean3#sep=;</td></tr>
 <tr align="center"><td/><td>1</td><td>333;1001,1,item1%1002,1,item2;444</td><td>333;1001,1,item1%1002,1,item2;444</td><td></td></tr>
 </table>
@@ -213,8 +194,7 @@ bean支持sep属性实现这个机制。
 </bean>
 ```
 
-
-|##|id|date|dates|
+|##var|id|date|dates|
 |-|-|-|-|
 |##type|int|Date|(list#sep=$),Data|
 ||1|1999-9-9|2000-1-1$2020-2-2|

@@ -1,14 +1,22 @@
-### ref 校验器
+# 校验器
+
+## ref 校验器
+
 检查某字段是否为某表的合法key，在游戏中非常常见，比如要求礼包表中item_id字段必须是合法的item.TbItem表的key。
 ref可以用于任何可以当作key的数据类型上，也可以是容器的元素类型。
 
-#### 格式
+### 格式
+
 根据被引用表的mode,引用格式略有区别
+
 - 普通 map表。 ref="table{?}" 。 由于map表只有一个主键，因此只需写上被引用的**表全名**即可。
 - list表。 ref="key@table{?}"。 由于list表有多个主键，因此需要用 key@table来表明是被引用的表的哪个主键。
 - 单例表。 ref="key@table{?}"。 由于单例表没有主键，因此需要用key@table来表明引用哪个字段。被引用字段必须为map类型，而且key类型必须匹配。
-#### 常规引用
+
+### 常规引用
+
 假设 item.TbItem 是道具表, key字段类型为int；假设 ui.TbWidget为组件表，key字段类型为string。
+
 ```xml
 <bean name="TestRef">
    <var name="x1" type="int#ref=item.TbItem"/> x1必须是item.TbItem表的合法id
@@ -28,16 +36,20 @@ ref可以用于任何可以当作key的数据类型上，也可以是容器的�
 </bean>
 ```
 
-#### 忽略空白值引用
+### 忽略空白值引用
+
 有时候，需要字段值为0或者""时，忽略检查，使用 "ref=xxx?" 即可。如下：
+
 ```xml
 <bean name="TestEmptyRef">
    <var name="x" type="int#ref=item.TbItem?"/> x 值不为0时，必须是合法id，为0时忽略检查
 </bean>
 ```
 
-#### 可空变量的引用检查
+### 可空变量的引用检查
+
 对于可空变量，值为null时，忽略检查，如下：
+
 ```xml
 <bean name="TestNull">
    <var name="x" type="int?#ref=item.TbItem"/>  当x!= null时，必须为合法id,为null忽略
@@ -45,8 +57,10 @@ ref可以用于任何可以当作key的数据类型上，也可以是容器的�
 </bean>
 ```
 
-#### 多表引用
+### 多表引用
+
 有时候，希望id是必须在几个表中某个表存在，ref支持多个表引用，写法如下：
+
 ```xml
 <bean name="TestMultiRef">
    <var name="x" type="int#(ref=item.TbItem,item.TbEquip)"/> 
@@ -54,7 +68,8 @@ ref可以用于任何可以当作key的数据类型上，也可以是容器的�
 </bean>
 ```
 
-#### 引用组
+### 引用组
+
 如果很多字段都引用了相同的一组表。使用引用组会比较方便。
 
 ```xml
@@ -68,7 +83,8 @@ ref可以用于任何可以当作key的数据类型上，也可以是容器的�
 
 ```
 
-#### 代码生成中对ref的特殊处理
+### 代码生成中对ref的特殊处理
+
 一些语言如 c#, typescript的生成代码中，如果某字段 xx 字段了ref，则为会它生成 ref_xx 字段，类型为引用的表的记录类型，
 在加载后会自动设置这个引用值，方便程序使用。注意，如果**ref了多个表**，则不会生成代码。
 
@@ -82,14 +98,18 @@ ref可以用于任何可以当作key的数据类型上，也可以是容器的�
     public int X2 { get; private set; }
     public test.TestBeRef X2_Ref { get; private set; }
 ```
-### path 校验器
+
+## path 校验器
+
 与ref的定义方法相似，但path只能作用于string类型数据。path校验器有几种子类型，参数有细微不同。path校验器的工作原理为根据字段值，产生一个路径，
 然后再检查这个路径是否存在，因此使用path检验器要求设置 --validate_root_dir 参数指定路径的根目录。
 
-#### unity 校验器
+### unity 校验器
+
 检查 --validate_root_dir 选项指定的目录下，是否有对应的文件。
 
 一个典型的使用场景是与与unity引擎的Addressable配合工作,将 --validate_root_dir 指向项目的Assets目录，将资源路径值
+
 ```xml
 <bean name="TestPath">
   <var name="x" type="string#path=unity"/> 检查 完整路径 ${validate_root_dir}/${x} 对应的文件是否存在
@@ -97,7 +117,8 @@ ref可以用于任何可以当作key的数据类型上，也可以是容器的�
 </bean>
 ```
 
-#### ue 校验器
+### ue 校验器
+
 检查是否有字段同名的资源，特别针对UE4的资源系统优化，--validate_root_dir必须指向项目的Content目录。
 与unity不同，unity中的资源值必须包含文件后缀，ue中不包含文件后缀，ue检验器，会自动检查${x}.uasset 或者 ${x}.umap 对应的资源是否存在。
 如果资源值中还带有前缀如 "blueprint'/character/Mouse"，则会自动剔除 blueprint前缀后再去查找相应的资源。
@@ -108,8 +129,11 @@ ref可以用于任何可以当作key的数据类型上，也可以是容器的�
   <var name="x2" type="list,string#path=ue"/> 检查x2的每个元素e ，${e} 对应的资源是否存在
 </bean>
 ```
-#### normal 检验器
+
+### normal 检验器
+
 normal检验器需要参数，格式为 path=normal;\<pattern\>。 pattern中出现的*会被字段值替换，形成最终值，再检查validate_root_dir目录下是否存在相应文件。
+
 ```xml
 <bean name="TestPath">
   <var name="x" type="string#path=normal;UI/*.text"/> 检查 完整路径 ${validate_root_dir}/UI/${x}.text 对应的资源是否存在
@@ -117,7 +141,8 @@ normal检验器需要参数，格式为 path=normal;\<pattern\>。 pattern中出
 </bean>
 ```
 
-### range 校验器
+## range 校验器
+
 检查数据范围，支持开、闭区间，以及半开，半闭区间，示例如下
 
 ```xml
@@ -133,8 +158,8 @@ normal检验器需要参数，格式为 path=normal;\<pattern\>。 pattern中出
 </bean>
 ```
 
+## size 校验器
 
-### size 校验器
 只能作用于容器，用于检查容器元素个数是否符合要求。由于size作用器，作用于容器类型本身，定义时必须 (容器类型#size=xx),元素类型，
 而不能 容器类型,元素类型#size=xxx，这会导致 size作用于元素数据上而出错！
 
@@ -145,7 +170,8 @@ normal检验器需要参数，格式为 path=normal;\<pattern\>。 pattern中出
 </bean>
 ```
 
-### set 检验器
+## set 检验器
+
 检查值是否在指定的集合内，目前支持int,long,string,enum类型，相应的容器类型也可以，如 list,int; map,int,string。
 
 语法为 set=xx1{sep}xx2 ... 。 其中sep可以是,或者;。 推荐用分号';'，比较不容易出错。
@@ -165,6 +191,3 @@ normal检验器需要参数，格式为 path=normal;\<pattern\>。 pattern中出
     <var name="x5" type="map,(int#set=1,2,3),(string#set=ab,cd)"/>
 </bean>
 ```
-
-
-
