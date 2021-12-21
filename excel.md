@@ -150,7 +150,7 @@ luban会智能猜测出它的编码，正确处理。
 <tr><td/><td>1</td><td>xxxx</td><td>1001</td><td>1</td><td>item 1</td><td>2001</td><td>1</td><td>item2</td><td/><td/><td/><td/><td/><td/> </tr>
   <tr><td/><td>2</td><td>xxxx</td><td>1002</td><td>3</td><td>item 1</td><td>2001</td><td>1</td><td>item2</td><td>2002</td><td>2</td><td>item 2</td><td/><td/><td/> </tr>  
 
-<table>
+</table>
 
 ### 限定列格式介绍
 
@@ -210,7 +210,7 @@ luban会智能猜测出它的编码，正确处理。
 <tr><td/><td>2</td><td>xxxx</td><td>1001</td><td>0</td><td>item 1</td> </tr>
 <tr><td/><td>3</td><td>xxxx</td><td>1001</td><td>1</td><td>""</td></tr>
 
-<table>
+</table>
 
 流式格式下，各个类型必须填写非空白值，规则如下
 
