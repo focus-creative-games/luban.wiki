@@ -12,7 +12,7 @@
 
 因为你没有把luban依赖的一些代码加入项目。 参考上面的回答。
 
-## 如何在unity项目中使用c#代码加载json配置
+## 在unity项目中使用c#代码加载json配置
 
 只需一行代码
 
@@ -29,7 +29,7 @@ Console.WriteLine(tables.TbMail[1001].Desc);
 
 请自行实现合适的Loader函数，根据配置文件名file返回一个加载好的ByteBuf。 可借鉴[Csharp_Unity_Json](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Csharp_Unity_json)中的代码。
 
-## 如何在unity+puers项目中使用typescript加载json配置
+## 在unity+puers项目中使用typescript加载json配置
 
 ```typescript
 // 一行代码可以加载所有配置。 cfg.Tables 包含所有表的一个实例字段。
@@ -58,6 +58,10 @@ println(tables.TbItem.Get(12).Name)
 ```
 
 请自行实现一个合适的loader函数，根据配置文件 file，返回一个Json对象
+
+## python 2 + json
+
+与其他相似，取 --gen_types code_python27_json,data_json。但需要额外安装enum34包，可通过命令 'py -2 -m pip install enum34' 安装。
 
 ## 如果我用的语言是java,python,c++,rust,lua 等等，如何加载配置
 

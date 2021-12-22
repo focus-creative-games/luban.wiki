@@ -1,5 +1,9 @@
 # change log
 
+## 2021.12.22
+
+- 新增 python27支持
+
 ## 2021.12.18
 
 - 新增Unity asset格式支持，可以从asset中解析出目标数据
