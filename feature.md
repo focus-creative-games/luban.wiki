@@ -111,7 +111,7 @@
 * go (1.10+)
 * lua (5.1+)
 * js 和 typescript (3.0+)
-* python (3.0+)
+* python (2.7,3.0+)
 * erlang (18+)
 * rust (1.5+)
 * 其他protobuf、msgpack、flatbuffers支持的语言

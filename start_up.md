@@ -1,4 +1,6 @@
-# 安装与执行
+# 快速上手
+
+===> 推荐观看视频教程 [**强力配置工具luban使用教程【01】**](https://www.bilibili.com/video/BV1xS4y1M7Aj?p=1)，感谢 [**宝鱼偷偷摸鱼**](https://space.bilibili.com/1916310) 的贡献 。
 
 ## 安装
 
@@ -73,7 +75,7 @@
 - 运行生成命令（可以参考示例项目的gen_code_json.bat）
 
     ```bat
-        dotnet <Luban.ClientServer.dll>
+        dotnet %Luban.ClientServer.dll%
         -j cfg ^
         -- ^
         --define_file <__root__.xml 定义文件的路径> ^
@@ -86,7 +88,7 @@
 
     其中
 
-  - <Luban.ClientServer.dll> 指向  Tools/Luban.ClientServer/Luban.ClientServer.dll
+  - %Luban.ClientServer.dll% 指向  luban_examples/Tools/Luban.ClientServer/Luban.ClientServer.dll
   - --define_file  参数为 MyConfigs/Defines/\_\_root\_\_.xml 的路径
   - --input_data_dir 参数为 MyConfigs/Datas 的路径
   - --output_code_dir 参数为生成的代码文件存放的路径。 建议建议指向 unity的 Assets 目录下的某级子目录
@@ -130,30 +132,26 @@
 - 创建并且运行生成命令（可以参考示例项目的gen_code_json.bat）
 
     ```bat
-    set WORKSPACE=..\..
-
-    set GEN_CLIENT=%WORKSPACE%\Tools\Luban.ClientServer\Luban.ClientServer.exe
-    set CONF_ROOT=%WORKSPACE%\MyConfigs
-
-
-    %GEN_CLIENT% -h %LUBAN_SERVER_IP% -j cfg --^
-    -d %CONF_ROOT%\Defines\__root__.xml ^
-    --input_data_dir %CONF_ROOT%\Datas ^
-    --output_code_dir TsScripts/src/Gen/Cfg ^
-    --output_data_dir GameData ^
+    dotnet %Luban.ClientServer.dll%
+    -j cfg ^
+    -- ^
+    --define_file <__root__.xml 定义文件的路径> ^
+    --input_data_dir <配置数据根目录(Datas)的路径> ^
+    --output_code_dir <生成的代码文件的路径> ^
+    --output_data_dir <导出的数据文件的路径> ^
+    --service all ^
     --gen_types code_typescript_json,data_json ^
-    -s all  ^
     --typescript:use_puerts_bytebuf ^
     --typescript:embed_bright_types 
     ```
 
     其中
 
-  - <Luban.ClientServer.dll> 指向  Tools/Luban.ClientServer/Luban.ClientServer.dll
-  - -d 根定义文件 \_\_root\_\_.xml的位置。 MyConfigs/Defines/\_\_root\_\_.xml
-  - --input_data_dir 配置数据根目录。 参数为 MyConfigs/Datas
-  - --output_code_dir 生成的代码文件的输出路径。 请调整为合适的路径。
-  - --output_data_dir 生成的数据文件的输出路径。 建议指向Assets同级目录。
+  - %Luban.ClientServer.dll% 指向  luban_examples/Tools/Luban.ClientServer/Luban.ClientServer.dll
+  - --define_file  参数为 MyConfigs/Defines/\_\_root\_\_.xml 的路径
+  - --input_data_dir 参数为 MyConfigs/Datas 的路径
+  - --output_code_dir 参数为生成的代码文件存放的路径。 建议建议指向 unity的 Assets 目录下的某级子目录
+  - --output_data_dir 参数为生成的数据文件的存放路径。 建议指向Assets同级目录。
 
     详细的命令文档请看 [luban_command_tools](./luban_command_tools.md)。
 
@@ -165,7 +163,7 @@
 
     ```typescript
     let tables = new cfg.Tables(f => {
-        let data = JsHelpers.ReadAllText(UnityEngine.Application.dataPath + "GameData", f + ".json");
+        let data = JsHelpers.ReadAllText(UnityEngine.Application.dataPath + "GameData/" + f + ".json");
         return JSON.parse(data);
     })
     ```
@@ -208,51 +206,27 @@
 脚本如下：
 
 ```bat
-set WORKSPACE=..\..
-
-set GEN_CLIENT=%WORKSPACE%\Tools\Luban.Client\Luban.Client.exe
-set CONF_ROOT=%WORKSPACE%\DesignerConfigs
-
-
-%GEN_CLIENT% -h %LUBAN_SERVER_IP% -j cfg --^
- -d %CONF_ROOT%\Defines\__root__.xml ^
- --input_data_dir %CONF_ROOT%\Datas ^
- --output_data_dir json2 ^
- --gen_types data_json2 ^
- -s all
+dotnet %Luban.ClientServer.dll%
+ -j cfg ^
+ -- ^
+ --define_file <__root__.xml 定义文件的路径> ^
+ --input_data_dir <配置数据根目录(Datas)的路径> ^
+ --output_data_dir <导出的数据文件的路径> ^
+ --service all ^
+ --gen_types data_json2
 
 ```
 
-脚本中使用 Luban.Client生成数据，由于Luban.Client使用云生成机制，必须依赖Luban.Server才能生成，所以你得
-提前运行 luban_examples项目下的 run_luban_server.bat 运行luban.server；或者将Luban.Client替换成 Luban.ClientServer，修改后的脚本如下图
+其中
 
-```bat
-set WORKSPACE=..\..
-
-set GEN_CLIENT=%WORKSPACE%\Tools\Luban.ClientServer\Luban.ClientServer.exe
-set CONF_ROOT=%WORKSPACE%\DesignerConfigs
-
-
-%GEN_CLIENT% -j cfg --^
- -d %CONF_ROOT%\Defines\__root__.xml ^
- --input_data_dir %CONF_ROOT%\Datas ^
- --output_data_dir json2 ^
- --gen_types data_json2 ^
- -s all
-
-```
-
-参数介绍：
-
-- -d 指定根定义文件 \_\_root\_\_.xml 的路径。 要求修改为 MyConfigs/Defines/\_\_root\_\_.xml
-- --input_data_dir 配置数据目录的位置。 要求改为 MyConfigs/Datas
-- --output_data_dir 生成的json数据的位置。 根据你自己要求取。 假设为当前目录 json2
-- --gen_types 生成类型。 取 data_json2即可。
-- -s all。 导出所有分组的数据，包括前后端。暂且取这个值。后面想对前后端分别导出时，得改为client或server。
+- %Luban.ClientServer.dll% 指向  luban_examples/Tools/Luban.ClientServer/Luban.ClientServer.dll
+- --define_file  参数为 MyConfigs/Defines/\_\_root\_\_.xml 的路径
+- --input_data_dir 参数为 MyConfigs/Datas 的路径
+- --output_data_dir 参数为生成的数据文件的存放路径。 建议指向Assets同级目录。
 
 此时运行脚本。应该能执行成功。生成的数据在 --output_data_dir 参数指定的目录下
 
-## 我的项目是其他类型，如何生成代码和数据
+## 其他项目类型
   
 不同项目之间，仅仅是准备工作及 --gen_types 不一样， 请从[示例项目](https://github.com/focus-creative-games/luban_examples/tree/main/Projects)中找到与你项目匹配的项目，参考相应目录下的 gen_xxx.bat 即可。
 
