@@ -38,6 +38,7 @@
 * 支持生成**protobuf**、**msgpack**、**flatbuffers**相应的定义文件及相应的数据文件（直接反射导出，高效，并不需要生成代码后再利用生成的代码加载导出）
 * 多种导出数据格式支持。支持binary、json、**protobuf**、**msgpack**、**flatbuffers**、lua、xml、erlang、**xlsx** 及自定义的导出数据格式
 * 支持xlsx与json、lua、xml、yaml等格式之间互转
+* 导出配置中所有资源字符串列表
 
 ## 灵活的配置文件组织形式
 

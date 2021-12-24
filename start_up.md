@@ -201,7 +201,8 @@
 
 ### 只想根据excel导出json数据，自己手写代码加载使用
 
-示例为 [GenerateDatas项目](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Csharp_Unity_json) 下的 gen_data_json2.bat（注意不是gen_data_json.bat, gen_data_json生成的json数据为记录列表，而不是以key-value形式组织，可能并不符合你的要求）。
+示例为 [GenerateDatas项目](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Csharp_Unity_json) 下的 gen_data_json2.bat
+（注意不是gen_data_json.bat,因为gen_data_json.bat中'--gen_types data_json',生成的json数据为记录列表，而不是以key-value形式组织，可能并不符合你的要求）。
 
 脚本如下：
 

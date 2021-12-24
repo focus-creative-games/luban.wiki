@@ -1,7 +1,11 @@
 # 代码与数据生成
 
-## 支持哪些引擎和语言
+## 支持的平台、引擎和语言
 
+- 跨平台
+  - Win
+  - Mac
+  - Linux (包括WSL)
 - 支持主流的游戏开发语言
   - c++ (11+)
   - c# (.net framework 4+. dotnet core 3+)
@@ -13,24 +17,25 @@
   - erlang (18+)
   - rust (1.5+)
   - 其他**protobuf**支持语言
-- 支持主流引擎和平台
-  - unity + c#
-  - unity + [tolua](https://github.com/topameng/tolua)、[xlua](https://github.com/Tencent/xLua)
-  - unity + [ILRuntime](https://github.com/Ourpalm/ILRuntime)
-  - unity + [puerts](https://github.com/Tencent/puerts)
-  - unity + [GameFramework](https://github.com/EllanJiang/GameFramework)
-  - unity + [ET游戏框架](https://github.com/egametang/ET)
-  - unreal + c++
-  - unreal + [unlua](https://github.com/Tencent/UnLua)
-  - unreal + [sluaunreal](https://github.com/Tencent/sluaunreal)
-  - unreal + [puerts](https://github.com/Tencent/puerts)
-  - cocos2d-x + lua
-  - cocos2d-x + js
-  - [skynet](https://github.com/cloudwu/skynet)
-  - 微信小程序平台
-  - 其他家基于js的小程序平台
-  - 其他所有支持lua的引擎和平台
-  - 其他所有支持js的引擎和平台
+- 支持主流的引擎
+  - unity
+  - unreal
+  - cocos2d-x
+  - 微信小游戏平台
+  - 其他家支持js的小游戏平台
+- 支持主流的热更新方案
+  - xlua
+  - tolua
+  - slua
+  - ILRuntime
+  - sluaunreal
+  - puerts
+  - XIL
+- 支持主流的开源框架
+  - skynet
+  - ET
+  - GameFramework
+  - xlua-framework
 
 ## 可以导出哪些数据格式
 
@@ -97,7 +102,7 @@ dotnet %LUBAN_CLIENT_SERVER_DLL% -j cfg -- ^
 
 更多项目类型，参见 [示例项目](https://github.com/focus-creative-games/luban_examples/tree/main/Projects)
 
-## 如何为unity项目生成c#代码并导出json数据
+## 为unity项目生成c#代码并导出json数据
 
 对于命令行的介绍参见 上面。 你的生成命令大略如下
 
@@ -117,13 +122,13 @@ dotnet %LUBAN_CLIENT_SERVER_DLL% -j cfg -- ^
 
 更多项目类型，参见 [示例项目](https://github.com/focus-creative-games/luban_examples/tree/main/Projects)
 
-## 如何为 unity + puerts 项目生成 ts代码，并生成json数据
+## 为 unity + puerts 项目生成 ts代码，并生成json数据
 
 --gen_types 参数取 "code_typescript_json,data_json"，-s 参数取 client
 
 具体项目，可参见 [Typescript_Unity_Puerts_Json](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/TypeScript_Unity_Puerts_Json)
 
-## 我是UE4项目，想生成c++代码（非蓝图）和binary数据该怎么做
+## 为 UE4项目，生成c++代码（非蓝图）和binary数据
 
 基准的参考项目为 [Cpp_Unreal_bin](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Cpp_Unreal_bin)。
 
@@ -132,19 +137,19 @@ dotnet %LUBAN_CLIENT_SERVER_DLL% -j cfg -- ^
 
 接着命令行参数取 --gen_types "code_cpp_bin,data_bin"
 
-## 我是UE4项目，想生成c++代码（蓝图）和binary数据该怎么做
+## 为UE4项目，生成c++代码（蓝图）和binary数据
 
 基准的参考项目为 [Cpp_Unreal_bp_bin](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Cpp_Unreal_bp_binary)。
 
 接着命令行参数取 --gen_types "code_cpp_ue_bp_bin,data_bin"
 
-## 我是UE4项目，想生成c++代码（蓝图）和json数据该怎么做
+## 为UE4项目，生成c++代码（蓝图）和json数据
 
 基准的参考项目为 [Cpp_Unreal_bp_json](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Cpp_Unreal_bp_json)。
 
 接着命令行参数取 --gen_types "code_cpp_ue_bp_json,data_json"
 
-## 我的项目是其他类型，如何生成代码和数据
+## 其他类型项目类型，如何生成代码和数据
   
 不同项目之间，仅仅是 --gen_types 不一样， 请从[示例项目](https://github.com/focus-creative-games/luban_examples/tree/main/Projects)中找到与你项目匹配的项目，参考相应目录下的 gen_code.bat 即可。
 
@@ -190,18 +195,39 @@ data_flatbuffers_json 和 data_json的输出格式有一些区别
 - data_flatbuffers_json序列化bean类型字段时，如果遇到多态类型，会多序列化一个string类型的xxx_type字段，用于指示union的类型。也正是如此 data_flatbuffers_json不支持容器中出现union
 - data_flatbuffers_json 输出的数据中，如果包含容器类型数据，并且元素类型为union，则无法被正确解析。
 
-## 可以只生成代码或者数据吗 ？
+## 只生成代码或者数据吗
 
-可以。 以 [Csharp_Unity_Json](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Csharp_Unity_json) 为例。
+以 [Csharp_Unity_Json](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Csharp_Unity_json) 为例。
 
 - --gen_types code_cs_unity_json 则只生成代码
 - --gen_types data_json 则只生成数据
 
-## 生成的c#代码中,vector的类型是System.Numerics.VectorX，能改成 UnityEngine.VectorX吗?
+## 配置中有些string字段是资源地址，统一导出这些资源地址
 
-可以。 命令行参数中添加  --use_unity_vector 选项即可。 参见示例 [Csharp_Unity_bin_use_UnityEngine_Vector](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Csharp_Unity_bin_use_UnityEngine_Vector)
+首先定义类型时，添加上'#res=xxx' 这种标签，xxx可以取任意值。如下所示。
 
-## 定义的字段名为xx_yy风格，生成的c#代码是XxxxYyyy风格，我们希望生成的代码中的字段名和定义中一样，可以自定义代码命名风格吗？
+```xml
+  <bean name="TestRes">
+    <var name="icon" type="string#res=item"/>
+  </bean>
+```
+
+取 '--gen_types data_resources'，并且新增参数'--output:data:resource_list_file resources.txt'。 运行即可将所有带res标签的数据导出到resources.text文件中。
+
+假设配置表中包含icon="/ui/icon1.jpg" 和 icon="/ui/icon1/jpg" 这两个数据，则导出的资源列表内容为
+
+```txt
+item,/ui/icon1.jpg
+item,/ui/icon2.jpg
+```
+
+参见示例 [GenerateDatas](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/GenerateDatas)/gen_resource_list.bat 文件。
+
+## 生成的c#代码中,vector的类型由System.Numerics.Vector{2,3,4}，改成 UnityEngine.Vector{2,3,4}
+
+命令行参数中添加  --use_unity_vector 选项即可。 参见示例 [Csharp_Unity_bin_use_UnityEngine_Vector](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Csharp_Unity_bin_use_UnityEngine_Vector)
+
+## 自定义代码命名风格
 
 可以。 添加选项 --naming_convention_bean_member none 即可。使生成的代码中的字段名与定义名相同。
 
@@ -220,7 +246,7 @@ data_flatbuffers_json 和 data_json的输出格式有一些区别
 code_cs_json生成代码中使用了 System.Text.Json库，这个只有.net core 3以后的版本才有，unity目前的.net版本不支持，所以这是给基于.net coer的服务器项目使用的。
 code_cs_unity_json使用了第三方的SimpleJson库，兼容unity的.net版本，给unity生成加载json数据的c#代码时，可以（当前也只有这个选择）选择这个。
 
-## 命令行参数中的 -j cfg 是什么意思？
+## 命令行参数中的 -j cfg 的含义
 
 -j选项相应的长选项名为--job，表示生成类型。由于luban目前支持消息(proto)、数据库(db)、配置(cfg) 三种类型的生成任务，这些生成任务的功能完全不同，参数
 相差较大，需要用-j 来区分不同的生成任务。
