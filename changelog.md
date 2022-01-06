@@ -1,5 +1,9 @@
 # change log
 
+## 2022.1.6
+
+- path校验支持子资源文件格式，如 Assets/Icons/GoodsIcon.spriteatlas[10000]
+
 ## 2021.12.22
 
 - 新增 python27支持
