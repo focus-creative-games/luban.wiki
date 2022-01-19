@@ -21,7 +21,7 @@ sep注解器 对于非容器类型，它作用于类型本身，对于容器类�
 
 |##var|id|item_id_list|name_list|float_list|
 |-|-|-|-|-|
-|##type|int|list,int|list#(sep=,),string|list,float|
+|##type|int|list,int|(list#sep=,),string|list,float|
 ||1|1,2,3|abc,efg,def|1.5,2.5,3|
 ||2|4,5|eee,fff|1.2,2.2|
 
