@@ -106,6 +106,9 @@ Luban工具有两种部属方式。
     --output:data:compact_json                   可选参数。默认导出的json格式为对齐后的优雅格式，使用此参数后导出紧凑的不带空格和换行的格式。
     --output:data:file_extension  <output data file extension>     可选参数。 导出数据文件的后缀。默认按照生成类型自动选择。
     --output:exclude_tags <tag1,tag2>       可选参数。 导出时排除包含这些tag的数据
+    --output:tables <table1,table2...>      可选参数。手动指定导出哪些表。覆盖group中设置
+    --output:include_tables <table1,table2...>  可选参数。除了group中设置外，额外新增表。
+    --output:exclude_tables <table1,table2...>  可选参数。排除group中指定的表。
     
     --output:convert:file_extension <extension> 可选参数。 convert数据文件的后缀。默认按照模板名猜测。
     
