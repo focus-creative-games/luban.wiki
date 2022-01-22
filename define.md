@@ -162,17 +162,17 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
    <var name="BLUE" alias="蓝" value="3"/>
 </enum>
 
-<enum name="Color2" flags="1" tags="key1=value1#key2=value2" comment="颜色" unique="1" externaltype="unity_color" >
-    <var name="RED" alias="红" value="1" tags="key1=value1#k2=v2" comment="这是红色"/>
-    <var name="GREEN" alias="绿" value="2"/>
-   <var name="BLUE" alias="蓝" value="3"/>
+<enum name="AccessMode" flags="1" tags="key1=value1#key2=value2" comment="访问方式" unique="1" externaltype="cs_system_file_AccessMode" >
+    <var name="READ" value="1" tags="key1=value1#k2=v2" comment="读"/>
+    <var name="WRITE" value="2"/>
+    <var name="READ_WRITE" value="READ|WRITE"/>
 </enum>
 ```
 
 语法介绍:
 
 - enum.name 。必选。枚举名。 命名空间为当前module的完整命名空间（包含父module)。
-- enum.flags。可选。是否为bit标志位类型。默认为false。 如果为1或true,则填写配置数据时，允许使用 READ|WRITE|READ_ONLY 这种写法
+- enum.flags。可选。是否为bit标志位类型。默认为false。 如果为1或true,则填写配置数据时，允许使用 READ|WRITE 这种写法
 - enum.tags。 可选。标签。格式为"key1=value2#key2=value2#..."。 一般配合自定义模板生成时才可能会用到。详细参见 **定义标签** 这一节。
 - enum.unique。可选。枚举值是否唯一。默认为true。
 - enum.comment。 可选。注释。 如果非空，生成代码时会包含注释。
