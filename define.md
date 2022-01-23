@@ -463,9 +463,9 @@ xml定义格式如下：
 |||||x4|int|c,s||
 
 如果直接在数据表里定义的bean结构，格式如下
-|##var|id|x1|x2&group=c|x3&group=s|x4&group=c,s|
+|##var|id|x1|x2|x3|x4|
 |-|-|-|-|-|-|
-|##type|int|int|int|int|int|
+|##type|int|int|int&group=c|int&group=s|int&group=c,s|
 || 1|2|2|2|2|
 
 当 -s client 时， id、x1、x2、x4字段导出。
@@ -475,7 +475,7 @@ xml定义格式如下：
 
 enum和bean类型都支持支持外部类型，可以将某个自定义类型，映射到现成的一个类。目前只支持c#语言的外部类型，其他语言需要时再扩展。
 
-如你可以定义一个AudioType，映射到UnityEngine.AutioType。
+如你可以定义一个AudioType，映射到UnityEngine.AudioType。
 
 如你可以定义一个Color类，映射到UnityEngine.Color类。
 
