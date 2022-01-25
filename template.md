@@ -18,7 +18,7 @@ Luban.Server支持模板搜索路径， Luban.Server命令行参数" -t， --tem
 
 ## 代码模板
 
-TODO 。 自定义代码模板示例暂时请参见 [CustomTemplates](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/CustomTemplates)。
+自定义代码模板示例暂时请参见 [CustomTemplates](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/CustomTemplates)。
 生成脚本示例参见 [脚本目录](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/GenerateDatas) 下的 gen_template_xxxx.bat 文件。
 
 ## 数据模板
