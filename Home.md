@@ -25,6 +25,6 @@
 - [xml数据源](data_xml)
 - [yaml数据源](data_yaml)
 - [本地化](l10n)
+- [Editor支持](editor)
 - [Excel2TextDiff工具](excel2textdiff)
 - [LubanAssistant Excel插件](luban_assistant)
-

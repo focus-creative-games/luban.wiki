@@ -1,6 +1,12 @@
 # change log
 
-## 2022.1.6
+## 2022.01.16
+
+- root.xml新增配置项 option
+- gen_types 新增 code_cs_unity_editor_json
+- enum 支持空单元格取默认值，但要求必须包含值为0的项
+
+## 2022.01.06
 
 - path校验支持子资源文件格式，如 Assets/Icons/GoodsIcon.spriteatlas[10000]
 

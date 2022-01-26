@@ -24,6 +24,22 @@ topmodule参数可选，默认为空。不过一般推荐值为cfg。
 <topmodule name="cfg"/>
 ```
 
+### option
+
+指定一些额外的自定义选项或参数。 option可以有0到多个。
+
+```xml
+  <option name="platform" value="win"/>
+  <option name="editor.topmodule" value="editor.cfg"/>
+```
+
+name和value都是必选参数。
+
+option参数能在代码与数据scriban模板中访问。
+
+- has_option 'xxx' 检查是否存在对应选项。
+- get_option 'xxx' 获得某个选项对应的value值。
+
 ### patch
 
 用于本地化，制作有细微区别的多地区配置数据。可以有0个或者多个。
