@@ -52,14 +52,7 @@ sep注解器 对于非容器类型，它作用于类型本身，对于容器类�
 
 <bean name="ComplexBean2">
     <var name="x" type="int"/>
-    <var name="y" type="list,(Item#sep=,)"/>
-    <var name="z" type="int"/>
-</bean>
-
-
-<bean name="ComplexBean3">
-    <var name="x" type="int"/>
-    <var name="y" type="(list#sep=%),Item#sep=,"/>
+    <var name="y" type="(list#sep=|),(Item#sep=,)"/>
     <var name="z" type="int"/>
 </bean>
 
@@ -84,12 +77,7 @@ sep注解器 对于非容器类型，它作用于类型本身，对于容器类�
 |##var|id|item|
 |-|-|-|
 |##type|int|ComplexBean2#sep=;|
-||1|111;1001,2,item1;1002,1,item2;};234|
-
-|##var|id|item|
-|-|-|-|
-|##type|int|ComplexBean3#sep=;|
-||1|111;1001,1,item1%1002,2,item2;345|
+||1|111;1001,2,item1\|1002,1,item2;234|
 
 ### 分割bean (多单元格)
 
@@ -113,15 +101,9 @@ sep注解器 对于非容器类型，它作用于类型本身，对于容器类�
 </table>
 
 <table border="1">
-<tr align="center"><td>##var</td><td>id</td><td colspan="5">x</td> </tr>
-<tr align="center"><td>##type</td><td>int</td><td colspan="5">ComplexBean2</td></tr>
-<tr align="center"><td/><td>1</td><td>234</td><td>1001,1,item1</td><td>1002,1,item2</td><td>}</td><td>789</td></tr>
-</table>
-
-<table border="1">
 <tr align="center"><td>##var</td><td>id</td><td colspan="3">x</td> </tr>
 <tr align="center"><td>##type</td><td>int</td><td colspan="3">ComplexBean2</td></tr>
-<tr align="center"><td/><td>1</td><td>234</td><td>1001,1,item1%1002,1,item2</td><td>789</td></tr>
+<tr align="center"><td/><td>1</td><td>234</td><td>1001,1,item1|1002,1,item2</td><td>789</td></tr>
 </table>
 
 ### bean列表 (单单元格)
@@ -139,12 +121,7 @@ sep注解器 对于非容器类型，它作用于类型本身，对于容器类�
 |##var|id|item|
 |-|-|-|
 |##type|int|(list#sep=%),ComplexBean2#sep=;|
-||1|123;1002,1,item2;1003,2,item3;};65%124;1002,1,item2;1004,4,item4;};65|
-
-|##var|id|item|
-|-|-|-|
-|##type|int|(list#sep=$),ComplexBean3#sep=;|
-||1|123;1002,1,item2$1003,2,item3;65$124;1002,1,item2$1004,4,item4;65|
+||1|123;1002,1,item2|1003,2,item3;65%124;1002,1,item2|1004,4,item4;65|
 
 ### bean列表 (多单元格)
 
