@@ -1,6 +1,10 @@
 # change log
 
-## 2022.01.16
+## 2022.01.28
+
+- excel格式中支持定义多态类型
+
+## 2022.01.26
 
 - root.xml新增配置项 option
 - gen_types 新增 code_cs_unity_editor_json
