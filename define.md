@@ -658,7 +658,7 @@ excel子定义文件与xml定义文件几乎完全等价，对于luban来说，�
 
 请参见 [luban_examples](https://github.com/focus-creative-games/luban_examples)/DesignerConfigs目录下的 \_\_enums\_\_.xlsx, \_\_beans\_\_.xlsx, \_\_tables\_\_.xlsx。
 
-唯一区别在于，excel子定义文件中不支持定义多态bean。
+唯一区别在于，excel子定义文件中不支持定义externaltype。
 
 excel子定义文件与xml子定义文件几乎完全等价（除了不能定义多态结构和外部类这两个特性），对luban而言它们的区别仅仅是定义的格式不同，但提供的元数据是等价的。
 
