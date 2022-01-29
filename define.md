@@ -211,7 +211,7 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 
 ```xml
 
-<bean name="Item" sep=",">
+<bean name="Item" sep="," parent="">
    <var name="item_id" type="int" ref="item.TbItem"/>
    <var name="num" type="int" group="s"/>
    <var name="icon" type="string" path="unity"/>
@@ -220,6 +220,7 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 ```
 
 - bean.name 结构名。 不能包含命名空间，例如 abc.Item是不允许的。
+- bean.parent 继承的父类名。 可选参数。默认为空。 可以继承其他模块的类型，此时parent必须写全名。
 - bean.sep 可选参数。 指定在excel数据源中，该结构以复合模式填写，例如 MyIntVector3包含x,y,z三个int字段，通过sep=","，则所有读取MyIntVector3时，都会将读入的
 字符串用','拆分为三个整数，再读入。
 - var.name 字段名。 没有特别的要求，不过推荐使用xx_yy_zz这样的名称，因为生成代码时，默认会根据语言生成符合语言推荐代码风格的字段名。 有一些名字被保留不允许使用，如base,end,if之类，因为它们在一些语言里保留字或关键字，如果误用了这种名字，会有编译错误。
@@ -235,27 +236,40 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 结构，也可以是多态结构。允许任意继承层次的多态结构定义。
 
 ```xml
-<bean name="Parent0" >
+<bean name="Parent" >
    <var name="xxx" type="int"/>
    ... 更多父类的字段
-   <bean name="Parent11">
+   <bean name="Child11">
        <var name="x1" type="int"/>
-       ... 更多 Parent11的字段
+       ... 更多 Child11 的字段
 
-       <bean name="Parent21">
-         ... 更多 Parent21的字段
+       <bean name="Child21">
+         ... 更多 Parent21 的字段
        </bean>
-       <bean name="Parent22">
-         ... 更多 Parent22的字段
+       <bean name="Child22">
+         ... 更多 Child22 的字段
        </bean>
 
-       ... 更多 Parent11的直接子类
+       ... 更多 Parent11 的直接子类
    </bean>
    
-  <bean name="Parent12">
-   ... Parent12的字段
+  <bean name="Child12">
+   ... Child12 的字段
   </bean>
 </bean>
+
+在外部定义继承
+<bean name="Child31" parent="Parent">
+  <var name="a" type="float"/>
+  <var name="b" type="float"/>
+</bean>
+
+<module name="inner_module">
+  可以从其他模块的父类继承，要求parent写全名。
+  <bean name="Child41" parent="test.Parent">
+    <var name="a" type="float"/>
+  </bean>
+</module>
 ```
 
 ### table 定义
@@ -647,6 +661,14 @@ map的key类型的约束与set的element_type相关， value类型约束与 arra
      <var name="start_pos" type="vector2"/>
      <var name="direction" type="vector2"/>
   </bean>
+</bean>
+
+或者在外面定义继承
+
+<bean name="Triangle" parent="Shape">
+  <var name="a" type="float"/>
+  <var name="b" type="float"/>
+  <var name="c" type="float"/>
 </bean>
 
 ```
