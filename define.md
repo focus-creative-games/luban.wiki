@@ -178,7 +178,7 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
    <var name="BLUE" alias="蓝" value="3"/>
 </enum>
 
-<enum name="AccessMode" flags="1" tags="key1=value1#key2=value2" comment="访问方式" unique="1" externaltype="cs_system_file_AccessMode" >
+<enum name="AccessMode" flags="1" tags="key1=value1#key2=value2" comment="访问方式" unique="1">
     <var name="READ" value="1" tags="key1=value1#k2=v2" comment="读"/>
     <var name="WRITE" value="2"/>
     <var name="READ_WRITE" value="READ|WRITE"/>
@@ -192,7 +192,6 @@ name属性为模块名。可以为空，也可以为多级模块名，如xx.yy�
 - enum.tags。 可选。标签。格式为"key1=value2#key2=value2#..."。 一般配合自定义模板生成时才可能会用到。详细参见 **定义标签** 这一节。
 - enum.unique。可选。枚举值是否唯一。默认为true。
 - enum.comment。 可选。注释。 如果非空，生成代码时会包含注释。
-- enum.externaltype。 可选。对应的外部类型。 详细参见 **外部类型** 这一节。
 - enum.var.name 必选。枚举名。
 - enum.var.alias 可选。别名。 策划填写数据时，可以填别名，方便一些英语不好的策划。
 - enum.var.value 可选。枚举值。如果不填，则值为上一个枚举项的值+1。 如果是第一个枚举项，则值为0.
@@ -406,7 +405,7 @@ table的input属性指定了数据源，允许多个，以","分割。支持非�
 
 #### 校验器
 
-格式为 processor1=value1{#|&}processor2=value2 ...
+格式为 processor1=value1#processor2=value2 ...
 
 目前支持的检验器有ref,path,range,set,size，详细请参见文档 [数据校验器](validator)。
 
@@ -423,9 +422,11 @@ table的input属性指定了数据源，允许多个，以","分割。支持非�
 scriban模板文件中提供了两个函数可以操作tag。
 
 ::: v-pre
+
 - {{has_tag ctype 'tag_name'}}  。 检查类型是否有某个tag
 - {{get_tag ctype 'tag_name'}} 。 返回类型的tag对应的值，如不存在则返回空。
 :::
+
 ### 数据标签
 
 注意与定义标签不同。定义作用于结构，字段，表等等定义上，数据标签作用于记录。详细文档见 [**tag**](tag)
@@ -514,28 +515,30 @@ enum和bean类型都支持支持外部类型，可以将某个自定义类型，
 ```xml
 
 外部枚举定义
-   <enum name="AudioType" externaltype="unity_audio_type">
+
+    <enum name="AudioType">
         <var name="UNKNOWN" value="0"/>
-  <var name="ACC" value="1"/>
+        <var name="ACC" value="1"/>
         <var name="AIFF" value="2"/>
-   </enum>
+    </enum>
     
-    <externaltype name="unity_audio_type">
+    <externaltype name="unity_audio_type" origin_type_name="test.AudioType">
         <mapper lan="cs" selector="unity_cs">
-            <typename>UnityEngine.AudioType</typename>
+            <target_type_name>UnityEngine.AudioType</target_type_name>
         </mapper>
     </externaltype>
 
 外部class定义
-    <bean name="Color" sep="," externaltype="unity_color">
+
+    <bean name="Color" sep=",">
         <var name="r" type="float"/>
         <var name="g" type="float"/>
         <var name="b" type="float"/>
         <var name="a" type="float"/>
     </bean>
-    <externaltype name="unity_color">
+    <externaltype name="unity_color" origin_type_name="test.Color">
         <mapper lan="cs" selector="unity_cs">
-            <typename>UnityEngine.Color</typename>
+            <target_type_name>UnityEngine.Color</target_type_name>
             <create_external_object_function>ExternalTypeUtil.NewFromCfgColor</create_external_object_function>
         </mapper>
     </externaltype>
@@ -544,10 +547,11 @@ enum和bean类型都支持支持外部类型，可以将某个自定义类型，
 语法介绍：
 
 - externaltype.name。必选。外部类型名。这个类型名并不是真实的名字，类似id的概念。需要所有定义文件内唯一。它不会自动加上模块名。
+- externaltype.origin_type_name。 必选。被映射的类型**全名**。
 - externaltype.mapper 映射器。 由于对于一个类，有些语言需要映射，有些语言可能不需要映射，另外，每个语言的映射参数都不一样。所以可能会有多个。
 - mapper.lan 。必选。只对该语言生效。需要与selector配合形成唯一mapper。
 - mapper.selector。 必选。 只对该selector生成。需要与lan配合形成唯一mapper。
-- mapper.typename 必选。映射的外部类型全名。
+- mapper.target_type_name 必选。映射的外部类型全名。
 - mapper.create_external_object_function 映射外部enum时可选，外部class时必选。转换函数名。需要提供一个函数，用来将配置类对象转换到外部类对象。
 
 使用示例，可参见示例项目 [Csharp_Unity_bin_ExternalTypes](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Csharp_Unity_bin_ExternalTypes)
@@ -677,16 +681,13 @@ map的key类型的约束与set的element_type相关， value类型约束与 arra
 
 excel子定义文件与xml定义文件几乎完全等价，对于luban来说，只是从哪种格式的文件中解析读取定义的区别。
 
-
 请参见 [luban_examples](https://github.com/focus-creative-games/luban_examples)/DesignerConfigs目录下的 \_\_enums\_\_.xlsx, \_\_beans\_\_.xlsx, \_\_tables\_\_.xlsx。
 
-唯一区别在于，excel子定义文件中不支持定义externaltype。
-
-excel子定义文件与xml子定义文件几乎完全等价（除了不能定义多态结构和外部类这两个特性），对luban而言它们的区别仅仅是定义的格式不同，但提供的元数据是等价的。
+excel子定义文件与xml子定义文件几乎完全等价（除了不能定义外部类的映射信息即externaltype），对luban而言它们的区别仅仅是定义的格式不同，但提供的元数据是等价的。
 
 ===这儿仅介绍excel定义文件的格式，**具体语义请参照xml子定义文件中相关文档**。==
 
-有一个区别，xml子定义文件可以定义任意结构，但excel不适合在一个文件里定义各种不同结构，因此excel子定义分类型，每个类型只定义一种结构。每个类型可以有0到多个定义文件（多个importexcel语句，而不是name里包含多个文件）。
+xml子定义文件可以定义任意结构，但excel不适合在一个文件里定义各种不同结构，因此excel子定义文件分类型，每个类型只定义一种结构。每个类型可以有0到多个定义文件（多个importexcel语句，而不是name里包含多个文件）。
 
 由于大多数使用excel文件来定义配置的使用者，为了方便起见，希望定义excel文件在配置数据目录下，而不是跟其他定义一样，在配置定义目录下，特地作了特殊处理，以%input_data_dir%为相对目录读入excel定义文件。
 
@@ -731,7 +732,6 @@ excel子定义文件与xml子定义文件几乎完全等价（除了不能定义
 定义多个bean结构。 不支持**多态bean**定义。
 
 格式如下
-
 
 <table border="1">
 <tr align="center"><td>##var</td><td>full_name</td><td>sep</td><td>comment</td><td>tags</td><td colspan="5">*fields</td></tr>

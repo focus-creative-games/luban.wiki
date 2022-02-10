@@ -332,11 +332,11 @@ luban会智能猜测出它的编码，正确处理。
 
 text的key和text字段都是string类型，因此在连续单元格或者sep产生的连续数据流模式中，同样要遵循用""来表达空白字符串的规则。
 
-|##var| id | x&sep=|
+|##var| id | x#sep=,|
 |-|-|-|
 |##type|int| text|
-|| 1| /demo/key1#aaaa|
-||2|  /demo/key2#bbbb|
+|| 1| /demo/key1,aaaa|
+||2|  /demo/key2,bbbb|
 ||3| | |
 
 ### datetime 类型
@@ -389,15 +389,15 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
   <td>id</td>
   <td>arr1</td>
   <td colspan="4">arr2</td>
-  <td>arr3&sep=|</td>
+  <td>arr3</td>
   <td colspan="3">arr4</td>
 </tr>
 <tr align="center">
   <td>##type</td>
   <td>int</id>
-  <td>array,int</td>
+  <td>(array#sep=;),int</td>
   <td colspan="4">list,int</td>
-  <td>list,string</td>
+  <td>(list#sep=|),string</td>
   <td colspan="3">list,string</td>
 </tr>
 <tr align="center">
@@ -412,7 +412,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
 <tr align="center">
 <td/>
 <td>1</td>
-<td>1,2,3</td>
+<td>1;2;3</td>
 <td>1</td><td>2</td><td></td><td></td>
 <td>xx|yy</td>
 <td>xxx</td><td>zzz</td><td></td>
@@ -430,7 +430,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
 <tr align="center">
 <td/>
 <td>3</td>
-<td>2|4|6</td>
+<td>2;4;6</td>
 <td>3</td><td>4</td><td>5</td><td>6</td>
 <td>aaaa|bbbb|cccc</td>
 <td>aaa</td><td>bbb</td><td>ccc</td>
@@ -558,14 +558,14 @@ xml中定义如下
 <td>##var</td>
 <td>id</td>
 <td colspan="6">rewards1</td>
-<td colspan="3">rewards2&sep=,</td>
-<td>rewards3&sep=,|</td>
+<td colspan="3">rewards2</td>
+<td>rewards3</td>
 </tr>
 <tr align="center">
 <td>##type</td>
 <td>int</td>
-<td colspan="6">list,Reward</td>
-<td colspan="3">list,Reward</td>
+<td colspan="6">list,Reward#sep=,</td>
+<td colspan="3">(list#sep=|),Reward#sep=,</td>
 <td>list,Reward</td>
 </tr>
 <tr align="center">
@@ -634,7 +634,7 @@ xml中定义如下
 
 ### 多行结构列表
 
-有时候列表结构的每个结构字段较多，如果水平展开则占据太多列，不方便编辑，如果拆表，无论程序还是策划都不方便，此时可以使用多行模式。支持任意层次的多行结构列表（也即多行结构中的每个元素也可以是多行）， name&multi_rows=1或者  *name 都可以表达一个多行解析的字段。
+有时候列表结构的每个结构字段较多，如果水平展开则占据太多列，不方便编辑，如果拆表，无论程序还是策划都不方便，此时可以使用多行模式。支持任意层次的多行结构列表（也即多行结构中的每个元素也可以是多行）， name#multi_rows=1或者*name 都可以表达一个多行解析的字段。
 
 假设每个任务包含多个阶段，有一个阶段列表字段。
 
@@ -771,7 +771,7 @@ xml中定义如下
 
 <table border="1">
 <tr align="center">
-<td>##var&column</td>
+<td>##var#column</td>
 <td>##type</td>
 <td>##</td>
 <td></td>
@@ -809,15 +809,15 @@ xml中定义如下
   <td >item_id</td>
   <td>items</td>
   <td colspan="3">reward</td>
-  <td colspan="3">rewards&sep=,</td>
+  <td colspan="3">rewards</td>
 </tr>
 <tr align="center">
   <td>##type</td>
   <td>int</td>
   <td>int</td>
-  <td>int&ref=item.TbItem</td>
-  <td colspan="3">list,int&ref=item.TbItem</td>
-  <td colspan="3">reward</td>
+  <td>int#ref=item.TbItem</td>
+  <td colspan="3">list,int#ref=item.TbItem</td>
+  <td colspan="3">list,reward#sep=,</td>
 </tr>
 <tr align="center">
   <td>##</td>
@@ -853,7 +853,7 @@ xml中定义如下
 
 |##var| id | icon |
 | - | - | - |
-| ##type| int | string&path=unity|
+| ##type| int | string#path=unity|
 | ##|id | icon desc |
 | | 1| Assets/UI/item1.jpg|
 | | 2| Assets/UI/item2.jpg|
@@ -1127,12 +1127,12 @@ xml中定义如下
 <tr align="center">
   <td>##var</td>
   <td>id</td>
-  <td colspan="4">shapes&sep=,</td>
+  <td colspan="4">shapes</td>
 </tr>
 <tr align="center">
   <td>##type</td>
   <td>int</td>
-  <td colspan="4">list,Shape</td>
+  <td colspan="4">list,Shape#sep=,</td>
 </tr>
 <tr align="center">
   <td>##</td>
@@ -1163,7 +1163,7 @@ xml中定义如下
 
 如示例，id=2的记录，x1与x2皆为空，x1=0,x2=-1。
 
-|##var|id | x1 | x2&default=-1|
+|##var|id | x1 | x2#default=-1|
 | - | - | - | - |
 |##type| int | int | int |
 |##|id|desc1|desc2|
@@ -1184,7 +1184,7 @@ xml中定义如下
 
 |##var|id| item_id |
 |-| - | - |
-|##type|int| int&convert=EFunctionItemId|
+|##type|int| int#convert=EFunctionItemId|
 |##|id| desc|
 ||1 | SHENG_JI_DAN|
 ||2| 进阶丹|
@@ -1192,9 +1192,9 @@ xml中定义如下
 
 ### 单元格取非0默认值
 
-只对excel格式有效。在字段名上加上 xxx&default=value，则所有留空的单元格都会自动取value。如下图，id=2的记录，count=10,desc=haha。
+只对excel格式有效。在字段名上加上 xxx#default=value，则所有留空的单元格都会自动取value。如下图，id=2的记录，count=10,desc=haha。
 
-|##var|id| count&default=10 | desc&default=haha|
+|##var|id| count#default=10 | desc#default=haha|
 |-|-|-| - |
 |##type|int|int|string|
 || 1|1|abc|
