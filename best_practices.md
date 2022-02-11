@@ -46,6 +46,11 @@ Luban.Server需要部属，对于新手可能有些麻烦，但优点在于能�
 灵活使用OOP类型继承来定义技能、BUFF、AI、副本等等复杂的GamePlay数据。视情况选择excel或json数据来填写
 这些复杂数据。**千万不要**再用传统的 type + param1,param2,param3这种方式来组合表达复杂数据结构，对策划和程序不友好，而且难以检查错误。
 
+## 使用githooks，在策划提交策划配置前检查数据合法性
+
+参考 [githooks-demo](https://github.com/focus-creative-games/luban_examples/tree/main/githooks-demo)
+
+
 ## 推荐使用 watch 机制，自动监测变更后 重新生成
 
 Luban.Client和Luban.ClientServer提供了watch生成机制。使用参数 -w dir1,dir2,..  ，当相应目录变更时自动重新生成。例如一个示例脚本如下，当定义或者配置目录发生变化时，自动触发重新生成。

@@ -85,18 +85,33 @@ ref可以用于任何可以当作key的数据类型上，也可以是容器的�
 
 ### 代码生成中对ref的特殊处理
 
-一些语言如 c#, typescript的生成代码中，如果某字段 xx 字段了ref，则为会它生成 ref_xx 字段，类型为引用的表的记录类型，
+一些语言如 c#, typescript的生成代码中，如果某字段 xx 字段了ref，则为会它生成 xx_Ref 字段，类型为引用的表的记录类型，
 在加载后会自动设置这个引用值，方便程序使用。注意，如果**ref了多个表**，则不会生成代码。
 
-示例c#代码如下， x1和x2都是ref字段，指向 test.TbTestBeRef表。
+示例c#代码如下
 
 ```c#
-    public int Id { get; private set; }
     public int X1 { get; private set; }
     public test.TestBeRef X1_Ref { get; private set; }
     public int X12 { get; private set; }
     public int X2 { get; private set; }
-    public test.TestBeRef X2_Ref { get; private set; }
+    public int X3 { get; private set; }
+    public int[] A1 { get; private set; }
+    public test.TestBeRef[] A1_Ref { get; private set; }
+    public int[] A2 { get; private set; }
+    public test.TestBeRef[] A2_Ref { get; private set; }
+    public System.Collections.Generic.List<int> B1 { get; private set; }
+    public System.Collections.Generic.List<test.TestBeRef> B1_Ref { get; private set; }
+    public System.Collections.Generic.List<int> B2 { get; private set; }
+    public System.Collections.Generic.List<test.TestBeRef> B2_Ref { get; private set; }
+    public System.Collections.Generic.HashSet<int> C1 { get; private set; }
+    public System.Collections.Generic.HashSet<test.TestBeRef> C1_Ref { get; private set; }
+    public System.Collections.Generic.HashSet<int> C2 { get; private set; }
+    public System.Collections.Generic.HashSet<test.TestBeRef> C2_Ref { get; private set; }
+    public System.Collections.Generic.Dictionary<int, int> D1 { get; private set; }
+    public System.Collections.Generic.Dictionary<int, test.TestBeRef> D1_Ref { get; private set; }
+    public System.Collections.Generic.Dictionary<int, int> D2 { get; private set; }
+    public System.Collections.Generic.Dictionary<int, test.TestBeRef> D2_Ref { get; private set; }
 ```
 
 ## path 校验器
