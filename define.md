@@ -39,6 +39,17 @@ option参数能在代码与数据scriban模板中访问。
 
 - has_option 'xxx' 检查是否存在对应选项。
 - get_option 'xxx' 获得某个选项对应的value值。
+- get_option_or 'option_name' 'default_value" 获取某个选项的值，如果不存在，则取默认值
+
+目前已经定义了一些内部option
+
+- editor.topmodule cs_unity_editor_json生成的代码的顶层命名空间，默认为 editor.{top_module}
+- cpp_bin.output_all_types_file cpp_bin 输出的包含所有类型的文件的名称，默认gen_types.h
+- cpp_bin.type_per_stub_file cpp_bin 每个stub文件包含的类型个数。默认100
+- cpp_bin.stub_file_name_format cpp_bin stub文件的格式。默认 gen_stub_{0}.cpp
+- cpp_ue_editor_json.type_per_stub_file cpp_ue_editor_json 每个stub文件包含的文件个数，默认200
+- cpp_ue_editor_json.stub_file_name_format cpp_ue_editor_json的stub文件名格式，默认gen_stub_{0}.cpp
+
 
 ### patch
 
