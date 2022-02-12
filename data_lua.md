@@ -10,6 +10,7 @@
 * 数据前有一个return，这是因为 lua 数据是当作 lua 文件加载的，每个加载后的结果当作一个记录读入。
 * set 的格式为 {v1, v2, ...}
 * 与json不同，lua 的table的key支持任意格式，所以lua的map可以直接  {[key1] = value1, [key2] = value2, ,,,}
+* 多态bean类型。需要 \_type\_属性来指定具体类型名。
 * text类型，填法为 {key = key, text = text}
 
 定义
@@ -54,7 +55,7 @@ return
  t1 = {key="/key/ab1", text="apple"},
  x12 = {x1=1},
  x13 = "D",
- x14 = { __type__="DemoD2", x1 = 1, x2=3},
+ x14 = { _type_="DemoD2", x1 = 1, x2=3},
  v2 = {x= 1,y = 2},
  v3 = {x=0.1, y= 0.2,z=0.3},
  v4 = {x=1,y=2,z=3.5,w=4},
@@ -63,7 +64,7 @@ return
  k2 = {2,3},
  k8 = {[2]=10,[3]=12},
  k9 = { {y1=1,y2=true}, {y1=10,y2=false} },
- k15 = { { __type__="DemoD2", x1 = 1, x2=3} },
+ k15 = { { _type_="DemoD2", x1 = 1, x2=3} },
 }
 ```
 
