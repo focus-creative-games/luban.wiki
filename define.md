@@ -484,7 +484,7 @@ xml定义格式如下：
 </bean>
 ```
 
-如果在 \_\_bean__.xlsx 中定义bean，格式如下
+如果在 \_\_bean\_\_.xlsx 中定义bean，格式如下
 |##var|full_name|sep|comment| field.name |fields.type|field.group|...|
 |-|-|-|-|-|-|-|-|
 ||DemoGroup|||id|int|||

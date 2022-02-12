@@ -13,7 +13,7 @@
 | | 1 | equip1 | 10|
 | | 2 | equip2 | 15|
 
-- 在 MyConfigs/Datas/__tables__.xlsx 里新增一行。 有些不相关列被忽略了
+- 在 MyConfigs/Datas/\_\_tables\_\_.xlsx 里新增一行。 有些不相关列被忽略了
 
 |##var|full_name|value_type|define_from_excel|input|...|
 |-|-|-|-|-|-|
@@ -158,7 +158,7 @@ luban会智能猜测出它的编码，正确处理。
 
 对于只有一个原子值的简单类型数据，限定列格式下，由于能够非常清晰知道它的值必然来自某一单元格，所以它支持**默认值**语义，即如果单元格为空，值取默认值，例如 int类型默认值为0，int?默认值为null。
 
-限定列格式下，多态bean类型需要用 __type__列来指定具体类型名，可空bean类型也需要用__type__列来指示是有效bean还是空bean。
+限定列格式下，多态bean类型需要用 \_\_type\_\_列来指定具体类型名，可空bean类型也需要用\_\_type\_\_列来指示是有效bean还是空bean。
 
 如果最低层的限定列的类型为容器或者bean，由于限定列只限定了该数据整体范围，但**未限定**子数据的范围，因此读取子数据的格式为**流式格式**，即按顺序读入每个子数据。
 
@@ -332,9 +332,9 @@ luban会智能猜测出它的编码，正确处理。
 
 text的key和text字段都是string类型，因此在连续单元格或者sep产生的连续数据流模式中，同样要遵循用""来表达空白字符串的规则。
 
-|##var| id | x#sep=,|
+|##var|id|x|
 |-|-|-|
-|##type|int| text|
+|##type|int|text#sep=,|
 || 1| /demo/key1,aaaa|
 ||2|  /demo/key2,bbbb|
 ||3| | |
@@ -489,7 +489,7 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
 </bean>
 ```
 
-或者在 \_\_beans__.xlsx 里定义
+或者在 \_\_beans\_\_.xlsx 里定义
 
 <table border="1">
 <tr align="center"><td>##var</td><td>full_name</td><td >sep</td><td>comment</td><td colspan="5">fields</td>  </tr>
@@ -1192,9 +1192,9 @@ xml中定义如下
 
 ### 单元格取非0默认值
 
-只对excel格式有效。在字段名上加上 xxx#default=value，则所有留空的单元格都会自动取value。如下图，id=2的记录，count=10,desc=haha。
+只对excel格式有效。在字段名上加上 xxx#default=value，则所有留空的单元格都会自动取value。如下图，id=2的记录，count=10,desc=haha。 default是excel格式特有属性，它作用于列，必须填在**字段名**上。
 
-|##var|id| count#default=10 | desc#default=haha|
+|##var|id|count#default=10 |desc#default=haha|
 |-|-|-| - |
 |##type|int|int|string|
 || 1|1|abc|

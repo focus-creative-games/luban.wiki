@@ -21,6 +21,27 @@ Luban.Server支持模板搜索路径， Luban.Server命令行参数" -t， --tem
 自定义代码模板示例暂时请参见 [CustomTemplates](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/CustomTemplates)。
 生成脚本示例参见 [脚本目录](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/GenerateDatas) 下的 gen_template_xxxx.bat 文件。
 
+### 模板环境变量
+
+每个模板的默认提供的环境变量是不同的，代码和数据模板的环境变量不同，数据模板也分为convert模板（源数据格式到源数据格式的转换）和 data模板（源数据格式到导出格式的转换）。
+
+#### 代码模板环境变量
+
+- x  类型定义。 对于enum是DefEnum，对于bean是DefBean，对于table是DefTable
+- assembly 当前定义集合。注意不是c#的dll assembly，而是当前你在配置中定义的所有类型信息的集合
+
+#### convert 数据模板环境变量
+
+- table 所在的DefTable的类型定义。
+- data 当前记录的对应的DType数据
+- assembly 当前定义集合。
+
+#### data 数据模板环境变量
+
+- table 所在的DefTable的类型定义。
+- datas 当前表的所有导出数据DType列表，即 List,DType 类型。
+- assembly 当前定义集合。
+
 ## 数据模板
 
 当生成参数 --gen_types中包含 data_template时，为自定义数据模板模式，需要配合 --template_name <template_name> 来指定模板名(注意，模板名不要包含.tpl后缀)，在<template search path>/config/data 目录下，寻找 <template_name>.tpl 文件。
