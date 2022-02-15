@@ -814,10 +814,10 @@ xml中定义如下
 <tr align="center">
   <td>##type</td>
   <td>int</td>
-  <td>int</td>
   <td>int#ref=item.TbItem</td>
-  <td colspan="3">list,int#ref=item.TbItem</td>
-  <td colspan="3">list,reward#sep=,</td>
+  <td>list,int#ref=item.TbItem</td>
+  <td colspan="3">Reward</td>
+  <td colspan="3">list,Reward#sep=,</td>
 </tr>
 <tr align="center">
   <td>##</td>
@@ -1005,6 +1005,12 @@ xml中定义如下
   <td colspan="6">stages</td>
 </tr>
 <tr align="center">
+  <td>##type</td>
+  <td>int</td>
+  <td>string</td>
+  <td colspan="6">list,Stage</td>
+</tr>
+<tr align="center">
   <td>##var</td>
   <td/>
   <td/>
@@ -1014,12 +1020,6 @@ xml中定义如下
   <td>location</td>
   <td>item_id</td>
   <td>num</td>
-</tr>
-<tr align="center">
-  <td>##type</td>
-  <td>int</td>
-  <td>string</td>
-  <td colspan="6">list,Stage</td>
 </tr>
 <tr align="center">
   <td>##</td>
