@@ -564,9 +564,9 @@ xml中定义如下
 <tr align="center">
 <td>##type</td>
 <td>int</td>
-<td colspan="6">list,Reward#sep=,</td>
-<td colspan="3">(list#sep=|),Reward#sep=,</td>
-<td>list,Reward</td>
+<td colspan="6">list,Reward</td>
+<td colspan="3">list,Reward#sep=,</td>
+<td>(list#sep=|),Reward#sep=,</td>
 </tr>
 <tr align="center">
 <td>##</td>
