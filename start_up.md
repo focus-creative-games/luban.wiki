@@ -1,6 +1,12 @@
 # 快速上手
 
-===> 推荐观看视频教程 [**强力配置工具luban使用教程【01】**](https://www.bilibili.com/video/BV1xS4y1M7Aj?p=1)，感谢 [**宝鱼偷偷摸鱼**](https://space.bilibili.com/1916310) 的贡献 。
+
+## 视频教程
+
+== **感谢 [**宝鱼偷偷摸鱼**](https://space.bilibili.com/1916310) 的贡献** ==
+
+- [**【01】新手上路**](https://www.bilibili.com/video/BV1xS4y1M7Aj)
+- [**【02】定义配置结构**](https://www.bilibili.com/video/BV1m44y1j747)
 
 ## 安装
 

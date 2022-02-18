@@ -1,5 +1,9 @@
 # change log
 
+## 2022.02.16
+
+- 支持vector2,3,4及datetime类型的externaltype映射
+
 ## 2022.02.12
 
 - excel、json、xml等数据格式使用$type之类的字段名来读取多态类型名
