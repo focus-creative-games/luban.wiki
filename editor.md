@@ -22,8 +22,9 @@ luban为编辑器生成的代码跟为项目运行时使用的代码很不一样
 
 - 不会生成Table代码。 因为编辑器一般以记录为单位操作数据，没必要生成Table加载和保存的代码。
 - 不会生成Tables代码。 因为没这个需要。
-- 不会为enum生成enum类，而是另一种元数据class ，定义了所有enum枚举项的元数据
+- 为enum额外生成生成元数据xxx_Metadata类，定义了所有enum枚举项的元数据
 - 生成的bean代码中包含了ToJson和FromJson函数
+- datetime类型对应string类型,text对应EditorText类
 
 ### Unity
 
