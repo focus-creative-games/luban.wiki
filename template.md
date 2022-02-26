@@ -9,7 +9,7 @@ luban使用[scriban](https://github.com/scriban/scriban) 模板引擎来生成�
 ## 自定义模板搜索路径
 
 尽管可以直接修改Luban.Server/Templates目录下的模板文件，但每次更新Luban.Server会覆盖自己的实现，不是很方便。
-Luban.Server支持模板搜索路径， Luban.Server命令行参数" -t， --templaate_search_path path" 用于指定优先搜索路径。
+Luban.Server支持模板搜索路径， Luban.Server命令行参数" -t， --template_search_path path" 用于指定优先搜索路径。
 
 ## 模块缓存机制
 

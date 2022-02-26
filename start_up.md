@@ -89,7 +89,7 @@
         --output_code_dir <生成的代码文件的路径> ^
         --output_data_dir <导出的数据文件的路径> ^
         --service all ^
-        --gen_types "code_cs_json,data_json"
+        --gen_types "code_cs_unity_json,data_json"
     ```
 
     其中
@@ -100,7 +100,7 @@
   - --output_code_dir 参数为生成的代码文件存放的路径。 建议建议指向 unity的 Assets 目录下的某级子目录
   - --output_data_dir 参数为生成的数据文件的存放路径。 建议指向Assets同级目录。
 
-    详细的命令文档请看 [luban_command_tools](./luban_command_tools.md)。
+    详细的命令文档请看 [command_tools](./command_tools.md)。
 
     如果一切正常，会产生一系列日志，最终一行是 == succ == 。
 
@@ -159,7 +159,7 @@
   - --output_code_dir 参数为生成的代码文件存放的路径。 建议建议指向 unity的 Assets 目录下的某级子目录
   - --output_data_dir 参数为生成的数据文件的存放路径。 建议指向Assets同级目录。
 
-    详细的命令文档请看 [luban_command_tools](./luban_command_tools.md)。
+    详细的命令文档请看 [command_tools](./command_tools.md)。
 
     如果一切正常，会产生一系列日志，最终一行是 == succ == 。
 

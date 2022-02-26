@@ -97,7 +97,7 @@ Luban工具有两种部属方式。
     -c,--output_code_dir <output code dir>  可选参数。 生成代码文件的目录。
     -s,--service                            必选参数。生成分组目标。一般来说，会定义client,server,editor等好几个目标，不同目标的生成内容不同。
 
-    --gen_types <type1,type2,,,>            必选参数。生成任务类型。既可以是生成代码也可以是生成数据或者其他。目前支持的有 code_cs_bin,code_cs_unity_bin,code_cs_json,code_cs_unity_json,code_cs_unity_editor_json,code_lua_bin,code_java_bin,code_go_bin,code_go_json,code_cpp_bin,code_cpp_ue_editor_json,code_python27_json,code_python3_json，code_typescript_bin,code_typescript_json,code_rust_json,code_protobuf2,code_protobuf3,code_template,code_flatbuffers,data_bin,data_lua,data_json,data_json_monolithic,data_template,data_protobuf_bin,data_protobuf_json,data_flatbuffers_json,convert_json,convert_lua,convert_xlsx,convert_template
+    --gen_types <type1,type2,,,>            必选参数。生成任务类型。既可以是生成代码也可以是生成数据或者其他。目前支持的有 code_cs_bin,code_cs_unity_bin,code_cs_dotnet_json,code_cs_unity_json,code_cs_unity_editor_json,code_lua_bin,code_java_bin,code_go_bin,code_go_json,code_cpp_bin,code_cpp_ue_editor_json,code_python27_json,code_python3_json，code_typescript_bin,code_typescript_json,code_rust_json,code_protobuf2,code_protobuf3,code_template,code_flatbuffers,data_bin,data_lua,data_json,data_json_monolithic,data_template,data_protobuf_bin,data_protobuf_json,data_flatbuffers_json,convert_json,convert_lua,convert_xlsx,convert_template
 
     --validate_root_dir <path validate root dir>. 可选参数。 配置path检查的根目录。
 
@@ -186,7 +186,7 @@ Luban工具有两种部属方式。
         --input_data_dir d:\raw_configs\datas ^
         --output_code_dir d:\client\Assets\Gen ^
         --output_data_dir d:\client\Assets\StreamingAssets\GameData ^
-        --gen_types code_cs_bin,data_bin ^
+        --gen_types code_cs_unity_bin,data_bin ^
         --service client
 
     linux bash命令同理。
@@ -248,7 +248,7 @@ Luban工具有两种部属方式。
         --input_data_dir d:\raw_configs\datas ^
         --output_code_dir d:\server\src\Gen ^
         --output_data_dir d:\server\GameData ^
-        --gen_types code_cs_json,data_json ^
+        --gen_types code_cs_dotnet_json,data_json ^
         --service server
 
 案例5：
@@ -271,5 +271,5 @@ Luban工具有两种部属方式。
         --input_data_dir d:\raw_configs\datas ^
         --output_code_dir d:\server\src\Gen ^
         --output_data_dir d:\server\GameData ^
-        --gen_types code_cs_json,data_json ^
+        --gen_types code_cs_dotnet_json,data_json ^
         --service server   
