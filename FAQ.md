@@ -5,7 +5,7 @@
 示例项目的生成脚本使用了luban.client，默认使用云生成，它需要连接到远程的luban.server才能完成生成。有两个办法可以解决
 
 - 运行 luban_examples 项目目录下的 run_luban_server.bat 或者 run_luban_server.sh 。然后再运行生成脚本
-- 将脚本里的 Luban.Client/Luban.Client 换成 Luban.LubanServer/Luban.LubanServer。 因为Luban.ClientServer同时包含了Client和Server
+- 将脚本里的 Luban.Client/Luban.Client 换成 Luban.ClientServer/Luban.ClientServer。 因为Luban.ClientServer同时包含了Client和Server
 ，可以独立完成生成。
 
 ```bat
