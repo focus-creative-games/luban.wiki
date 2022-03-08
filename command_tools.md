@@ -174,7 +174,7 @@ Luban工具有两种部属方式。
 - 源数据转换相关
   - convert_json 将源数据全部转换为json源数据格式。注意跟导出格式不一样。每个记录占一个文件。
   - convert_lua 将源数据全部转换为lua源数据格式。每个记录占一个文件。
-  - convert_xlsx 将源数据全部转换为xlsx格式。每个表占一个谁的。
+  - convert_xlsx 将源数据全部转换为xlsx格式。每个表占一个文件的。
   - convert_template 自定义转换模板。但每个记录占一个文件。
 
 ## .cache.meta 文件的用途
