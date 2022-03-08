@@ -1,6 +1,5 @@
 # 介绍
 
-
 ## Luban.Client 、Luban.Server和 Luban.ClientServer的功能和区别
 
 Luban 默认的工作模型为 云生成模型，也就是 Luban.Client 将生成请求提交到远程的 Luban.Server，Luban.Server将生成结果返回给Luban.Client。
@@ -68,7 +67,7 @@ Luban工具有两种部属方式。
     --disable_cache                 可选参数。禁用生成中间过程的缓存，但保留了源文件缓存。在模板调试时比较有用。
     --i10n:default_timezone  <timezone>       可选参数。 datetime时间所在的时区。如果未设置则会尝试用"Asia/Shangehai"和"China Standard Time"。
 
- 关于时区，win下可使用命令"tzutil /l" 查看本机时区列表。 也可查阅MS文档[default-time-zones列表](https://docs.microsoft.com/en-us/windows-hardware/manufacture/desktop/default-time-zones?view=windows-11) 
+ 关于时区，win下可使用命令"tzutil /l" 查看本机时区列表。 也可查阅MS文档[default-time-zones列表](https://docs.microsoft.com/en-us/windows-hardware/manufacture/desktop/default-time-zones?view=windows-11)
 
 ## luban-client 使用介绍
 
@@ -136,6 +135,47 @@ Luban工具有两种部属方式。
     --go:bright_module_name <module path>   可选参数。生成go代码时，bright module的import目录。
 
     --external:selectors  <selector1,selector2 ...>       可选参数。 外部类选择器，可以多个。selector必须是root.xml中externalselector中定义的选择器之一。
+
+### gen_types 参数介绍
+
+目前支持的 gen_types 有
+
+- 代码生成相关
+  - code_cs_bin 生成dotnet平台的读取bin格式数据的代码。与code_cs_unitY_bin区别在于它生成的vector{2,3,4}类型为System.Numerics.Vector{2,3,4}
+  - code_cs_unity_bin 生成适合unity的读取bin格式数据的代码。与code_cs_bin区别在于它生成的vector{2,3,4}类型为UnityEngine.Vector{2,3,4}
+  - code_cs_dotnet_json 生成dotnet平台的读取json格式数据的代码。与code_cs_unitY_json区别在于它生成的vector{2,3,4}类型为System.Numerics.Vector{2,3,4}
+  - code_cs_unity_json 生成适合unity的读取json格式数据的代码。与code_cs_dotnet_json区别在于它生成的vector{2,3,4}类型为UnityEngine.Vector{2,3,4}
+  - code_cs_unity_editor_json 生成适用于unity编辑器开发的代码。可以单独将一个记录加载或者保存到json文件。
+  - code_lua_bin 生成lua语言读取bin格式的代码
+  - code_java_bin 生成java读取bin格式的代码
+  - code_java_json 生成java读取json格式的代码
+  - code_go_bin 生成go读取bin格式的代码
+  - code_go_json 生成go读取json格式的代码
+  - code_cpp_bin 生成cpp读取bin格式的代码
+  - code_cpp_ue_editor_json 生成适用于UE4编辑器开发的代码。可以单独将一个记录加载或者保存到json文件
+  - code_python27_json 生成python2系列读取json格式的代码
+  - code_python3_json 生成python3系列读取json格式的代码
+  - code_typescript_bin 生成ts读取bin格式的代码
+  - code_typescript_json 生成ts读取json格式的代码
+  - code_rust_json 生成rust读取json格式的代码
+  - code_protobuf2 生成protobuf2 schema文件
+  - code_protobuf3 生成protobuf3 schema文件
+  - code_template 指示使用自定义代码模板
+  - code_flatbuffers 生成flatbuffers schema文件
+- 数据生成相关
+  - data_bin 导出bin格式数据。
+  - data_lua  导出lua格式数据。
+  - data_json 导出json格式数据。
+  - data_json_monolithic。 与data_json区别在于它把所有表的json数据文件生成到一个json文件中。
+  - data_template 自定义数据模板
+  - data_protobuf_bin 导出protobuf的binary格式数据
+  - data_protobuf_json 导出protobuf3的json数据格式
+  - data_flatbuffers_json 导出flatbuffers的json数据格式
+- 源数据转换相关
+  - convert_json 将源数据全部转换为json源数据格式。注意跟导出格式不一样。每个记录占一个文件。
+  - convert_lua 将源数据全部转换为lua源数据格式。每个记录占一个文件。
+  - convert_xlsx 将源数据全部转换为xlsx格式。每个表占一个谁的。
+  - convert_template 自定义转换模板。但每个记录占一个文件。
 
 ## .cache.meta 文件的用途
 
