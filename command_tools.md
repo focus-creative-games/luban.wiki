@@ -9,7 +9,7 @@ Luban.ClientServer为Luban.Client+Luban.Server一体的程序，内嵌了Luban.C
 
 有些项目规模较小，或者为个人开发者，不想部属Luban.Server，则可以采用Luban.ClientServer工具。
 
-## 使用云生成有什么好处吗？
+## 云生成的优点
 
 云生成模式下，Luban.Server会缓存生成结果，对于定义和数据没有变化的配置表，直接返回生成结果。日常开发中，经常只改动了个别表，使用了云生成后，只会生成改变的表的数据，
 极大缩短了生成时间，日常生成时间基本在300ms量级。 对于MMORPG这样的大项目，日常生成基本了1s以内，节省非常可观的时间。
@@ -18,9 +18,9 @@ Luban.ClientServer为Luban.Client+Luban.Server一体的程序，内嵌了Luban.C
 
 Luban工具有两种部属方式。
 
-## 方法1： Luban.Client与Luban.Server独立部属，云生成模式
+### 方法1： Luban.Client与Luban.Server独立部属，云生成模式
 
-### 部属 luban-server
+#### 部属 luban-server
 
 - 基于 docker (强烈推荐以这种方式在服务器上部属luban-server，因为可以充分利用缓存机制大幅缩短生成时间)
 
@@ -31,7 +31,7 @@ Luban工具有两种部属方式。
   - 从[示例项目](https://github.com/focus-creative-games/luban_examples/tree/main/Tools/Luban.ClientServer)拷贝整个Luban.ClientServer目录（**可跨平台，即使在linux、mac平台也不需要重新编译**）
   - 在Luban.ClientServer目录下运行 dotnet Luban.Server.dll (提示：Win平台可以直接运行 Luban.Server.exe)
 
-### 安装 luban-client
+#### 安装 luban-client
 
 - 基于 docker (只推荐与jenkins之类devops工具配合使用，因为docker容器启动会增加一定的延迟)
 
@@ -42,7 +42,7 @@ Luban工具有两种部属方式。
   - 自行安装 .net 6 runtime.
   - 从[示例项目](https://github.com/focus-creative-games/luban_examples/tree/main/Tools/Luban.Client)拷贝 Luban.Client（**可跨平台，即使在linux、mac平台也不需要重新编译**）
 
-## 方法2： Client与Server一体模式
+### 方法2： Client与Server一体模式
 
   Client与Server在同个进程内运行，不需要单独部属Luban.Server。
 
@@ -54,7 +54,7 @@ Luban工具有两种部属方式。
 
 ## 使用
 
-## luban-server 使用介绍
+### luban-server 使用介绍
 
 命令行使用
 
@@ -69,7 +69,7 @@ Luban工具有两种部属方式。
 
  关于时区，win下可使用命令"tzutil /l" 查看本机时区列表。 也可查阅MS文档[default-time-zones列表](https://docs.microsoft.com/en-us/windows-hardware/manufacture/desktop/default-time-zones?view=windows-11)
 
-## luban-client 使用介绍
+### luban-client 使用介绍
 
  命令行使用
 
@@ -136,14 +136,14 @@ Luban工具有两种部属方式。
 
     --external:selectors  <selector1,selector2 ...>       可选参数。 外部类选择器，可以多个。selector必须是root.xml中externalselector中定义的选择器之一。
 
-### gen_types 参数介绍
+#### gen_types 参数介绍
 
 目前支持的 gen_types 有
 
 - 代码生成相关
-  - code_cs_bin 生成dotnet平台的读取bin格式数据的代码。与code_cs_unitY_bin区别在于它生成的vector{2,3,4}类型为System.Numerics.Vector{2,3,4}
+  - code_cs_bin 生成dotnet平台的读取bin格式数据的代码。与code_cs_unity_bin区别在于它生成的vector{2,3,4}类型为System.Numerics.Vector{2,3,4}
   - code_cs_unity_bin 生成适合unity的读取bin格式数据的代码。与code_cs_bin区别在于它生成的vector{2,3,4}类型为UnityEngine.Vector{2,3,4}
-  - code_cs_dotnet_json 生成dotnet平台的读取json格式数据的代码。与code_cs_unitY_json区别在于它生成的vector{2,3,4}类型为System.Numerics.Vector{2,3,4}
+  - code_cs_dotnet_json 生成dotnet平台的读取json格式数据的代码。与code_cs_unity_json区别在于它生成的vector{2,3,4}类型为System.Numerics.Vector{2,3,4}
   - code_cs_unity_json 生成适合unity的读取json格式数据的代码。与code_cs_dotnet_json区别在于它生成的vector{2,3,4}类型为UnityEngine.Vector{2,3,4}
   - code_cs_unity_editor_json 生成适用于unity编辑器开发的代码。可以单独将一个记录加载或者保存到json文件。
   - code_lua_bin 生成lua语言读取bin格式的代码
@@ -177,7 +177,7 @@ Luban工具有两种部属方式。
   - convert_xlsx 将源数据全部转换为xlsx格式。每个表占一个文件的。
   - convert_template 自定义转换模板。但每个记录占一个文件。
 
-## .cache.meta 文件的用途
+#### .cache.meta 文件的用途
 
 第一次完成生成时，本地目录会产生一个 .cache.meta。
 
@@ -194,122 +194,133 @@ Luban工具有两种部属方式。
 
 假设
 
-    luban.server 运行在本机，端口为8899
-    luban.client的位置在 d:\tools\Luban.Client
-    配置定义在 d:\raw_config\defines
-    配置定义的根定义文件为 d:\raw_config\defines\__root__.xml
-    配置数据在 d:\raw_configs\datas
+  luban.server 运行在本机，端口为8899
+  luban.client的位置在 d:\tools\Luban.Client
+  配置定义在 d:\raw_config\defines
+  配置定义的根定义文件为 d:\raw_config\defines\__root__.xml
+  配置数据在 d:\raw_configs\datas
 
-    client项目为unity项目，位置在 d:\client
-    你期望client生成的代码在 d:\client\Assets\Gen 目录
-    你期望client生成的数据在 d:\client\Assets\StreamingAssets\GameData 目录
+  client项目为unity项目，位置在 d:\client
+  你期望client生成的代码在 d:\client\Assets\Gen 目录
+  你期望client生成的数据在 d:\client\Assets\StreamingAssets\GameData 目录
 
-    你们服务器项目为 dotnet c#项目，位置在d:\server 
-    你期望server生成的代码在 d:\server\src\Gen
-    你期望server生成的数据在 d:\server\GameData
+  你们服务器项目为 dotnet c#项目，位置在d:\server 
+  你期望server生成的代码在 d:\server\src\Gen
+  你期望server生成的数据在 d:\server\GameData
 
-案例1：
+### 案例1
 
-    你要为客户端生成代码和数据。
-    你期望使用bin格式的导出数据类型
-    你为客户端选择的service分组为 client
-    当前在开发期，你期望导出数据中包含测试数据
+你要为客户端生成代码和数据。
+你期望使用bin格式的导出数据类型
+你为客户端选择的service分组为 client
+当前在开发期，你期望导出数据中包含测试数据
+
+则win下命令为：
+
+```bat
+  dotnet d:\tools\Luban.Client\Luban.Client.dll ^
+      -h 127.0.0.1 ^
+      -p 8899 ^
+      -j cfg ^
+      -- ^
+      --define_file d:\raw_config\defines\__root__.xml ^
+      --input_data_dir d:\raw_configs\datas ^
+      --output_code_dir d:\client\Assets\Gen ^
+      --output_data_dir d:\client\Assets\StreamingAssets\GameData ^
+      --gen_types code_cs_unity_bin,data_bin ^
+      --service client
+```
+
+linux bash命令同理。
+
+### 案例2
+
+你要为客户端生成代码和数据。
+你期望使用json格式导出数据类型。
+你不期望导出数据中包含dev和test标签的数据
     
-    则win下命令为：
+则win下命令为:
 
-    dotnet d:\tools\Luban.Client\Luban.Client.dll ^
-        -h 127.0.0.1 ^
-        -p 8899 ^
-        -j cfg ^
-        -- ^
-        --define_file d:\raw_config\defines\__root__.xml ^
-        --input_data_dir d:\raw_configs\datas ^
-        --output_code_dir d:\client\Assets\Gen ^
-        --output_data_dir d:\client\Assets\StreamingAssets\GameData ^
-        --gen_types code_cs_unity_bin,data_bin ^
-        --service client
+```bat
+dotnet d:\tools\Luban.Client\Luban.Client.dll ^
+    -h 127.0.0.1 ^
+    -p 8899 ^
+    -j cfg ^
+    -- ^
+    --define_file d:\raw_config\defines\__root__.xml ^
+    --input_data_dir d:\raw_configs\datas ^
+    --output_code_dir d:\client\Assets\Gen ^
+    --output_data_dir d:\client\Assets\StreamingAssets\GameData ^
+    --gen_types code_cs_unity_json,data_json ^
+    --service client ^
+    --export_exclude_tags dev,test
+```
 
-    linux bash命令同理。
+### 案例3
 
-案例2：
+你要为服务器生成代码和数据。
 
-    你要为客户端生成代码和数据。
-    你期望使用json格式导出数据类型。
-    你不期望导出数据中包含dev和test标签的数据
-        
-    则win下命令为:
+你期望使用json导出数据格式。
+你期望包含测试数据。
+你为服务器选择的service为server
 
-    dotnet d:\tools\Luban.Client\Luban.Client.dll ^
-        -h 127.0.0.1 ^
-        -p 8899 ^
-        -j cfg ^
-        -- ^
-        --define_file d:\raw_config\defines\__root__.xml ^
-        --input_data_dir d:\raw_configs\datas ^
-        --output_code_dir d:\client\Assets\Gen ^
-        --output_data_dir d:\client\Assets\StreamingAssets\GameData ^
-        --gen_types code_cs_unity_json,data_json ^
-        --service client ^
-        --export_exclude_tags dev,test
+则 win下命令为：
 
-案例3：
+```bat
+dotnet d:\tools\Luban.Client\Luban.Client.dll ^
+    -h 127.0.0.1 ^
+    -p 8899 ^
+    -j cfg ^
+    -- ^
+    --define_file d:\raw_config\defines\__root__.xml ^
+    --input_data_dir d:\raw_configs\datas ^
+    --output_code_dir d:\server\src\Gen ^
+    --output_data_dir d:\server\GameData ^
+    --gen_types code_cs_json,data_json ^
+    --service server
+```
 
-    你要为服务器生成代码和数据。
+### 案例4
 
-    你期望使用json导出数据格式。
-    你期望包含测试数据。
-    你为服务器选择的service为server
+luban-server 被你部属在 192.168.1.10这台机器上，端口为1111。其他的如案例3。
 
-    则 win下命令为：
+则 win下的生成命令为：
 
-    dotnet d:\tools\Luban.Client\Luban.Client.dll ^
-        -h 127.0.0.1 ^
-        -p 8899 ^
-        -j cfg ^
-        -- ^
-        --define_file d:\raw_config\defines\__root__.xml ^
-        --input_data_dir d:\raw_configs\datas ^
-        --output_code_dir d:\server\src\Gen ^
-        --output_data_dir d:\server\GameData ^
-        --gen_types code_cs_json,data_json ^
-        --service server
-案例4：
+```bat
+dotnet d:\tools\Luban.Client\Luban.Client.dll ^
+    -h 192.168.1.10 ^
+    -p 1111 ^
+    -j cfg ^
+    -- ^
+    --define_file d:\raw_config\defines\__root__.xml ^
+    --input_data_dir d:\raw_configs\datas ^
+    --output_code_dir d:\server\src\Gen ^
+    --output_data_dir d:\server\GameData ^
+    --gen_types code_cs_dotnet_json,data_json ^
+    --service server
+```
 
-    luban-server 被你部属在 192.168.1.10这台机器上，端口为1111。其他的如案例3。
+### 案例5
 
-    则 win下的生成命令为：
+你要为服务器生成代码和数据。同时让luban.client执行生成后不退出，进入监控状态，只要配置定义或者数据有变化，就自动生成代码和数据。
 
-    dotnet d:\tools\Luban.Client\Luban.Client.dll ^
-        -h 192.168.1.10 ^
-        -p 1111 ^
-        -j cfg ^
-        -- ^
-        --define_file d:\raw_config\defines\__root__.xml ^
-        --input_data_dir d:\raw_configs\datas ^
-        --output_code_dir d:\server\src\Gen ^
-        --output_data_dir d:\server\GameData ^
-        --gen_types code_cs_dotnet_json,data_json ^
-        --service server
+你期望使用json导出数据格式。
+你期望包含测试数据。
+你为服务器选择的service为server
 
-案例5：
+则 win下命令为：
 
-    你要为服务器生成代码和数据。同时让luban.client执行生成后不退出，进入监控状态，只要配置定义或者数据有变化，就自动生成代码和数据。
-
-    你期望使用json导出数据格式。
-    你期望包含测试数据。
-    你为服务器选择的service为server
-
-    则 win下命令为：
-
-    dotnet d:\tools\Luban.Client\Luban.Client.dll ^
-        -h 127.0.0.1 ^
-        -p 8899 ^
-        -j cfg ^
-        -w d:\raw_config\defines;d:\raw_configs\datas
-        -- ^
-        --define_file d:\raw_config\defines\__root__.xml ^
-        --input_data_dir d:\raw_configs\datas ^
-        --output_code_dir d:\server\src\Gen ^
-        --output_data_dir d:\server\GameData ^
-        --gen_types code_cs_dotnet_json,data_json ^
-        --service server   
+```bat
+dotnet d:\tools\Luban.Client\Luban.Client.dll ^
+    -h 127.0.0.1 ^
+    -p 8899 ^
+    -j cfg ^
+    -w d:\raw_config\defines;d:\raw_configs\datas
+    -- ^
+    --define_file d:\raw_config\defines\__root__.xml ^
+    --input_data_dir d:\raw_configs\datas ^
+    --output_code_dir d:\server\src\Gen ^
+    --output_data_dir d:\server\GameData ^
+    --gen_types code_cs_dotnet_json,data_json ^
+    --service server   
+```
