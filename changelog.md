@@ -1,5 +1,9 @@
 # change log
 
+## 2022.03.12
+
+- 新增data_yaml yaml导出格式支持
+
 ## 2022.02.16
 
 - 支持vector2,3,4及datetime类型的externaltype映射

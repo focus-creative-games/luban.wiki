@@ -96,7 +96,7 @@ Luban工具有两种部属方式。
     -c,--output_code_dir <output code dir>  可选参数。 生成代码文件的目录。
     -s,--service                            必选参数。生成分组目标。一般来说，会定义client,server,editor等好几个目标，不同目标的生成内容不同。
 
-    --gen_types <type1,type2,,,>            必选参数。生成任务类型。既可以是生成代码也可以是生成数据或者其他。目前支持的有 code_cs_bin,code_cs_unity_bin,code_cs_dotnet_json,code_cs_unity_json,code_cs_unity_editor_json,code_lua_bin,code_java_bin,code_go_bin,code_go_json,code_cpp_bin,code_cpp_ue_editor_json,code_python27_json,code_python3_json，code_typescript_bin,code_typescript_json,code_rust_json,code_protobuf2,code_protobuf3,code_template,code_flatbuffers,data_bin,data_lua,data_json,data_json_monolithic,data_template,data_protobuf_bin,data_protobuf_json,data_flatbuffers_json,convert_json,convert_lua,convert_xlsx,convert_template
+    --gen_types <type1,type2,,,>            必选参数。生成任务类型。既可以是生成代码也可以是生成数据或者其他。目前支持的有 code_cs_bin,code_cs_unity_bin,code_cs_dotnet_json,code_cs_unity_json,code_cs_unity_editor_json,code_lua_bin,code_java_bin,code_go_bin,code_go_json,code_cpp_bin,code_cpp_ue_editor_json,code_python27_json,code_python3_json，code_typescript_bin,code_typescript_json,code_rust_json,code_protobuf2,code_protobuf3,code_template,code_flatbuffers,data_bin,data_lua,data_json,data_json_monolithic,data_yaml,data_template,data_protobuf_bin,data_protobuf_json,data_flatbuffers_json,convert_json,convert_lua,convert_xlsx,convert_template
 
     --validate_root_dir <path validate root dir>. 可选参数。 配置path检查的根目录。
 
@@ -163,19 +163,20 @@ Luban工具有两种部属方式。
   - code_template 指示使用自定义代码模板
   - code_flatbuffers 生成flatbuffers schema文件
 - 数据生成相关
-  - data_bin 导出bin格式数据。
-  - data_lua  导出lua格式数据。
-  - data_json 导出json格式数据。
-  - data_json_monolithic。 与data_json区别在于它把所有表的json数据文件生成到一个json文件中。
+  - data_bin 导出bin格式数据
+  - data_lua  导出lua格式数据
+  - data_json 导出json格式数据
+  - data_json_monolithic。 与data_json区别在于它把所有表的json数据文件生成到一个json文件中
+  - data_yaml 导出yaml格式数据
   - data_template 自定义数据模板
   - data_protobuf_bin 导出protobuf的binary格式数据
   - data_protobuf_json 导出protobuf3的json数据格式
   - data_flatbuffers_json 导出flatbuffers的json数据格式
 - 源数据转换相关
-  - convert_json 将源数据全部转换为json源数据格式。注意跟导出格式不一样。每个记录占一个文件。
-  - convert_lua 将源数据全部转换为lua源数据格式。每个记录占一个文件。
-  - convert_xlsx 将源数据全部转换为xlsx格式。每个表占一个文件的。
-  - convert_template 自定义转换模板。但每个记录占一个文件。
+  - convert_json 将源数据全部转换为json源数据格式。注意跟导出格式不一样。每个记录占一个文件
+  - convert_lua 将源数据全部转换为lua源数据格式。每个记录占一个文件
+  - convert_xlsx 将源数据全部转换为xlsx格式。每个表占一个文件的
+  - convert_template 自定义转换模板。但每个记录占一个文件
 
 #### .cache.meta 文件的用途
 
@@ -204,7 +205,7 @@ Luban工具有两种部属方式。
   你期望client生成的代码在 d:\client\Assets\Gen 目录
   你期望client生成的数据在 d:\client\Assets\StreamingAssets\GameData 目录
 
-  你们服务器项目为 dotnet c#项目，位置在d:\server 
+  你们服务器项目为 dotnet c#项目，位置在d:\server
   你期望server生成的代码在 d:\server\src\Gen
   你期望server生成的数据在 d:\server\GameData
 
@@ -238,7 +239,7 @@ linux bash命令同理。
 你要为客户端生成代码和数据。
 你期望使用json格式导出数据类型。
 你不期望导出数据中包含dev和test标签的数据
-    
+
 则win下命令为:
 
 ```bat
