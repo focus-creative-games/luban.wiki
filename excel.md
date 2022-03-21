@@ -786,7 +786,7 @@ xml中定义如下
 <td>bag_max_capacity</td><td>int</td><td>desc3</td><td>500</td>
 </tr>
 <tr align="center">
-<td>newbie_tasks</td><td>list,int</td><td>desc4</td><td>10001,10002</td>
+<td>newbie_tasks</td><td>(list#sep=,),int</td><td>desc4</td><td>10001,10002</td>
 </tr>
 </table>
 
