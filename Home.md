@@ -16,6 +16,7 @@
 - [配置定义](define)
 - [excel格式介绍](excel)
 - [excel sep使用介绍](excel_sep)
+- [多态类型介绍](dynamic_bean)
 - [数据校验器](validator)
 - [代码与数据生成](generate_code_data)
 - [项目中加载与使用配置](load_config_at_runtime)
