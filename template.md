@@ -6,6 +6,8 @@ luban使用[scriban](https://github.com/scriban/scriban) 模板引擎来生成�
 
 模板文件在 Luban.Servers/Templates目录下。
 
+来自 [LiuOcean](https://github.com/LiuOcean) 的 [模板使用介绍](https://app.heptabase.com/w/514c9827e9627b063281903b68ed662773c45c845d90f8da1da04dd1e6fc08c4)
+
 ## 自定义模板搜索路径
 
 尽管可以直接修改Luban.Server/Templates目录下的模板文件，但每次更新Luban.Server会覆盖自己的实现，不是很方便。
