@@ -1002,7 +1002,7 @@ xml中定义如下
   <td>##var</td>
   <td>id</td>
   <td>name</td>
-  <td colspan="6">stages</td>
+  <td colspan="6">*stages</td>
 </tr>
 <tr align="center">
   <td>##type</td>
