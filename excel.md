@@ -17,7 +17,7 @@
 
 |##var|full_name|value_type|define_from_excel|input|...|
 |-|-|-|-|-|-|
-||demo.TbItem|Item|true|物品表.xlsx|
+||demo.TbItem|Item|true|equip.xlsx||
 
 - 至此，完成添加新表工具。 运行 check.bat 检查是否成功生成！
 
@@ -29,8 +29,7 @@
 - 填写多级字段名行时，以##var表示这是次级字段行
 - 你可以随意调整##var和##type之类的行的顺序，**但注意** 如果第一行是注释行，必须使用##comment，而不是##。否则会把第一行当字段名行而出错（这是出于兼容性，早期强制第一行是字段名行，允许只以##开头）
 
-<table border="1">
-
+<table  border="1">
 <tr align="center">
   <td>##var</td>
   <td>id</td>
@@ -76,7 +75,6 @@
   <td>desc5</td>
   <td>desc6</td>
 </tr>
-
 <tr align="center">
 <td/>
 <td>1</td>
@@ -97,12 +95,11 @@
 <tr align="center">
 <td/><td/><td/><td>2</td><td>stage2</td><td>stage desc2</td><td>1,2,3</td><td>1002</td><td>1</td>
 </tr>
-
 </table>
 
 ### excel文件 读取规则
 
-- 如果未指定sheet,则默认会读取所有sheet
+- 如果未指定sheet，则默认会读取所有sheet
 - 可以用 sheet@xxx.xlsx 指定只读入这个sheet数据
 - 如果A1单元格数据不以##开头，则会被当作非数据sheet，被忽略
 
@@ -144,13 +141,11 @@ luban会智能猜测出它的编码，正确处理。
 
 <table border="1">
 <tr align="center"> <td>##var</td><td>id</td><td>name</td><td colspan="3">item</td> <td colspan="9">items</td> </tr>
-
 <tr align="center"><td>##type</td><td>int</td><td>string</td><td colspan="3">Item</td><td colspan="9">list,Item</td></tr>
 <tr align="center"><td>##var</td><td/><td/><td>item_id</td><td>num</td><td>desc</td><td/><td/><td/><td/><td/><td/><td/><td/><td/></td></tr>
 <tr align="center"><td></td><td>@</td><td>@</td><td>@</td><td>@</td><td>@</td><td>~</td><td>~</td><td>~</td><td>~</td><td>~</td><td>~</td><td>~</td><td>~</td><td>~</td></tr>
 <tr><td/><td>1</td><td>xxxx</td><td>1001</td><td>1</td><td>item 1</td><td>2001</td><td>1</td><td>item2</td><td/><td/><td/><td/><td/><td/> </tr>
   <tr><td/><td>2</td><td>xxxx</td><td>1002</td><td>3</td><td>item 1</td><td>2001</td><td>1</td><td>item2</td><td>2002</td><td>2</td><td>item 2</td><td/><td/><td/> </tr>  
-
 </table>
 
 ### 限定列格式介绍
@@ -166,7 +161,6 @@ luban会智能猜测出它的编码，正确处理。
 综合示例如下：
 
 <table border="1">
-
 <tr align="center"><td>##var</td><td>id</td><td colspan="4">shape</td><td colspan="4">item</td></tr>
 <tr align="center"><td>##type</td><td>int</td><td colspan="4">Shape</td><td colspan="4">Item</td></tr>
 <tr align="center"><td>##var</td><td></td><td>$type</td><td>radius</td><td>width</td><td>height</td><td>$type</td><td>item_id</td><td>num</td><td>desc</td></tr>
@@ -174,7 +168,6 @@ luban会智能猜测出它的编码，正确处理。
 <tr align="center"><td/><td>2</td><td>Rectangle</td><td></td><td>10</td><td>20</td><td>{}</td><td>1001</td><td>2</td><td>item 1</td></tr>
 <tr align="center"><td/><td>3</td><td>圆</td><td>10</td><td/><td/><td>null</td><td></td><td></td><td></td></tr>
 <tr align="center"><td/><td>4</td><td>Circle</td><td>10</td><td/><td/><td></td><td></td><td></td><td></td></tr>
-
 </table>
 
 ### 流式格式介绍
@@ -190,7 +183,7 @@ luban会智能猜测出它的编码，正确处理。
 - int,float 之类的默认值为 0
 - string 的默认值为""
 - 可空变量，如int? 的空值为 null
-- 容器变量，需要有右大括号 '}' 来表示空值(用'}'表示容器终止)
+- 容器变量，需要有右大括号 '}' 来表示空值（用'}'表示容器终止）
 
 如下图，item字段为Item类型，包括多个子数据，但没为它的子字段添加子列限定，因此使用流式格式解析它。
 
@@ -202,7 +195,6 @@ luban会智能猜测出它的编码，正确处理。
 
 <table border="1">
 <tr align="center"> <td>##var</td><td>id</td><td>name</td><td colspan="3">item</td> </tr>
-
 <tr align="center"><td>##type</td><td>int</td><td>string</td><td colspan="3">Item</td></tr>
 <tr align="center"><td></td><td>@</td><td>@</td><td>~</td><td>~</td><td>~</td></tr>
 <tr><td/><td>1</td><td>xxxx</td><td>1001</td><td>1</td><td>item 1</td> </tr>
@@ -210,7 +202,6 @@ luban会智能猜测出它的编码，正确处理。
 <tr><td/><td>3</td><td>xxxx</td><td>1001</td><td>1</td><td></td> </tr>
 <tr><td/><td>2</td><td>xxxx</td><td>1001</td><td>0</td><td>item 1</td> </tr>
 <tr><td/><td>3</td><td>xxxx</td><td>1001</td><td>1</td><td>""</td></tr>
-
 </table>
 
 流式格式下，各个类型必须填写非空白值，规则如下
@@ -223,12 +214,11 @@ luban会智能猜测出它的编码，正确处理。
 - 多态bean类型 先读入一个字符串，可以是具体的子类名或者子类别名，然后再根据子类名，流式读入该类型的每个字段。
 - 可空bean类型 先读入一个字符串，如果是bean的类型名或者'{}'，则流格式读入该类型的所有字段；如果为null，则表示空，结束读取；其他情况则抛出解析失败的异常。
 - array,list,set 如果流结束或者下一个读入的为'}'，则读取结束，否则用流格式读入element_type，如此循环。
-- map 如果流结束或者下一个读入的为'}',则读取结束，否则递归读入key_type和value_type，如此循环。
+- map 如果流结束或者下一个读入的为'}'，则读取结束，否则递归读入key_type和value_type，如此循环。
 
 以下是一个非常复杂的bean的流式读取示例
 
 ```xml
-
 <bean name="Foo">
   <var name="x" type="int"/>
   <var name="y" type="int"/>
@@ -255,7 +245,6 @@ luban会智能猜测出它的编码，正确处理。
   <var name="x8_0" type="map,int,int"/>
   <var name="x8" type="int">
 </bean>
-
 ```
 
 <table border="1">
@@ -284,7 +273,7 @@ luban会智能猜测出它的编码，正确处理。
 <td colspan="4">x8_0</td>
 <td>x8_0 end flag</td>
 <td>x8</td>
- </tr>
+</tr>
 <tr align="center"><td/>
 <td>1</td>
 <td>10</td>
@@ -296,16 +285,13 @@ luban会智能猜测出它的编码，正确处理。
 <td>x4_1</td>
 <td>100</td><td>aaa</td><td>bbbb</td><td>}</td><td>true</td>
 <td>x5_1</td>
-
 <td>100</td><td>aaa1</td><td>bbbb1</td><td>}</td><td>true</td>
 <td>200</td><td>aaa2</td><td>bbbb2</td><td>}</td><td>false</td>
 <td>}</td>
-
 <td>x7_1</td>
 <td>1</td><td>100</td><td>2</td><td>200</td><td>}</td>
 <td>1234</td>
-  </tr>
-
+</tr>
 </table>
 
 ### sep 介绍
@@ -408,7 +394,6 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
   <td>desc3</td>
   <td colspan="3">desc4</td>
 </tr>
-
 <tr align="center">
 <td/>
 <td>1</td>
@@ -417,7 +402,6 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
 <td>xx|yy</td>
 <td>xxx</td><td>zzz</td><td></td>
 </tr>
-
 <tr align="center">
 <td/>
 <td>2</td>
@@ -426,7 +410,6 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
 <td>aaaa|bbbb|cccc</td>
 <td>aaa</td><td>bbb</td><td>ccc</td>
 </tr>
-
 <tr align="center">
 <td/>
 <td>3</td>
@@ -435,7 +418,6 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
 <td>aaaa|bbbb|cccc</td>
 <td>aaa</td><td>bbb</td><td>ccc</td>
 </tr>
-
 </table>
 
 ### 枚举
@@ -460,7 +442,6 @@ vector3 有三个字段 float x, float y, float z, 适合用于表示坐标之�
 <tr align="center"><td/><td>ItemQuality</td><td>false</td><td>true</td><td/><td/><td>WHITE</td><td>白</td><td>0</td><td/><td/></tr>
 <tr align="center"><td/><td></td><td></td><td></td><td/><td/><td>GREEN</td><td>绿</td><td>1</td><td/><td/></tr>
 <tr align="center"><td/><td></td><td></td><td></td><td/><td/><td>RED</td><td>红</td><td>2</td><td/><td/></tr>
-
 </table>
 
 数据表如下
@@ -582,7 +563,6 @@ xml中定义如下
 <td>item1,1,desc1</td><td>item2,2,desc2</td><td>item3,3,desc3</td>
 <td>item1,1,desc1|item2,2,desc2</td>
 </tr>
-
 <tr align="center">
 <td/>
 <td>2</td>
@@ -590,13 +570,11 @@ xml中定义如下
 <td>item1,1,desc1</td><td>item2,2,desc2</td><td></td>
 <td>item1,1,desc1|item2,2,desc2|item3,1,desc3</td>
 </tr>
-
 </table>
 
 或者可以用多级标题头对每个元素单独限定
 
 <table border="1">
-
 <tr align="center">
   <td>##var</td>
   <td>id</td>
@@ -609,7 +587,6 @@ xml中定义如下
   <td>string</td>
   <td colspan="9">list,Reward</td>
 </tr>
-
 <tr align="center">
   <td>##var</td>
   <td></td>
@@ -626,7 +603,6 @@ xml中定义如下
   <td>item_id</td><td>num</td><td>desc</td>
   <td>item_id</td><td>num</td><td>desc</td>
 </tr>
-
 <tr align="center"><td/><td>1</td><td>task1</td><td>1</td><td>10</td><td>desc1</td><td>2</td><td>12</td><td>desc2</td><td>3</td><td>13</td><td>desc3</td></tr>
 <tr align="center"><td/><td>2</td><td>task1</td><td>3</td><td>30</td><td>desc3</td><td>4</td><td>40</td><td>desc4</td><td/><td/><td/></tr>
 <tr align="center"><td/><td>3</td><td>task1</td><td>5</td><td>50</td><td>desc5</td><td/><td/><td/><td/><td/><td/></tr>
@@ -948,7 +924,6 @@ xml中定义如下
 - 普通bean结构的子标题
 
 <table border="1">
-
 <tr align="center">
   <td>##var</td>
   <td>id</td>
@@ -981,23 +956,19 @@ xml中定义如下
   <td>desc5</td>
   <td>desc6</td>
 </tr>
-
 <tr align="center">
 <td/>
 <td>1</td><td>task1</td><td>stage1</td><td>stage desc1</td><td>1,2,3</td><td>1001</td><td>1</td>
 </tr>
-
 <tr align="center">
 <td/>
 <td>2</td><td>task2</td><td>stage2</td><td>stage desc2</td><td>3,4,5</td><td>2001</td><td>3</td>
 </tr>
-
 </table>
 
 - list,bean 的多行展开多级子标题
 
 <table border="1">
-
 <tr align="center">
   <td>##var</td>
   <td>id</td>
@@ -1032,7 +1003,6 @@ xml中定义如下
   <td>desc5</td>
   <td>desc6</td>
 </tr>
-
 <tr align="center">
 <td/>
 <td>1</td>
@@ -1053,7 +1023,6 @@ xml中定义如下
 <tr align="center">
 <td/><td/><td/><td>2</td><td>stage2</td><td>stage desc2</td><td>1,2,3</td><td>1002</td><td>1</td>
 </tr>
-
 </table>
 
 - list,bean 的水平展开多级子标题
@@ -1061,7 +1030,6 @@ xml中定义如下
 <table border="1">
 <tr align="center"><td>##var</td><td>id</td><td>name</td><td colspan="9">items</td></tr>
 <tr align="center"><td>##type</td><td>int</td><td>string</td><td colspan="9">list,Item</td></tr>
-
 <tr align="center">
   <td>##var</td>
   <td></td>
@@ -1078,7 +1046,6 @@ xml中定义如下
   <td>item_id</td><td>num</td><td>desc</td>
   <td>item_id</td><td>num</td><td>desc</td>
 </tr>
-
 <tr align="center"><td/><td>1</td><td>task1</td><td>1</td><td>10</td><td>desc1</td><td>2</td><td>12</td><td>desc2</td><td>3</td><td>13</td><td>desc3</td></tr>
 <tr align="center"><td/><td>2</td><td>task1</td><td>3</td><td>30</td><td>desc3</td><td>4</td><td>40</td><td>desc4</td><td/><td/><td/></tr>
 <tr align="center"><td/><td>3</td><td>task1</td><td>5</td><td>50</td><td>desc5</td><td/><td/><td/><td/><td/><td/></tr>
@@ -1087,13 +1054,11 @@ xml中定义如下
 - map 类型的多级子标题
 
 <table border="1">
-
 <tr align="center"><td>##var</td><td>id</td><td colspan="4">lans</td></tr>
 <tr align="center"><td>##type</td><td>int</td><td colspan="4">map,string,string</td></tr>
 <tr align="center"><td>##var</td><td/><td>ch-zn</td><td>en</td><td>jp</td><td>fr</td></tr>
 <tr align="center"><td/><td>1</td><td>苹果</td><td>apple</td><td>aaa</td><td>aaa</td></tr>
 <tr align="center"><td/><td>2</td><td>香蕉</td><td>banana</td><td>bbb</td><td>bbb</td></tr>
-
 </table>
 
 ### 多态结构
