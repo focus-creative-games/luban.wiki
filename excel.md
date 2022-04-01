@@ -279,7 +279,7 @@ luban会智能猜测出它的编码，正确处理。
 <td>10</td>
 <td>20</td><td>21</td>
 <td>x2_1</td>
-<td>1,2</td><td>3</td><td>4</td><td>}</td>
+<td>2</td><td>3</td><td>4</td><td>}</td>
 <td>x3_1</td>
 <td>11</td><td>12</td><td>21</td><td>22</td><td>32</td><td>32</td><td>}</td>
 <td>x4_1</td>
@@ -293,6 +293,7 @@ luban会智能猜测出它的编码，正确处理。
 <td>1234</td>
 </tr>
 </table>
+
 
 ### sep 介绍
 
