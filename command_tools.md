@@ -168,6 +168,7 @@ Luban工具有两种部属方式。
   - data_json 导出json格式数据
   - data_json_monolithic。 与data_json区别在于它把所有表的json数据文件生成到一个json文件中
   - data_yaml 导出yaml格式数据
+  - data_xml 导出xml格式数据
   - data_template 自定义数据模板
   - data_protobuf_bin 导出protobuf的binary格式数据
   - data_protobuf_json 导出protobuf3的json数据格式
