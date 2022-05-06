@@ -29,6 +29,42 @@ Console.WriteLine(tables.TbMail[1001].Desc);
 
 请自行实现合适的Loader函数，根据配置文件名file返回一个加载好的ByteBuf。 可借鉴[Csharp_Unity_Json](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Csharp_Unity_json)中的代码。
 
+## 在unity项目中使用c#代码自动判断加载bin或json配置
+
+开发期希望使用json导出格式，但为了节约导出文件大小以及提高加载性能，希望使用bin导出格式。通过反射创建cfg.Tables的方式，可以做到不改代码，自动适应这两种方式。
+
+```c#
+    void Start()
+    {
+        var tablesCtor = typeof(cfg.Tables).GetConstructors()[0];
+        var loaderReturnType = tablesCtor.GetParameters()[0].ParameterType.GetGenericArguments()[1];
+        // 根据cfg.Tables的构造函数的Loader的返回值类型决定使用json还是ByteBuf Loader
+        System.Delegate loader = loaderReturnType == typeof(ByteBuf) ?
+            new System.Func<string, ByteBuf>(LoadByteBuf)
+            : (System.Delegate)new System.Func<string, JSONNode>(LoadJson);
+        var tables = (cfg.Tables)tablesCtor.Invoke(new object[] {loader});
+
+        // 访问一个单例表
+        Console.WriteLine(tables.TbGlobal.Name);
+        // 访问普通的 key-value 表
+        Console.WriteLine(tables.TbItem.Get(12).Name);
+        // 支持 operator []用法
+        Console.WriteLine(tables.TbMail[1001].Desc);
+    }
+
+    private static JSONNode LoadJson(string file)
+    {
+        return JSON.Parse(File.ReadAllText($"{Application.dataPath}/../../GenerateDatas/json/{file}.json", System.Text.Encoding.UTF8));
+    }
+
+    private static ByteBuf LoadByteBuf(string file)
+    {
+        return new ByteBuf(File.ReadAllBytes($"{Application.dataPath}/../../GenerateDatas/bytes/{file}.bytes"));
+    }
+```
+
+可借鉴[Csharp_Unity_bin_or_json](https://github.com/focus-creative-games/luban_examples/tree/main/Projects/Csharp_Unity_bin_or_json)中的代码。
+
 ## 在unity+puers项目中使用typescript加载json配置
 
 ```typescript
