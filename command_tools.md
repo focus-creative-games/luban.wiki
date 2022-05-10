@@ -173,6 +173,7 @@ Luban工具有两种部属方式。
   - data_protobuf_bin 导出protobuf的binary格式数据
   - data_protobuf_json 导出protobuf3的json数据格式
   - data_flatbuffers_json 导出flatbuffers的json数据格式
+  - data_resources 导出所有带res标签的数据
 - 源数据转换相关
   - convert_json 将源数据全部转换为json源数据格式。注意跟导出格式不一样。每个记录占一个文件
   - convert_lua 将源数据全部转换为lua源数据格式。每个记录占一个文件
